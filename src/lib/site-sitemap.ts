@@ -79,9 +79,10 @@ const STATIC_PAGES: SitemapPage[] = [
     title: "Developer Docs",
     description: "Public API, sample dataset, and integration guide for developers and enterprises.",
     section: "programs",
-    inHeader: true,
-    inFooter: true,
-    navGroup: "products",
+    // Developer docs are not part of the learner/parent/school buying journey, so they are
+    // kept out of the main navigation and footer. The page stays live and in sitemap.xml.
+    inHeader: false,
+    inFooter: false,
     priority: 0.6,
     changeFrequency: "monthly",
   },
