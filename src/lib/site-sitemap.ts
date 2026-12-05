@@ -222,6 +222,17 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/schools",
+    label: "For Schools",
+    title: "AI Workshops for Schools",
+    description:
+      "Live, safety-first AI workshops for school students in Classes 6-12 - enquire for your school.",
+    section: "programs",
+    inFooter: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/library",
     label: "Library",
     title: "Library",

@@ -16,6 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 const TOPICS = [
   { value: "free-session", label: "Free Session Inquiry" },
   { value: "corporate", label: "Corporate / Team Program" },
+  { value: "schools", label: "School Workshop Enquiry" },
   { value: "partnership", label: "Partnership Opportunity" },
   { value: "general", label: "General Question" },
   { value: "media", label: "Media / Press" },
@@ -35,6 +36,7 @@ const schema = z.object({
   topic: z.enum([
     "free-session",
     "corporate",
+    "schools",
     "partnership",
     "general",
     "media",

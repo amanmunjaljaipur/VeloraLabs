@@ -176,6 +176,19 @@ export const PAGE_SEO = {
       "Verlin Labs corporate",
     ],
   },
+  schools: {
+    title: "AI Workshops for Schools (Classes 6-12) in India",
+    description:
+      "Live, safety-first AI workshops for school students in Classes 6-12 from Verlin Labs - mental models, supervised tool use, and a showcase. Enquire for your school.",
+    keywords: [
+      "AI workshop for schools India",
+      "AI workshop for school students",
+      "AI classes for schools Pune",
+      "AI literacy for Classes 6-12",
+      "school AI training India",
+      "Verlin Labs schools",
+    ],
+  },
   appBuilder: {
     title: "App Builder Lab - Prompt to Production for Students & PMs",
     description:
