@@ -1,0 +1,192 @@
+import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { CONTACT_EMAIL } from "@/lib/brand-email";
+import { staticPageMetadata } from "@/lib/page-metadata";
+import { SITE_ORIGIN } from "@/lib/seo";
+import { BookOpenCheck, CheckCircle2, MessageSquare, ShieldCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+
+export const metadata = staticPageMetadata("schools", "/schools");
+
+/**
+ * Content here is deliberately limited to what the public student programme
+ * (/courses/students) already says. Per-batch pricing, dates, school names and
+ * board-alignment claims are intentionally NOT published until confirmed.
+ */
+const pillars = [
+  {
+    icon: Sparkles,
+    title: "Mental models, not tool lists",
+    detail:
+      "Students learn how AI works through everyday analogies, so what they learn stays useful when the apps change.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Safe, supervised AI use",
+    detail:
+      "Clear do's and don'ts for AI assistants, privacy basics, and a focus on when to trust - and not trust - AI answers.",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Hands-on, age-appropriate",
+    detail:
+      "Beginner prompting, simple exercises, and a mini project that students present in a showcase.",
+  },
+];
+
+const topics = [
+  "What AI really is - and what it is not",
+  "How apps and the internet work, with privacy basics",
+  "Using ChatGPT-style assistants responsibly for homework help and curiosity",
+  "Mental models for learning any new technology",
+  "Beginner prompting for explanations and revision",
+  "A mini project and showcase, with a certificate and next-steps roadmap",
+];
+
+export default function SchoolsPage() {
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Programs", href: "/programs" },
+    { label: "For Schools" },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "AI Workshops for Schools",
+    description:
+      "Live, safety-first AI workshops for school students in Classes 6-12, built on mental models and supervised, hands-on practice.",
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "Verlin Labs",
+      url: SITE_ORIGIN,
+      email: CONTACT_EMAIL,
+    },
+    areaServed: { "@type": "Country", name: "India" },
+    serviceType: "AI literacy workshops for school students",
+    audience: { "@type": "Audience", audienceType: "School students, Classes 6-12" },
+    url: `${SITE_ORIGIN}/schools`,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd items={breadcrumbs} currentPath="/schools" />
+      <PageHeader
+        breadcrumbs={breadcrumbs}
+        eyebrow="For schools"
+        title="AI Workshops for Schools"
+        subtitle="Clarity-first, safety-first AI learning for students in Classes 6-12 - taught live by Verlin Labs"
+        image="/images/audience-students-premium.jpg"
+        imageAlt="School students learning AI concepts together"
+        compact
+      />
+
+      <section className="section-y">
+        <div className="container-verlin !max-w-5xl space-y-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-lg leading-relaxed text-text-secondary">
+              Verlin Labs teaches school students how AI works - using everyday analogies, safe
+              tool use, and hands-on practice - so they become confident, thoughtful users
+              rather than passive consumers. We are now taking enquiries from schools in Pune
+              and across India.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/contact?topic=schools">
+                <Button size="lg">Enquire for your school</Button>
+              </Link>
+              <Link href="/courses/students">
+                <Button variant="secondary" size="lg">
+                  See the student programme
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-3">
+            {pillars.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card key={item.title} className="p-6 text-center">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-accent-teal/10 text-accent-teal">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h2 className="mt-4 font-semibold text-foreground">{item.title}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+                    {item.detail}
+                  </p>
+                </Card>
+              );
+            })}
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-semibold text-foreground">What students cover</h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              Based on our public 8-day AI Explorers programme for Classes 6-12. Workshop length
+              and depth for your school are agreed with you.
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {topics.map((topic) => (
+                <li
+                  key={topic}
+                  className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-text-secondary"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-teal" />
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <Card className="border-accent-teal/20 bg-accent-teal/5 p-8">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <div className="flex items-center gap-2 text-accent-teal">
+                  <MessageSquare className="h-5 w-5" />
+                  <span className="text-sm font-semibold uppercase tracking-wider">
+                    Next step
+                  </span>
+                </div>
+                <h2 className="mt-2 text-xl font-semibold text-foreground">
+                  Tell us about your school
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                  Share your school, the classes and number of students, and what you would like
+                  students to learn. We will reply with format options and indicative pricing -
+                  usually within 24-48 hours on weekdays (India time). You can also email us at{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal hover:underline">
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </p>
+              </div>
+              <Link href="/contact?topic=schools" className="shrink-0">
+                <Button size="lg">Enquire for your school</Button>
+              </Link>
+            </div>
+          </Card>
+
+          <p className="text-center text-sm text-text-secondary">
+            Prefer to experience the teaching first? Students and parents can join a{" "}
+            <Link href="/free-session" className="text-teal hover:underline">
+              free 2-hour intro session
+            </Link>
+            . See our{" "}
+            <Link href="/refund-policy" className="text-teal hover:underline">
+              Refund &amp; Cancellation Policy
+            </Link>{" "}
+            for terms.
+          </p>
+        </div>
+      </section>
+      <SiteExploreLinks section="programs" excludeHref="/schools" />
+    </>
+  );
+}

@@ -97,7 +97,7 @@ export default async function NewsletterPage() {
               Follow Verlin Labs for explainers, sessions, and learning content.
             </p>
             <a
-              href="https://youtube.com/@verlinlabs?si=8HP1JaV5lprlc7zp"
+              href="https://youtube.com/@verlinlabs"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex text-sm font-medium text-teal hover:underline"

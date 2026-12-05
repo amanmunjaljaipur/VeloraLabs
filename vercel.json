@@ -27,11 +27,11 @@
     },
     {
       "path": "/api/cron/marketing",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 3 * * *"
     },
     {
       "path": "/api/cron/email-campaigns",
-      "schedule": "*/15 * * * *"
+      "schedule": "15 3 * * *"
     },
     {
       "path": "/api/cron/growth-advisor",
@@ -43,7 +43,7 @@
     },
     {
       "path": "/api/cron/avatar-studio-queue",
-      "schedule": "*/2 * * * *"
+      "schedule": "45 3 * * *"
     },
     {
       "path": "/api/cron/avatar-studio-training",
