@@ -3,8 +3,8 @@ export const LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/verlin-lab
 
 export const YOUTUBE_CHANNEL_URL = "https://youtube.com/@verlinlabs";
 
-/** Official Verlin Labs Instagram (business account, linked to the Facebook Page). */
-export const INSTAGRAM_URL = "https://www.instagram.com/verlin.labs/";
+/** Official Verlin Labs Instagram account (@verlinlabs.ai). */
+export const INSTAGRAM_URL = "https://www.instagram.com/verlinlabs.ai/";
 
 /** Official Verlin Labs X (Twitter) account. */
 export const X_URL = "https://x.com/Verlin_Labs";
