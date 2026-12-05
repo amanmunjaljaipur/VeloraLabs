@@ -7,7 +7,7 @@
     "train:chatbot": "tsx scripts/build-chatbot-index.ts",
     "train:chatbot:expand": "tsx scripts/expand-chatbot-training.ts",
     "train:chatbot:publish": "tsx --env-file=.env.local scripts/expand-chatbot-training.ts",
-    "build": "next build",
+    "build": "next build --webpack",
     "indexnow": "tsx --env-file=.env.local scripts/submit-indexnow.ts",
     "start": "next start",
     "lint": "eslint",
