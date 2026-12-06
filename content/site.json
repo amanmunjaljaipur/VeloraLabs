@@ -3,12 +3,30 @@
   "tagline": "Clarity-first learning for the AI age",
   "description": "Understand complex AI concepts through clear mental models. Free 2-hour session, hands-on programs for students, engineers, and product managers.",
   "nav": [
-    { "label": "Free Session", "href": "/free-session" },
-    { "label": "Courses", "href": "/courses" },
-    { "label": "Mental Models", "href": "/mental-models" },
-    { "label": "About", "href": "/about" },
-    { "label": "FAQ", "href": "/faq" },
-    { "label": "Contact", "href": "/contact" }
+    {
+      "label": "Free Session",
+      "href": "/free-session"
+    },
+    {
+      "label": "Courses",
+      "href": "/courses"
+    },
+    {
+      "label": "Mental Models",
+      "href": "/mental-models"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
   ],
   "footer": {
     "tagline": "I am Aman, a PM who has spent years building AI systems that move the needle. Verlin Labs is my attempt to make that kind of clear thinking available to students, engineers, and fellow PMs.",
@@ -18,12 +36,26 @@
       "responseNote": "Response within 24–48 hours (India time)"
     },
     "social": [
-      { "label": "LinkedIn", "href": "https://www.linkedin.com/company/verlin-labs/" },
-      { "label": "YouTube", "href": "https://youtube.com/@verlinlabs" },
-      { "label": "Instagram", "href": "https://www.instagram.com/verlinlabs.ai/" },
-      { "label": "X", "href": "https://x.com/Verlin_Labs" },
-      { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61588756291259" },
-      { "label": "Newsletter", "href": "/newsletter" }
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/verlin-labs/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@VerlinLabs"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/Verlin_Labs"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=61588756291259"
+      },
+      {
+        "label": "Newsletter",
+        "href": "/newsletter"
+      }
     ]
   },
   "newsletter": {

@@ -4,7 +4,7 @@
   "channels": [
     {
       "name": "YouTube",
-      "href": "https://youtube.com/@verlinlabs",
+      "href": "https://www.youtube.com/@VerlinLabs",
       "description": "Free AI explainers, session highlights, and clarity-first learning videos",
       "category": "Education platform"
     },
@@ -13,12 +13,6 @@
       "href": "https://www.linkedin.com/company/verlin-labs/",
       "description": "Founder updates on AI education, product thinking, and live program announcements",
       "category": "Professional network"
-    },
-    {
-      "name": "Instagram",
-      "href": "https://www.instagram.com/verlinlabs.ai/",
-      "description": "Visual AI explainers, carousels, and session moments from @verlinlabs.ai",
-      "category": "Visual community"
     },
     {
       "name": "X",
@@ -37,18 +31,13 @@
   "directories": [
     {
       "name": "YouTube",
-      "href": "https://youtube.com/@verlinlabs",
+      "href": "https://www.youtube.com/@VerlinLabs",
       "note": "Free AI explainers and session highlights - cite and share"
     },
     {
       "name": "LinkedIn",
       "href": "https://www.linkedin.com/company/verlin-labs/",
       "note": "Founder updates and program announcements"
-    },
-    {
-      "name": "Instagram",
-      "href": "https://www.instagram.com/verlinlabs.ai/",
-      "note": "Visual explainers, session moments, and behind-the-scenes"
     },
     {
       "name": "X",
