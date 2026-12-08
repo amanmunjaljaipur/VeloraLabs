@@ -11,7 +11,7 @@ import { readRichPageContent } from "@/lib/cms/rich-content";
 import type { MetadataRoute } from "next";
 import { FREE_COURSE_LESSONS, getLessonPath } from "@/lib/free-course/data";
 import { SITE_ORIGIN } from "@/lib/seo";
-import { SCHOOLS_ONLY, isHiddenTrackPath } from "@/lib/tracks";
+import { SCHOOLS_ONLY, TESTIMONIALS_ENABLED, TESTIMONIAL_PAGES, isHiddenTrackPath } from "@/lib/tracks";
 
 export { SITE_ORIGIN };
 
@@ -644,6 +644,7 @@ let cachedPages: SitemapPage[] | null = null;
 function applyTrackVisibility(pages: SitemapPage[]): SitemapPage[] {
   return pages
     .filter((page) => !isHiddenTrackPath(page.href))
+    .filter((page) => TESTIMONIALS_ENABLED || !TESTIMONIAL_PAGES.includes(page.href))
     .map((page) => (SCHOOLS_ONLY && SCHOOLS_ONLY_OVERRIDES[page.href] ? { ...page, ...SCHOOLS_ONLY_OVERRIDES[page.href] } : page));
 }
 

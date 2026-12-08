@@ -8,7 +8,7 @@ import { SessionFaq } from "@/components/sections/SessionFaq";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FreeSessionBooking } from "./FreeSessionBooking";
 import { getActiveAudiences, getFreeSession, getActiveTestimonials } from "@/lib/content";
-import { SCHOOLS_ONLY } from "@/lib/tracks";
+import { SCHOOLS_ONLY, TESTIMONIALS_ENABLED } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
@@ -100,6 +100,7 @@ export default function FreeSessionPage() {
         </div>
       </section>
 
+      {TESTIMONIALS_ENABLED && (
       <section className="section-y">
         <div className="container-verlin">
           <SectionHeader
@@ -115,6 +116,7 @@ export default function FreeSessionPage() {
           </div>
         </div>
       </section>
+      )}
 
       <SessionFaq categories={freeSession.faqCategories} />
       <InstructorsSection compact />
