@@ -228,7 +228,9 @@ const STATIC_PAGES: SitemapPage[] = [
     description:
       "Live, safety-first AI workshops for school students in Classes 6-12 - enquire for your school.",
     section: "programs",
+    inHeader: true,
     inFooter: true,
+    navGroup: "products",
     priority: 0.8,
     changeFrequency: "monthly",
   },
