@@ -1,10 +1,13 @@
 import { buildArticleAuthorJsonLd } from "@/lib/article-author";
 import type { LibraryItem } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
+import { isTrackActive } from "@/lib/tracks";
 
 export function ArticleJsonLd({ item }: { item: LibraryItem }) {
   const coursePath =
-    item.audience === "students"
+    item.audience !== "all" && !isTrackActive(item.audience)
+      ? "/courses/students"
+      : item.audience === "students"
       ? "/courses/students"
       : item.audience === "engineers"
         ? "/courses/engineers"

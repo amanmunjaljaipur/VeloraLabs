@@ -2,6 +2,7 @@ import type { AudienceSlug, LibraryItem } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Wrench } from "lucide-react";
+import { isTrackActive } from "@/lib/tracks";
 
 const AUDIENCE_PATHS: Record<
   Exclude<AudienceSlug, never> | "all",
@@ -39,7 +40,7 @@ const AUDIENCE_PATHS: Record<
 
 const TOOL_LINKS = [
   { name: "Claude", href: "https://claude.ai", context: "AI-assisted drafting & analysis" },
-  { name: "Replit", href: "https://replit.com", context: "Vibe-coding MVPs in PM & engineer tracks" },
+  { name: "Replit", href: "https://replit.com", context: "Vibe-coding and building simple projects" },
   { name: "ChatGPT", href: "https://chat.openai.com", context: "Safe student introductions to AI assistants" },
 ] as const;
 
@@ -48,7 +49,8 @@ interface ArticleLearningPathProps {
 }
 
 export function ArticleLearningPath({ item }: ArticleLearningPathProps) {
-  const path = AUDIENCE_PATHS[item.audience];
+  // Articles written for a switched-off track link to the student path instead of a hidden page.
+  const path = AUDIENCE_PATHS[item.audience !== "all" && !isTrackActive(item.audience) ? "students" : item.audience];
 
   return (
     <section className="mt-10 rounded-2xl border border-accent-teal/25 bg-gradient-to-br from-accent-teal/5 to-transparent p-6">
@@ -77,7 +79,7 @@ export function ArticleLearningPath({ item }: ArticleLearningPathProps) {
             {path.productLabel}
           </Link>
         </li>
-        {item.tags.some((t) => /product|pm|discovery/i.test(t)) && (
+        {isTrackActive("professionals") && item.tags.some((t) => /product|pm|discovery/i.test(t)) && (
           <li>
             <Link
               href="/learn/llms-for-product-discovery"

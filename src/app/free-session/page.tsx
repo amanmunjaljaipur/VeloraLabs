@@ -7,7 +7,8 @@ import { TestimonialCard } from "@/components/sections/TestimonialCard";
 import { SessionFaq } from "@/components/sections/SessionFaq";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FreeSessionBooking } from "./FreeSessionBooking";
-import { getAudiences, getFreeSession, getTestimonials } from "@/lib/content";
+import { getActiveAudiences, getFreeSession, getActiveTestimonials } from "@/lib/content";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
@@ -25,8 +26,8 @@ export const metadata = staticPageMetadata("freeSession", "/free-session");
 
 export default function FreeSessionPage() {
   const freeSession = getFreeSession();
-  const audiences = getAudiences();
-  const testimonials = getTestimonials();
+  const audiences = getActiveAudiences();
+  const testimonials = getActiveTestimonials();
 
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -42,7 +43,11 @@ export default function FreeSessionPage() {
       <FaqPageJsonLd items={sessionFaqs} path="/free-session" />
       <HowToJsonLd
         name="How to book your free Verlin Labs AI intro session"
-        description="Book a free 2-hour live AI session - choose your track, pick a slot, and experience clarity-first teaching."
+        description={
+          SCHOOLS_ONLY
+            ? "Book a free 2-hour live AI session for school students - pick a slot and experience clarity-first teaching."
+            : "Book a free 2-hour live AI session - choose your track, pick a slot, and experience clarity-first teaching."
+        }
         path="/free-session"
         steps={FREE_SESSION_BOOKING_STEPS}
         totalTime="PT2H"
@@ -71,12 +76,16 @@ export default function FreeSessionPage() {
         <div className="container-verlin">
           <SectionHeader
             eyebrow="Audience paths"
-            title="Sessions tailored to your background"
-            subtitle="Select your audience type when booking - content adapts for students, engineers, and professionals."
+            title={SCHOOLS_ONLY ? "Made for school students" : "Sessions tailored to your background"}
+            subtitle={
+              SCHOOLS_ONLY
+                ? "Examples and pace are pitched at the student's class. Parents are welcome to join."
+                : "Select your audience type when booking - content adapts for students, engineers, and professionals."
+            }
             align="left"
             className="mb-12"
           />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className={SCHOOLS_ONLY ? "grid max-w-md gap-6" : "grid gap-6 md:grid-cols-3"}>
             {audiences.map((a) => (
               <AudienceCard
                 key={a.slug}
@@ -95,7 +104,7 @@ export default function FreeSessionPage() {
         <div className="container-verlin">
           <SectionHeader
             eyebrow="Testimonials"
-            title="What attendees say"
+            title={SCHOOLS_ONLY ? "What students and parents say" : "What attendees say"}
             align="left"
             className="mb-12"
           />

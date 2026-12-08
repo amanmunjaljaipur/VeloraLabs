@@ -1,8 +1,8 @@
 import type { HomeContentData } from "@/lib/cms/home-content-types";
-import { readCmsJson } from "@/lib/cms/store";
+import { readCmsJsonForTracks } from "@/lib/cms/track-overlay";
 
 export type { HomeContentData } from "@/lib/cms/home-content-types";
 
 export function getHomeContentData(): HomeContentData {
-  return readCmsJson<HomeContentData>("home-content.json");
+  return readCmsJsonForTracks<HomeContentData>("home-content.json");
 }

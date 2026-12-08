@@ -1,0 +1,26 @@
+{
+  "name": "Aman Munjal",
+  "title": "Founder & Lead Trainer",
+  "tagline": "Clarity-first AI educator for school students",
+  "image": "/images/trainer-aman-munjal.jpg",
+  "imageAlt": "Professional headshot of Aman Munjal, Founder and Lead Trainer at Verlin Labs",
+  "linkedin": "https://www.linkedin.com/in/aman-munjal-52745469/",
+  "bio": [
+    "I started Verlin Labs because I was tired of watching smart people nod along to AI explanations they did not actually follow. I have spent over a decade as a PM working on AI and fintech products, and I kept seeing the same gap: people who could use the tools but could not reason about them. Every program here is built around mental models first, so what you learn still holds up after the session ends and the tool has changed.",
+    "My sessions mix a bit of technical depth with a lot of trial and error in the classroom - I have rewritten most of these explanations three or four times based on what actually landed. I try to meet students where they are, in plain language, instead of where a slide deck assumes they are.",
+    "I teach the free introductory sessions myself, along with the student course. One rule I try not to break: no jargon without an explanation, and no tool recommendation without context for why it matters."
+  ],
+  "expertise": [
+    "AI & LLM fundamentals",
+    "Mental models for technology",
+    "Hands-on builder sessions",
+    "Students (Classes 6–12)",
+    "Safe, supervised AI use for young learners"
+  ],
+  "credentials": [
+    "Founder, Verlin Labs",
+    "Live instructor for free sessions & the student course",
+    "Curriculum design for school students",
+    "AI workshops for schools"
+  ]
+}

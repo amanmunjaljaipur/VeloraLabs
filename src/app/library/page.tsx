@@ -1,4 +1,4 @@
-import { getLearnContentLastUpdated, getLibraryItems } from "@/lib/content";
+import { getLearnContentLastUpdated, getActiveLibraryItems } from "@/lib/content";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { CollectionPageJsonLd } from "@/components/seo/CollectionPageJsonLd";
 import { SeoRichTextSection } from "@/components/seo/SeoRichTextSection";
@@ -11,7 +11,7 @@ import { LibraryClient } from "./LibraryClient";
 export const metadata = staticPageMetadata("library", "/library");
 
 export default function LibraryPage() {
-  const items = getLibraryItems();
+  const items = getActiveLibraryItems();
   const lastUpdated = getLearnContentLastUpdated();
   const breadcrumbs = [
     { label: "Home", href: "/" },

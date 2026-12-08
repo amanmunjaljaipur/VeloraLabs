@@ -33,7 +33,7 @@ export function CinematicCta() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">
               Two live hours. Mental models, hands-on exercises, and a path that
-              matches your background. No pitch.
+              matches the student&apos;s class. Parents welcome. No pitch.
             </p>
             <div className="mt-8 w-full max-w-full sm:w-fit">
               <p className="text-center text-sm text-white/55">

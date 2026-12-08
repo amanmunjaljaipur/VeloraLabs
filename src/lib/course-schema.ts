@@ -1,5 +1,5 @@
 import {
-  getAllCourseTracks,
+  getActiveCourseTracks,
   getAudience,
   type Audience,
   type AudienceSlug,
@@ -112,7 +112,7 @@ export function buildCourseJsonLd({
 }
 
 export function buildCoursesGraphJsonLd() {
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
   const courses = tracks.map(({ slug, course }) => {
     const audience = getAudience(slug)!;
     return buildCourseJsonLd({ slug, course, audience });

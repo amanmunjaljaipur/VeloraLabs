@@ -1,6 +1,6 @@
 import {
-  getAllCourseTracks,
-  getLibraryItems,
+  getActiveCourseTracks,
+  getActiveLibraryItems,
   getMentalModels,
   getResourceDownloadSlugs,
 } from "@/lib/content";
@@ -11,6 +11,7 @@ import { readRichPageContent } from "@/lib/cms/rich-content";
 import type { MetadataRoute } from "next";
 import { FREE_COURSE_LESSONS, getLessonPath } from "@/lib/free-course/data";
 import { SITE_ORIGIN } from "@/lib/seo";
+import { SCHOOLS_ONLY, isHiddenTrackPath } from "@/lib/tracks";
 
 export { SITE_ORIGIN };
 
@@ -493,8 +494,41 @@ const HTML_SITEMAP_SECTION_TITLES: Record<SitemapSectionId, string> = {
   account: "Account",
 };
 
+/**
+ * Schools-only tweaks (see src/lib/tracks.ts). Applied on top of STATIC_PAGES while only the student
+ * track is active: copy for school visitors, and nav items that do not serve parents/students/schools
+ * leave the header and footer (the pages themselves stay live).
+ */
+const SCHOOLS_ONLY_OVERRIDES: Record<string, Partial<SitemapPage>> = {
+  "/": { description: "Live online AI classes for school students in Classes 6-12, with a free 2-hour session and AI workshops for schools." },
+  "/pricing": {
+    description: "Pricing - a free 2-hour session, the AI Explorers course for school students, and enquiries for school workshops.",
+  },
+  "/products": {
+    inHeader: false,
+    inFooter: false,
+    description: "What Verlin Labs offers - the free session, the student course and school workshops.",
+  },
+  "/programs": { description: "Verlin Labs programs for school students, their parents and schools." },
+  "/courses": {
+    title: "AI Course for School Students",
+    label: "Student Course",
+    description: "AI Explorers - a live online AI course for school students in Classes 6-12.",
+  },
+  "/demo": { inHeader: false, inFooter: false },
+  "/case-studies": {
+    inHeader: false,
+    inFooter: false,
+    title: "Learner Stories",
+    description: "What students and parents say about learning AI with Verlin Labs.",
+  },
+  "/testimonials": { description: "What students and parents say about learning with Verlin Labs." },
+  "/faq": { description: "Answers about the free session, the student course, safety and school workshops." },
+  "/contact": { description: "Reach Verlin Labs about the free session, the student course or school workshops." },
+};
+
 function courseTrackPages(): SitemapPage[] {
-  return getAllCourseTracks().map(({ slug, course }) => ({
+  return getActiveCourseTracks().map(({ slug, course }) => ({
     href: `/courses/${slug}`,
     label: COURSE_TRACK_LABELS[slug] ?? course.title,
     title: course.title,
@@ -519,7 +553,7 @@ function freeCourseLessonPages(): SitemapPage[] {
 }
 
 function libraryPages(): SitemapPage[] {
-  return getLibraryItems().map((item) => ({
+  return getActiveLibraryItems().map((item) => ({
     href: `/library/${item.slug}`,
     label: item.title,
     title: item.title,
@@ -606,7 +640,18 @@ function customCmsPublicPages(): SitemapPage[] {
 
 let cachedPages: SitemapPage[] | null = null;
 
+/** Drops pages of switched-off tracks and applies schools-only copy/nav overrides. */
+function applyTrackVisibility(pages: SitemapPage[]): SitemapPage[] {
+  return pages
+    .filter((page) => !isHiddenTrackPath(page.href))
+    .map((page) => (SCHOOLS_ONLY && SCHOOLS_ONLY_OVERRIDES[page.href] ? { ...page, ...SCHOOLS_ONLY_OVERRIDES[page.href] } : page));
+}
+
 export function getAllSitemapPages(): SitemapPage[] {
+  return applyTrackVisibility(getAllSitemapPagesUnfiltered());
+}
+
+function getAllSitemapPagesUnfiltered(): SitemapPage[] {
   const pageMap = new Map<string, SitemapPage>();
 
   if (cachedPages) {
@@ -666,6 +711,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/free-session",
     "/programs",
     "/courses",
+    "/schools",
     "/ai-for-students",
     "/ai-for-engineers",
     "/ai-for-pms",
@@ -714,7 +760,7 @@ export function buildSitemapSections(): SitemapSection[] {
 
     const order =
       id === "programs"
-        ? ["/free-session", "/programs", "/courses", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/engineers", "/courses/professionals", "/corporate"]
+        ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/engineers", "/courses/professionals", "/corporate"]
         : id === "learn"
           ? ["/library", "/blog", "/mental-models", "/resources", "/newsletter", "/newsletter/archive"]
           : id === "company"

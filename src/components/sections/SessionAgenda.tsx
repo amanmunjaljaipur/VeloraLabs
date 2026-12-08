@@ -141,8 +141,8 @@ export function SessionAgenda({ agenda }: SessionAgendaProps) {
             </ol>
 
             <div className="mt-8 rounded-2xl border border-dashed border-teal/30 bg-teal/5 px-5 py-4 text-sm text-text-secondary">
-              <span className="font-medium text-foreground">Tip:</span> Pick your audience when
-              booking - we tailor examples for students, engineers, and professionals.
+              <span className="font-medium text-foreground">Tip:</span> Note the student's class
+              when booking - we tailor examples to it.
             </div>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
+
 export interface SeoRichLink {
   href: string;
   label: string;
@@ -9,7 +11,7 @@ export interface SeoRichBlock {
   links?: SeoRichLink[];
 }
 
-export const HOME_SEO_BLOCK: SeoRichBlock = {
+const HOME_SEO_BLOCK_ALL: SeoRichBlock = {
   title: "AI training in India - live sessions, mental models, and hands-on programs",
   paragraphs: [
     "Verlin Labs is a clarity-first AI education platform based in India, built for school students (Classes 6–12), college engineers, and product managers who want to understand artificial intelligence - not just use tools blindly. We teach through live mental models, structured frameworks, and practical exercises so learners can reason about LLMs, transformers, RAG, agents, and product decisions with confidence.",
@@ -26,7 +28,7 @@ export const HOME_SEO_BLOCK: SeoRichBlock = {
   ],
 };
 
-export const PROGRAMS_SEO_BLOCK: SeoRichBlock = {
+const PROGRAMS_SEO_BLOCK_ALL: SeoRichBlock = {
   title: "Compare Verlin Labs AI programs for every learner stage",
   paragraphs: [
     "Verlin Labs runs live AI programs in India for three audiences: school students building intuition with age-appropriate depth, college engineers learning LLM fundamentals and shipping portfolio projects, and product managers who need to evaluate tools, run discovery, and ship AI-assisted MVPs without a CS degree.",
@@ -57,7 +59,7 @@ export const MENTAL_MODELS_SEO_BLOCK: SeoRichBlock = {
   ],
 };
 
-export const LIBRARY_SEO_BLOCK: SeoRichBlock = {
+const LIBRARY_SEO_BLOCK_ALL: SeoRichBlock = {
   title: "AI learning library - long-form guides for students, engineers, and PMs",
   paragraphs: [
     "The Verlin Labs library is a searchable collection of clarity-first AI articles, workshops, and explainers. Topics include how to learn AI for product management, LLM fundamentals for engineers, safe AI tool use for school students, RAG and retrieval patterns, prompt design, career roadmaps, and practical workflows you can apply the same week you read them.",
@@ -85,7 +87,7 @@ export const CORPORATE_SEO_BLOCK: SeoRichBlock = {
   ],
 };
 
-export const CONTACT_SEO_BLOCK: SeoRichBlock = {
+const CONTACT_SEO_BLOCK_ALL: SeoRichBlock = {
   title: "Contact Verlin Labs - bookings, enrollments, and corporate inquiries",
   paragraphs: [
     "Reach Verlin Labs for free AI session bookings, paid program enrollment questions, corporate workshop quotes, press inquiries, and partnership discussions. We are based in India and serve learners nationwide through live online sessions in India Standard Time (IST), with options for compatible regions when you mention your time zone at booking.",
@@ -97,3 +99,69 @@ export const CONTACT_SEO_BLOCK: SeoRichBlock = {
     { href: "/corporate", label: "Corporate workshops" },
   ],
 };
+
+/* ---- Schools-only variants (served while only the student track is active; see src/lib/tracks.ts) ---- */
+
+const HOME_SEO_BLOCK_SCHOOLS: SeoRichBlock = {
+  title: "AI classes for school students in India - live, safe and mental-model first",
+  paragraphs: [
+    "Verlin Labs is a live online AI education company in India. We teach school students in Classes 6-12 how AI actually works - using everyday analogies, safe and supervised tool use, and hands-on practice - so they become confident, thoughtful users rather than passive consumers.",
+    "Start with a free 2-hour live session for students and parents - no credit card required. If it feels right, the AI Explorers course is an 8-day live program for Classes 6-12 with mini projects and a showcase, priced at ₹2,999. Schools can also enquire about live AI workshops for their students.",
+    "We also publish free mental-model guides and blog posts. Whether you are a parent looking for safe ways for your child to learn AI, a teacher or principal exploring AI literacy for your school, or a student who is simply curious, our content aims to be practical and honest about what AI can and cannot do.",
+  ],
+  links: [
+    { href: "/free-session", label: "Book the free 2-hour session" },
+    { href: "/courses", label: "AI course for school students" },
+    { href: "/schools", label: "AI workshops for schools" },
+    { href: "/mental-models", label: "Browse mental models" },
+    { href: "/blog", label: "Read the blog" },
+    { href: "/faq", label: "FAQ for students and parents" },
+  ],
+};
+
+const PROGRAMS_SEO_BLOCK_SCHOOLS: SeoRichBlock = {
+  title: "Verlin Labs AI programs for school students and schools",
+  paragraphs: [
+    "Verlin Labs runs live AI programs in India for school students in Classes 6-12: a free 2-hour introductory session, the 8-day AI Explorers course, and AI workshops that schools can arrange for their own students.",
+    "Every program follows the same clarity-first method - Discover with a free session, Understand through mental models, Build with hands-on mini projects, and Showcase what you made. We cover how AI and apps work, privacy basics, using AI assistants responsibly, and beginner prompting.",
+    "Browse the syllabus, price in INR and session format before you commit, or tell us about your school and we will reply with options.",
+  ],
+  links: [
+    { href: "/courses", label: "AI course for school students" },
+    { href: "/ai-for-students", label: "AI for school students" },
+    { href: "/schools", label: "AI workshops for schools" },
+    { href: "/free-session", label: "Free 2-hour session" },
+  ],
+};
+
+const LIBRARY_SEO_BLOCK_SCHOOLS: SeoRichBlock = {
+  title: "AI learning library - guides for students, parents and teachers",
+  paragraphs: [
+    "The Verlin Labs library is a searchable collection of clarity-first AI articles, workshops and explainers. Topics include how large language models work, safe AI tool use for school students, prompt basics, and practical ideas you can try the same week you read them.",
+    "Every article is written to stand alone - useful for homework curiosity, classroom prep or a parent-and-child reading session - and links to related mental models and the free session when you want live depth.",
+    "We update guides as tools and best practices change. Check back often or join the newsletter for new releases.",
+  ],
+  links: [
+    { href: "/mental-models", label: "Mental models hub" },
+    { href: "/blog", label: "AI blog" },
+    { href: "/newsletter", label: "Newsletter" },
+  ],
+};
+
+const CONTACT_SEO_BLOCK_SCHOOLS: SeoRichBlock = {
+  title: "Contact Verlin Labs - free session bookings and school enquiries",
+  paragraphs: [
+    "Reach Verlin Labs for free AI session bookings, questions about the student course, enquiries about AI workshops for your school, press and partnership discussions. We are based in India and run live online sessions in India Standard Time (IST).",
+    "Email contact@verlinlabs.com or use the form on this page. We typically respond within 24-48 hours on weekdays. For session changes, use the reschedule link in your confirmation email up to 24 hours before your slot.",
+  ],
+  links: [
+    { href: "/free-session", label: "Book free session" },
+    { href: "/schools", label: "AI workshops for schools" },
+    { href: "/faq", label: "Read FAQ first" },
+  ],
+};
+
+export const HOME_SEO_BLOCK: SeoRichBlock = SCHOOLS_ONLY ? HOME_SEO_BLOCK_SCHOOLS : HOME_SEO_BLOCK_ALL;
+export const PROGRAMS_SEO_BLOCK: SeoRichBlock = SCHOOLS_ONLY ? PROGRAMS_SEO_BLOCK_SCHOOLS : PROGRAMS_SEO_BLOCK_ALL;
+export const LIBRARY_SEO_BLOCK: SeoRichBlock = SCHOOLS_ONLY ? LIBRARY_SEO_BLOCK_SCHOOLS : LIBRARY_SEO_BLOCK_ALL;
+export const CONTACT_SEO_BLOCK: SeoRichBlock = SCHOOLS_ONLY ? CONTACT_SEO_BLOCK_SCHOOLS : CONTACT_SEO_BLOCK_ALL;

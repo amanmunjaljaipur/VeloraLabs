@@ -19,6 +19,7 @@ import { WebSiteJsonLd } from "@/components/seo/WebSiteJsonLd";
 import { getSiteConfig } from "@/lib/content";
 import { buildFooterLinkGroups, getHeaderNavLinks } from "@/lib/site-sitemap";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/seo";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 function buildSiteVerification(): Metadata["verification"] | undefined {
   const verification: NonNullable<Metadata["verification"]> = {};
@@ -57,29 +58,48 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_TITLE = SCHOOLS_ONLY
+  ? "Verlin Labs - Live AI Classes for School Students (Classes 6-12)"
+  : "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs";
+const SITE_DESCRIPTION = SCHOOLS_ONLY
+  ? "Verlin Labs - live online AI classes for school students in Classes 6-12 in India. Free 2-hour session, mental models, safe supervised practice, and AI workshops for schools."
+  : "Verlin Labs - clarity-first AI training in India. Free 2-hour session, mental models, and live programs for students, engineers, and product managers.";
+const SITE_KEYWORDS = SCHOOLS_ONLY
+  ? [
+      "AI classes for school students",
+      "AI course for school students India",
+      "AI for Classes 6-12",
+      "AI classes for kids India",
+      "AI workshops for schools",
+      "free AI session for students",
+      "mental models AI",
+      "learn AI safely students",
+      "Verlin Labs",
+    ]
+  : [
+      "AI training India",
+      "AI course India",
+      "AI classes for students",
+      "AI training for engineers",
+      "AI training for product managers",
+      "mental models AI",
+      "LLM course India",
+      "free AI workshop",
+      "corporate AI training",
+      "learn AI online India",
+      "Verlin Labs",
+    ];
+
 const siteVerification = buildSiteVerification();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs",
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Verlin Labs - clarity-first AI training in India. Free 2-hour session, mental models, and live programs for students, engineers, and product managers.",
-  keywords: [
-    "AI training India",
-    "AI course India",
-    "AI classes for students",
-    "AI training for engineers",
-    "AI training for product managers",
-    "mental models AI",
-    "LLM course India",
-    "free AI workshop",
-    "corporate AI training",
-    "learn AI online India",
-    "Verlin Labs",
-  ],
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
   robots: {
     index: true,
@@ -88,9 +108,9 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs",
+    title: SITE_TITLE,
     description:
-      "Verlin Labs - clarity-first AI training in India. Free 2-hour session, mental models, and live programs for students, engineers, and product managers.",
+      SITE_DESCRIPTION,
     type: "website",
     url: "/",
     siteName: SITE_NAME,
@@ -106,9 +126,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs",
+    title: SITE_TITLE,
     description:
-      "Verlin Labs - clarity-first AI training in India. Free 2-hour session, mental models, and live programs for students, engineers, and product managers.",
+      SITE_DESCRIPTION,
     images: ["/images/brand-hero-clarity.jpg"],
   },
   ...(siteVerification ? { verification: siteVerification } : {}),

@@ -1,10 +1,11 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CoursePrice } from "@/components/ui/CoursePrice";
-import { getAllCourseTracks } from "@/lib/content";
+import { getActiveCourseTracks } from "@/lib/content";
 import { InstructorsSection } from "@/components/sections/InstructorsSection";
 import { CoursesGraphJsonLd } from "@/components/seo/CoursesGraphJsonLd";
 import { HowToJsonLd } from "@/components/seo/HowToJsonLd";
@@ -39,7 +40,7 @@ const trackLabels: Record<string, string> = {
 };
 
 export default function ProgramsPage() {
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
   const howItWorks = getHomeContentData().howItWorks;
 
   const breadcrumbs = [
@@ -65,7 +66,11 @@ export default function ProgramsPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="What we offer"
         title="Programs & Offerings"
-        subtitle="Every path starts with clarity - from a free introductory session to full learning tracks and team workshops."
+        subtitle={
+          SCHOOLS_ONLY
+            ? "Every path starts with clarity - from a free introductory session to the student course and workshops for schools."
+            : "Every path starts with clarity - from a free introductory session to full learning tracks and team workshops."
+        }
         image="/images/hq-programs.jpg"
         imageAlt="Programs path from free session to demo day"
         video="/videos/programs.mp4"
@@ -101,12 +106,15 @@ export default function ProgramsPage() {
           </Card>
 
           <div>
-            <h2 className="text-2xl font-semibold text-foreground">Paid learning tracks</h2>
+            <h2 className="text-2xl font-semibold text-foreground">
+              {SCHOOLS_ONLY ? "The student course" : "Paid learning tracks"}
+            </h2>
             <p className="mt-2 max-w-2xl text-text-secondary leading-relaxed">
-              Cohort-based programs built around mental models, live sessions, and hands-on
-              practice - designed separately for students, engineers, and product leaders.
+              {SCHOOLS_ONLY
+                ? "A cohort-based program for school students in Classes 6-12, built around mental models, live sessions, and hands-on practice."
+                : "Cohort-based programs built around mental models, live sessions, and hands-on practice - designed separately for students, engineers, and product leaders."}
             </p>
-            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            <div className={`mt-8 grid gap-5 ${SCHOOLS_ONLY ? "max-w-md" : "lg:grid-cols-3"}`}>
               {tracks.map(({ slug, course }) => {
                 const Icon = trackIcons[slug];
                 const dayCount = course.phases.reduce((sum, p) => sum + p.days.length, 0);
@@ -149,7 +157,7 @@ export default function ProgramsPage() {
               })}
             </div>
             <p className="mt-6 text-center text-sm text-text-secondary">
-              Compare all tracks on the{" "}
+              {SCHOOLS_ONLY ? "See the full syllabus on the " : "Compare all tracks on the "}
               <Link href="/courses" className="font-medium text-teal hover:underline">
                 courses page
               </Link>
@@ -157,6 +165,32 @@ export default function ProgramsPage() {
             </p>
           </div>
 
+          {SCHOOLS_ONLY ? (
+          <Card className="p-8">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <div className="flex items-center gap-2 text-accent-teal">
+                  <Building2 className="h-5 w-5" />
+                  <span className="text-sm font-semibold uppercase tracking-wider">
+                    For schools
+                  </span>
+                </div>
+                <h2 className="mt-2 text-xl font-semibold text-foreground">
+                  AI workshops for schools
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                  Live, safety-first AI workshops for students in Classes 6-12, built on mental
+                  models and supervised, hands-on practice. Enquire for your school.
+                </p>
+              </div>
+              <Link href="/schools" className="shrink-0">
+                <Button size="lg" variant="secondary">
+                  Enquire for your school
+                </Button>
+              </Link>
+            </div>
+          </Card>
+          ) : (
           <Card className="p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
@@ -181,6 +215,7 @@ export default function ProgramsPage() {
               </Link>
             </div>
           </Card>
+          )}
         </div>
       </section>
 

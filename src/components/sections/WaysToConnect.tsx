@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Briefcase, Building2, Calendar, Handshake, Mail, Mic2 } from "lucide-react";
+import { Briefcase, Building2, Calendar, GraduationCap, Handshake, Mail, Mic2 } from "lucide-react";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
@@ -22,14 +23,23 @@ const options: ConnectOption[] = [
     href: "/free-session",
     cta: "Reserve your spot",
   },
-  {
-    title: "Corporate / Team Workshops",
-    description:
-      "Clarity-first AI literacy for teams - custom pacing, practical frameworks, and follow-up resources.",
-    icon: Building2,
-    href: "/corporate",
-    cta: "View team workshops",
-  },
+  SCHOOLS_ONLY
+    ? {
+        title: "AI Workshops for Schools",
+        description:
+          "Live, safety-first AI workshops for students in Classes 6-12. Tell us about your school and we will reply with options.",
+        icon: Building2,
+        href: "/schools",
+        cta: "Enquire for your school",
+      }
+    : {
+        title: "Corporate / Team Workshops",
+        description:
+          "Clarity-first AI literacy for teams - custom pacing, practical frameworks, and follow-up resources.",
+        icon: Building2,
+        href: "/corporate",
+        cta: "View team workshops",
+      },
   {
     title: "Partnerships & Collaborations",
     description:
@@ -54,14 +64,23 @@ const options: ConnectOption[] = [
     href: "#contact-form",
     cta: "Media inquiry",
   },
-  {
-    title: "Professional courses",
-    description:
-      "Product managers and working professionals - learn about the full track, capstone, and enrollment.",
-    icon: Briefcase,
-    href: "/courses",
-    cta: "View courses",
-  },
+  SCHOOLS_ONLY
+    ? {
+        title: "Student course",
+        description:
+          "AI Explorers - the live 8-day AI course for school students in Classes 6-12: syllabus, price and enrollment.",
+        icon: GraduationCap,
+        href: "/courses",
+        cta: "View the course",
+      }
+    : {
+        title: "Professional courses",
+        description:
+          "Product managers and working professionals - learn about the full track, capstone, and enrollment.",
+        icon: Briefcase,
+        href: "/courses",
+        cta: "View courses",
+      },
 ];
 
 export function WaysToConnect() {

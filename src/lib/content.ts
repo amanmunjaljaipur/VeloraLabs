@@ -1,4 +1,6 @@
 import { readCmsJson, readCmsText } from "@/lib/cms/store";
+import { readCmsJsonForTracks, readCmsTextForTracks } from "@/lib/cms/track-overlay";
+import { isTrackActive } from "@/lib/tracks";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -186,11 +188,16 @@ export interface CourseContent {
 }
 
 export function getSiteConfig() {
-  return readJson<SiteConfig>("site.json");
+  return readCmsJsonForTracks<SiteConfig>("site.json");
 }
 
 export function getAudiences() {
   return readJson<Audience[]>("audiences.json");
+}
+
+/** Audiences shown on the public marketing site (see src/lib/tracks.ts). */
+export function getActiveAudiences() {
+  return getAudiences().filter((a) => isTrackActive(a.slug));
 }
 
 export function getAudience(slug: string) {
@@ -198,7 +205,7 @@ export function getAudience(slug: string) {
 }
 
 export function getFreeSession() {
-  return readJson<FreeSessionContent>("free-session.json");
+  return readCmsJsonForTracks<FreeSessionContent>("free-session.json");
 }
 
 export function getTestimonials(audience?: AudienceSlug) {
@@ -206,8 +213,13 @@ export function getTestimonials(audience?: AudienceSlug) {
   return audience ? all.filter((t) => t.audience === audience) : all;
 }
 
+/** Testimonials for active tracks only (student/parent while the site is schools-only). */
+export function getActiveTestimonials(audience?: AudienceSlug) {
+  return getTestimonials(audience).filter((t) => isTrackActive(t.audience));
+}
+
 export function getLeadTrainer() {
-  return readJson<TrainerProfile>("trainer.json");
+  return readCmsJsonForTracks<TrainerProfile>("trainer.json");
 }
 
 export function getLibraryItems() {
@@ -218,8 +230,18 @@ function contentSortKey(iso: string, updatedAt?: string): string {
   return updatedAt ?? iso;
 }
 
+/** True when a library item is written for a track that is currently switched off. */
+export function isLibraryItemHidden(item: { audience: string }): boolean {
+  return item.audience !== "all" && !isTrackActive(item.audience);
+}
+
+/** Library items shown in public listings (hides engineer/PM articles while schools-only). */
+export function getActiveLibraryItems() {
+  return getLibraryItems().filter((item) => !isLibraryItemHidden(item));
+}
+
 export function getFeaturedLibraryItems(limit = 6) {
-  return getLibraryItems()
+  return getActiveLibraryItems()
     .filter((item) => item.featured)
     .sort((a, b) =>
       contentSortKey(b.publishedAt, b.updatedAt).localeCompare(
@@ -272,8 +294,13 @@ export function getAllCourseTracks(): { slug: AudienceSlug; course: CourseConten
   }));
 }
 
+/** Course tracks shown on the public marketing site (see src/lib/tracks.ts). */
+export function getActiveCourseTracks() {
+  return getAllCourseTracks().filter(({ slug }) => isTrackActive(slug));
+}
+
 export async function getMarkdownPage(filename: string) {
-  const file = readCmsText(filename);
+  const file = readCmsTextForTracks(filename);
   const { data, content } = matter(file);
   const processed = await remark().use(html).process(content);
   return { frontmatter: data as Record<string, string>, html: processed.toString() };

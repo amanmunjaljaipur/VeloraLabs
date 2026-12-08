@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getLeadTrainer } from "@/lib/content";
@@ -19,7 +20,11 @@ export function InstructorsSection({ compact = false, className }: InstructorsSe
         <SectionHeader
           eyebrow="About the instructors"
           title="Learn from Aman Munjal, founder of Verlin Labs"
-          subtitle="Live instruction, curriculum design, and corporate workshops - one educator across every track."
+          subtitle={
+            SCHOOLS_ONLY
+              ? "Live instruction and curriculum design for school students - taught by the founder himself."
+              : "Live instruction, curriculum design, and corporate workshops - one educator across every track."
+          }
           className="mb-10 md:mb-12"
         />
 

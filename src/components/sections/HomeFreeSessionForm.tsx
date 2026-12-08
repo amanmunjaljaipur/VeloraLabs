@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
 import { mapHomepageRoleToAudience } from "@/lib/audience-map";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { submitForm } from "@/lib/submit-to-sheets";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
@@ -63,11 +64,13 @@ export function HomeFreeSessionForm() {
             <h2 className="section-title">Start with a free 2-hour session</h2>
             <p className="section-subtitle mt-4 max-w-none">
               Experience clarity-first teaching live - mental models, hands-on exercises, and a
-              personalized path forward. No sales pitch.
+              suggested path forward. No sales pitch.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-text-secondary">
               {[
-                "Tailored to students, engineers, or product managers",
+                SCHOOLS_ONLY
+                  ? "Made for students in Classes 6-12, and parents are welcome"
+                  : "Tailored to students, engineers, or product managers",
                 "Live Q&A with real instructors",
                 "Leave with frameworks you can reuse immediately",
               ].map((item) => (
@@ -117,17 +120,26 @@ export function HomeFreeSessionForm() {
                     required
                   />
                   <Select
-                    label="Your role"
+                    label={SCHOOLS_ONLY ? "Who is this for?" : "Your role"}
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     required
-                    options={[
-                      { value: "", label: "Select your role" },
-                      { value: "Student", label: "Student" },
-                      { value: "Engineer", label: "Engineer" },
-                      { value: "Product Manager", label: "Product Manager" },
-                      { value: "Other", label: "Other" },
-                    ]}
+                    options={
+                      SCHOOLS_ONLY
+                        ? [
+                            { value: "", label: "Select one" },
+                            { value: "Student", label: "I am a student (Classes 6-12)" },
+                            { value: "Parent", label: "I am a parent booking for my child" },
+                            { value: "Teacher", label: "I am a teacher or school representative" },
+                          ]
+                        : [
+                            { value: "", label: "Select your role" },
+                            { value: "Student", label: "Student" },
+                            { value: "Engineer", label: "Engineer" },
+                            { value: "Product Manager", label: "Product Manager" },
+                            { value: "Other", label: "Other" },
+                          ]
+                    }
                   />
                   <Select
                     label="Preferred time"

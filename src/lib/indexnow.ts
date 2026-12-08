@@ -1,3 +1,4 @@
+import { isHiddenTrackPath } from "@/lib/tracks";
 import { getXmlSitemapEntries } from "@/lib/site-sitemap";
 import { SITE_ORIGIN } from "@/lib/seo";
 
@@ -9,7 +10,7 @@ const INDEXNOW_ENDPOINTS = [
 ] as const;
 
 /** Priority URLs crawled first - homepage, money pages, fresh SEO content. */
-export const PRIORITY_INDEX_URLS = [
+const ALL_PRIORITY_INDEX_URLS = [
   `${SITE_ORIGIN}/`,
   `${SITE_ORIGIN}/free-session`,
   `${SITE_ORIGIN}/programs`,
@@ -23,7 +24,13 @@ export const PRIORITY_INDEX_URLS = [
   `${SITE_ORIGIN}/faq`,
   `${SITE_ORIGIN}/contact`,
   `${SITE_ORIGIN}/corporate`,
+  `${SITE_ORIGIN}/schools`,
 ] as const;
+
+/** Same list minus pages of switched-off tracks (src/lib/tracks.ts). */
+export const PRIORITY_INDEX_URLS: readonly string[] = ALL_PRIORITY_INDEX_URLS.filter(
+  (url) => !isHiddenTrackPath(url.slice(SITE_ORIGIN.length) || "/")
+);
 
 export function getIndexNowKeyLocation(): string {
   return `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`;

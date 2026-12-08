@@ -1,4 +1,5 @@
-import { getAudiences, getCourseTrack, type AudienceSlug } from "@/lib/content";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
+import { getActiveAudiences, getCourseTrack, type AudienceSlug } from "@/lib/content";
 import { CoursePrice } from "@/components/ui/CoursePrice";
 import { Card } from "@/components/ui/Card";
 import { ArrowRight, Briefcase, Code, GraduationCap } from "lucide-react";
@@ -25,10 +26,12 @@ interface CourseTrackLinksProps {
 
 export function CourseTrackLinks({
   title = "Apply mental models in a live program",
-  subtitle = "Each track turns frameworks into hands-on projects, mentor feedback, and a capstone demo - pick the path that matches your role.",
+  subtitle = SCHOOLS_ONLY
+    ? "The student course turns frameworks into hands-on mini projects with live instructor feedback."
+    : "Each track turns frameworks into hands-on projects, mentor feedback, and a capstone demo - pick the path that matches your role.",
   className,
 }: CourseTrackLinksProps) {
-  const audiences = getAudiences();
+  const audiences = getActiveAudiences();
 
   return (
     <section className={className ?? "section-y border-t border-border bg-muted/20"}>
@@ -37,7 +40,7 @@ export function CourseTrackLinks({
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary md:text-base">
           {subtitle}
         </p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className={`mt-8 grid gap-5 ${SCHOOLS_ONLY ? "max-w-md" : "md:grid-cols-3"}`}>
           {audiences.map((audience) => {
             const course = getCourseTrack(audience.slug);
             const Icon = icons[audience.slug];

@@ -1,18 +1,17 @@
 # Verlin Labs
 
-> Verlin Labs (verlinlabs.com) is an India-based live online AI education company. It teaches how AI works underneath, through mental models and hands-on practice, so learners can use any AI tool well. Founder and Lead Trainer: Aman Munjal.
+> Verlin Labs (verlinlabs.com) is an India-based live online AI education company for school students in Classes 6-12, their parents and their schools. It teaches how AI works underneath, through mental models, safe supervised use and hands-on practice, so students can use any AI tool well. Founder and Lead Trainer: Aman Munjal.
 
-## Programs (live, online)
-- [AI for School Students](https://www.verlinlabs.com/ai-for-students): safety-first AI learning for school students. Introductory price ₹2,999 (list ₹9,999), 8 days, 2 phases.
-- [AI for College Engineers](https://www.verlinlabs.com/ai-for-engineers): practical GenAI, LLMs and RAG for engineering students. Introductory price ₹3,999 (list ₹14,999), 10 days, 3 phases.
-- [AI for Product Managers](https://www.verlinlabs.com/ai-for-pms): AI and GenAI product skills for PMs. Introductory price ₹6,999 (list ₹24,999), 16 days, 4 phases.
-- [Free 2-hour session](https://www.verlinlabs.com/free-session): a free live introductory session, always free.
+## For students and parents
+- [AI Explorers - AI course for school students](https://www.verlinlabs.com/courses): live online course for Classes 6-12. Introductory price ₹2,999 (list ₹9,999), 8 days, 2 phases, mini projects and a showcase.
+- [AI for School Students](https://www.verlinlabs.com/ai-for-students): safety-first AI learning for school students.
+- [Free 2-hour session](https://www.verlinlabs.com/free-session): a free live introductory session for students, parents welcome, always free.
 
-## Schools
-- [AI workshops for schools](https://www.verlinlabs.com/schools): live, safety-first AI workshops for school students in Classes 6-12, built on mental models and supervised, hands-on practice.
+## For schools
+- [AI workshops for schools](https://www.verlinlabs.com/schools): live, safety-first AI workshops for school students in Classes 6-12, built on mental models and supervised, hands-on practice. Schools enquire through the contact form. No public workshop price yet.
 
 ## Learn
-- [Blog](https://www.verlinlabs.com/blog): articles on AI mental models, GenAI and AI products.
+- [Blog](https://www.verlinlabs.com/blog): articles on AI mental models and AI for students.
 - [Mental models](https://www.verlinlabs.com/mental-models)
 - [Library](https://www.verlinlabs.com/library)
 - [Pricing](https://www.verlinlabs.com/pricing)
@@ -23,3 +22,6 @@
 - [Contact](https://www.verlinlabs.com/contact)
 - [YouTube](https://www.youtube.com/@VerlinLabs)
 - [Sitemap](https://www.verlinlabs.com/sitemap.xml)
+
+## Note
+The site focuses on school students and schools for now. Verlin Labs' earlier college-engineer, product-manager and corporate tracks are paused and not offered at present.

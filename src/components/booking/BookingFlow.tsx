@@ -13,6 +13,7 @@ import { cn, formatDate } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { isTrackActive, SCHOOLS_ONLY } from "@/lib/tracks";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,7 +90,15 @@ export function BookingFlow({ defaultAudience }: BookingFlowProps) {
     watch,
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { audience: defaultAudience || "" },
+    // Defaults to the student track; a ?audience= value for a switched-off track is ignored.
+    defaultValues: {
+      audience:
+        defaultAudience && isTrackActive(defaultAudience)
+          ? defaultAudience
+          : SCHOOLS_ONLY
+            ? "students"
+            : "",
+    },
   });
 
   const selectedAudience = watch("audience");
@@ -393,9 +402,9 @@ export function BookingFlow({ defaultAudience }: BookingFlowProps) {
           label="Audience Type"
           options={[
             { value: "", label: "Select your audience" },
-            { value: "students", label: "School Students (Classes 6–12)" },
-            { value: "engineers", label: "College Engineers" },
-            { value: "professionals", label: "Professionals" },
+            { value: "students", label: SCHOOLS_ONLY ? "School Students (Classes 6–12), parents and teachers" : "School Students (Classes 6–12)" },
+            ...(isTrackActive("engineers") ? [{ value: "engineers", label: "College Engineers" }] : []),
+            ...(isTrackActive("professionals") ? [{ value: "professionals", label: "Professionals" }] : []),
           ]}
           error={errors.audience?.message}
           {...register("audience")}

@@ -1,8 +1,9 @@
 import type { AudienceSlug } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
+import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
 
 /** Keyword-rich SERP titles & descriptions - unique per route; descriptions target 150–160 chars. */
-export const PAGE_SEO = {
+const BASE_PAGE_SEO = {
   home: {
     title: "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs",
     description:
@@ -420,6 +421,143 @@ export const PAGE_SEO = {
   },
 } as const;
 
+
+type SeoEntry = { title: string; description: string; keywords: readonly string[] };
+
+/**
+ * Schools-only overrides (see src/lib/tracks.ts). Applied on top of BASE_PAGE_SEO while only the
+ * student track is active; the original engineer/PM/corporate copy above is untouched.
+ */
+const SCHOOLS_ONLY_SEO: Partial<Record<keyof typeof BASE_PAGE_SEO, SeoEntry>> = {
+  home: {
+    title: "Verlin Labs - Live AI Classes for School Students (Classes 6-12)",
+    description:
+      "Live online AI classes for school students in Classes 6-12 in India. Start with a free 2-hour session. Mental models, safe supervised practice, and AI workshops for schools.",
+    keywords: [
+      "AI classes for school students",
+      "AI course for school students India",
+      "AI for Classes 6-12",
+      "AI classes for kids India",
+      "AI workshops for schools",
+      "AI literacy for schools",
+      "free AI session for students",
+      "mental models AI",
+      "learn AI safely students",
+      "Verlin Labs",
+    ],
+  },
+  courses: {
+    title: "AI Course for School Students (Classes 6-12) - AI Explorers",
+    description:
+      "AI Explorers is Verlin Labs' live online AI course for school students in Classes 6-12: 8 days, mental models, safe supervised practice and a final project. ₹2,999.",
+    keywords: [
+      "AI course for school students",
+      "AI course for Class 8",
+      "AI course for Class 10",
+      "AI classes for kids India",
+      "live AI classes for students",
+      "AI Explorers",
+      "Verlin Labs courses",
+    ],
+  },
+  programs: {
+    title: "AI Programs for School Students & Schools",
+    description:
+      "Verlin Labs programs for school students (Classes 6-12), their parents and schools: a free 2-hour session, the AI Explorers course and AI workshops for schools.",
+    keywords: [
+      "AI programs for school students",
+      "AI workshops for schools India",
+      "student AI program",
+      "AI literacy school program",
+      "Verlin Labs programs",
+    ],
+  },
+  freeSession: {
+    title: "Free 2-Hour AI Session for School Students & Parents",
+    description:
+      "Book a free 2-hour live AI session for students in Classes 6-12 and their parents. Mental models, hands-on exercises, safe supervised practice and Q&A. No credit card.",
+    keywords: [
+      "free AI session for students",
+      "free AI class for school students",
+      "free AI workshop India",
+      "AI demo class for kids",
+      "Verlin Labs free session",
+    ],
+  },
+  pricing: {
+    title: "Pricing - AI Explorers for School Students",
+    description:
+      "Verlin Labs pricing: a free 2-hour intro session, the AI Explorers course for school students at ₹2,999, and enquiries for AI workshops for schools.",
+    keywords: [
+      "AI course price for school students",
+      "AI classes fees India",
+      "AI course for kids price",
+      "Verlin Labs pricing",
+    ],
+  },
+  products: {
+    title: "Student Course & School Workshops",
+    description:
+      "What Verlin Labs offers: a free 2-hour session, the AI Explorers course for school students in Classes 6-12, and AI workshops for schools.",
+    keywords: [
+      "AI course for school students",
+      "AI workshops for schools",
+      "student AI program",
+      "Verlin Labs",
+    ],
+  },
+  caseStudies: {
+    title: "Learner Stories - Students & Parents",
+    description:
+      "Stories from students and parents who learned AI the mental-models way with Verlin Labs.",
+    keywords: ["AI learner stories", "student AI course reviews", "Verlin Labs"],
+  },
+  testimonials: {
+    title: "Student & Parent Testimonials",
+    description:
+      "What students and parents say about learning AI with Verlin Labs, the live online AI program for school students in Classes 6-12.",
+    keywords: ["AI course reviews students", "Verlin Labs testimonials"],
+  },
+  about: {
+    title: "About Verlin Labs - AI Education for School Students",
+    description:
+      "Verlin Labs is an India-based live online AI education company founded by Aman Munjal. We teach school students how AI works through mental models and supervised practice.",
+    keywords: ["about Verlin Labs", "Aman Munjal", "AI education India", "AI for school students"],
+  },
+  contact: {
+    title: "Contact Verlin Labs - Students, Parents & Schools",
+    description:
+      "Contact Verlin Labs about the free 2-hour session, the student AI course or AI workshops for your school.",
+    keywords: ["contact Verlin Labs", "AI workshop for schools enquiry", "AI course enquiry"],
+  },
+  faq: {
+    title: "AI Classes for School Students FAQ - Sessions & Course",
+    description:
+      "Answers for students and parents: the free 2-hour session, the AI Explorers course for Classes 6-12, safety, schedule and AI workshops for schools.",
+    keywords: ["AI classes for students FAQ", "AI course for kids questions", "Verlin Labs FAQ"],
+  },
+};
+
+/** Keys whose pages belong to a switched-off track: these get noindex (and redirect, see next.config.ts). */
+const TRACK_OF_KEY: Partial<Record<keyof typeof BASE_PAGE_SEO, "engineers" | "professionals" | "corporate">> = {
+  engineers: "engineers",
+  aiForEngineers: "engineers",
+  professionals: "professionals",
+  aiForPms: "professionals",
+  hubLlmsProductDiscovery: "professionals",
+  hubAiRoadmapPms: "professionals",
+  corporate: "corporate",
+};
+
+export const PAGE_SEO: typeof BASE_PAGE_SEO = SCHOOLS_ONLY
+  ? ({ ...BASE_PAGE_SEO, ...SCHOOLS_ONLY_SEO } as unknown as typeof BASE_PAGE_SEO)
+  : BASE_PAGE_SEO;
+
+export function isKeyHidden(key: keyof typeof BASE_PAGE_SEO): boolean {
+  const track = TRACK_OF_KEY[key];
+  return track ? !isTrackActive(track) : false;
+}
+
 const COURSE_SEO: Record<AudienceSlug, (typeof PAGE_SEO)[keyof typeof PAGE_SEO]> = {
   students: PAGE_SEO.students,
   engineers: PAGE_SEO.engineers,
@@ -445,6 +583,7 @@ export function courseTrackMetadata(slug: AudienceSlug, image: string) {
     keywords: seo.keywords,
     path: `/courses/${slug}`,
     image,
+    noIndex: !isTrackActive(slug),
   });
 }
 
@@ -460,6 +599,7 @@ export function staticPageMetadata(
     keywords: seo.keywords,
     path,
     image,
+    noIndex: isKeyHidden(key),
   });
 }
 

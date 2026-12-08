@@ -4,10 +4,11 @@ import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card } from "@/components/ui/Card";
 import { staticPageMetadata } from "@/lib/page-metadata";
-import { getTestimonials } from "@/lib/content";
+import { getActiveTestimonials } from "@/lib/content";
 import type { AudienceSlug } from "@/lib/content";
 import { Quote } from "lucide-react";
 import Link from "next/link";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 export const metadata = staticPageMetadata("caseStudies", "/case-studies");
 
@@ -26,7 +27,7 @@ const audienceHref: Record<AudienceSlug, string> = {
 };
 
 export default function CaseStudiesPage() {
-  const testimonials = getTestimonials();
+  const testimonials = getActiveTestimonials();
 
   return (
     <>
@@ -34,8 +35,12 @@ export default function CaseStudiesPage() {
       <PageHeader
         breadcrumbs={breadcrumbs}
         eyebrow="Case studies"
-        title="Real learners, in their own words"
-        subtitle="These are unedited accounts from students, engineers, and product managers who went through our programs - what changed for them, and why."
+        title={SCHOOLS_ONLY ? "Students and parents, in their words" : "Real learners, in their own words"}
+        subtitle={
+          SCHOOLS_ONLY
+            ? "What students and parents say about learning AI the Verlin Labs way."
+            : "These are unedited accounts from students, engineers, and product managers who went through our programs - what changed for them, and why."
+        }
         compact
       />
 
@@ -57,18 +62,20 @@ export default function CaseStudiesPage() {
                     href={audienceHref[t.audience]}
                     className="shrink-0 rounded-full bg-accent-teal/10 px-3 py-1 text-xs font-medium text-teal hover:bg-accent-teal/15"
                   >
-                    {audienceLabel[t.audience]} track
+                    {audienceLabel[t.audience]} course
                   </Link>
                 </div>
               </Card>
             ))}
           </div>
 
+          {!SCHOOLS_ONLY && (
           <p className="mt-8 text-center text-xs text-text-secondary">
             Every quote above is a real account from a learner or parent. We don&apos;t publish
             invented statistics - if a number matters to you, ask us directly on a free session
             and we&apos;ll walk you through what past cohorts actually experienced.
           </p>
+          )}
         </div>
       </section>
 
@@ -76,7 +83,7 @@ export default function CaseStudiesPage() {
         <div className="container-verlin text-center">
           <h2 className="section-title">Want a story like this?</h2>
           <p className="section-subtitle mx-auto">
-            Every case study above started with a free 2-hour session.
+            Start with a free 2-hour session and see how we teach.
           </p>
           <div className="mt-8">
             <ButtonLink href="/free-session" size="lg" variant="cta" className="shadow-glow-amber">
