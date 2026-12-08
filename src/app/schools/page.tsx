@@ -106,6 +106,11 @@ export default function SchoolsPage() {
                   See the student programme
                 </Button>
               </Link>
+              <Link href="/free-course">
+                <Button variant="secondary" size="lg">
+                  Free AI course for students
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -174,7 +179,11 @@ export default function SchoolsPage() {
           </Card>
 
           <p className="text-center text-sm text-text-secondary">
-            Prefer to experience the teaching first? Students and parents can join a{" "}
+            Want students to try it first? Share our{" "}
+            <Link href="/free-course" className="text-teal hover:underline">
+              free AI Basics course for Classes 6-10
+            </Link>
+            , six short lessons with activities. Or prefer to experience the teaching live? Students and parents can join a{" "}
             <Link href="/free-session" className="text-teal hover:underline">
               free 2-hour intro session
             </Link>
