@@ -1,4 +1,4 @@
-import { getSitemapUrls, submitUrlsToIndexNow } from "@/lib/indexnow";
+import { getSitemapUrlsWithBlogPosts, submitUrlsToIndexNow } from "@/lib/indexnow";
 import { NextResponse } from "next/server";
 
 /**
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const urls = getSitemapUrls();
+  const urls = await getSitemapUrlsWithBlogPosts();
   const results = await submitUrlsToIndexNow(urls);
 
   return NextResponse.json({

@@ -1,4 +1,5 @@
 import { BlogStudio } from "@/components/admin/BlogStudio";
+import { requireSuperAdmin } from "@/lib/cms/admin-auth";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -7,6 +8,7 @@ export const metadata = createMetadata({
   path: "/admin/blog",
 });
 
-export default function AdminBlogPage() {
-  return <BlogStudio />;
+export default async function AdminBlogPage() {
+  const isSuperAdmin = Boolean(await requireSuperAdmin());
+  return <BlogStudio isSuperAdmin={isSuperAdmin} />;
 }

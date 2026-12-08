@@ -127,6 +127,8 @@ export interface LibraryItem {
   updatedAt?: string;
   tags: string[];
   sections: LibrarySection[];
+  /** Optional Markdown body (manual blog posts) - rendered instead of `sections` when set. */
+  bodyMarkdown?: string;
   keyTakeaway: string;
   relatedSlugs: string[];
 }

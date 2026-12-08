@@ -1,5 +1,6 @@
 "use client";
 
+import { BlogManualPostForm } from "@/components/admin/BlogManualPostForm";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useToast } from "@/components/ui/Toast";
@@ -11,6 +12,7 @@ import {
   ExternalLink,
   Loader2,
   Pencil,
+  PenLine,
   Rocket,
   Sparkles,
   Trash2,
@@ -38,8 +40,9 @@ const STATUS_STYLE: Record<BlogPost["status"], string> = {
   published: "bg-teal/15 text-teal",
 };
 
-export function BlogStudio() {
+export function BlogStudio({ isSuperAdmin = false }: { isSuperAdmin?: boolean }) {
   const { toast } = useToast();
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -300,6 +303,17 @@ export function BlogStudio() {
         </form>
       </Card>
 
+      {isSuperAdmin ? (
+        <div id="blog-manual-form">
+        <BlogManualPostForm
+          key={editingPost?.id ?? "new"}
+          editingPost={editingPost}
+          onCancelEdit={() => setEditingPost(null)}
+          onSaved={load}
+        />
+        </div>
+      ) : null}
+
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Posts pipeline</h2>
         {posts.length === 0 ? (
@@ -348,6 +362,21 @@ export function BlogStudio() {
                           View
                         </Button>
                       </Link>
+                    ) : null}
+                    {isSuperAdmin ? (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          setEditingPost(post);
+                          document
+                            .getElementById("blog-manual-form")
+                            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                      >
+                        <PenLine className="mr-1 h-3.5 w-3.5" />
+                        Edit
+                      </Button>
                     ) : null}
                     {post.status !== "published" ? (
                       <Button

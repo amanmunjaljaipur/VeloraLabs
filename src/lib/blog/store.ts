@@ -160,6 +160,7 @@ export function blogPostToLibraryItem(post: BlogPost): LibraryItem {
     updatedAt: post.updatedAt,
     tags: post.tags,
     sections: post.sections,
+    bodyMarkdown: post.bodyMarkdown,
     keyTakeaway: post.keyTakeaway,
     relatedSlugs: post.relatedSlugs,
   };

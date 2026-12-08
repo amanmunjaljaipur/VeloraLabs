@@ -1,5 +1,5 @@
 import {
-  getSitemapUrls,
+  getSitemapUrlsWithBlogPosts,
   pingBingSitemap,
   pingGoogleSitemap,
   PRIORITY_INDEX_URLS,
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const urls = getSitemapUrls();
+  const urls = await getSitemapUrlsWithBlogPosts();
   const [priorityResults, results, googlePing, bingPing] = await Promise.all([
     submitUrlsToIndexNow([...PRIORITY_INDEX_URLS]),
     submitUrlsToIndexNow(urls),
