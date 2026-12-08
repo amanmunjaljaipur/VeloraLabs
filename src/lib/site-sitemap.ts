@@ -721,6 +721,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/corporate",
   ];
   const learnOrder = [
+    "/free-course",
     "/library",
     "/blog",
     "/mental-models",
@@ -762,7 +763,7 @@ export function buildSitemapSections(): SitemapSection[] {
       id === "programs"
         ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/engineers", "/courses/professionals", "/corporate"]
         : id === "learn"
-          ? ["/library", "/blog", "/mental-models", "/resources", "/newsletter", "/newsletter/archive"]
+          ? ["/free-course", "/library", "/blog", "/mental-models", "/resources", "/newsletter", "/newsletter/archive"]
           : id === "company"
             ? ["/about", "/testimonials", "/faq", "/contact"]
             : id === "legal"

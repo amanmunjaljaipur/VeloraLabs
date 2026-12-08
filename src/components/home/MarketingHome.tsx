@@ -36,6 +36,7 @@ import { getHomeContentData } from "@/lib/cms/home-content-data";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SeoRichTextSection } from "@/components/seo/SeoRichTextSection";
 import { HOME_SEO_BLOCK } from "@/lib/seo-content";
 
@@ -178,6 +179,23 @@ export function MarketingHome() {
       </SectionShell>
 
       <CinematicCta />
+
+      {SCHOOLS_ONLY && (
+        <SectionShell id="free-course" divider={false}>
+          <div className="stack-header">
+            <SectionHeader
+              eyebrow="Try it at home"
+              title="Free AI Basics course for Classes 6-10"
+              subtitle="Six short lessons with activities on how AI works, free to read any time. A good first step before the live session."
+            />
+          </div>
+          <p className="text-center">
+            <ButtonLink href="/free-course" variant="cta" size="lg">
+              Start the free course
+            </ButtonLink>
+          </p>
+        </SectionShell>
+      )}
 
       <HomeFreeSessionForm />
 
