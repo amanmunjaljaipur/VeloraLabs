@@ -1,4 +1,5 @@
 import { AuthorByline } from "@/components/sections/AuthorByline";
+import { BlogMarkdown } from "@/components/sections/BlogMarkdown";
 import { ArticleLearningPath } from "@/components/sections/ArticleLearningPath";
 import { ShareButtons } from "@/components/sections/ShareButtons";
 import { Badge } from "@/components/ui/Badge";
@@ -117,6 +118,11 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
           ))}
         </div>
 
+        {item.bodyMarkdown?.trim() ? (
+          <div className="mt-12">
+            <BlogMarkdown markdown={item.bodyMarkdown} />
+          </div>
+        ) : (
         <div className="mt-12 space-y-12">
           {item.sections.map((section) => (
             <section key={section.title}>
@@ -187,11 +193,14 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
             </section>
           ))}
         </div>
+        )}
 
+        {item.keyTakeaway?.trim() ? (
         <Card className="mt-12 border-teal/30 bg-gradient-to-br from-teal/10 to-transparent">
           <p className="text-xs font-medium uppercase tracking-wider text-teal">Key takeaway</p>
           <p className="mt-3 text-base font-medium leading-relaxed text-foreground">{item.keyTakeaway}</p>
         </Card>
+        ) : null}
 
         <div className="mt-12 border-t border-border pt-8">
           <p className="text-sm text-text-secondary">Found this useful? Pass it along.</p>

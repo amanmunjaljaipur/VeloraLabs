@@ -37,6 +37,12 @@ export interface BlogPost {
   updatedAt?: string;
   tags: string[];
   sections: BlogSection[];
+  /**
+   * Optional Markdown body written with the Blog Studio "Write post manually"
+   * form (supports inline images). When set, /blog renders this instead of
+   * `sections`; `sections` is still kept in sync as a plain-text fallback.
+   */
+  bodyMarkdown?: string;
   keyTakeaway: string;
   relatedSlugs: string[];
   /** Workflow */

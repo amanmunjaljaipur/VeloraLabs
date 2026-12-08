@@ -33,6 +33,15 @@ export function getSitemapUrls(): string[] {
   return getXmlSitemapEntries().map((entry) => entry.url);
 }
 
+/** Same as getSitemapUrls() plus published /blog/<slug> posts. */
+export async function getSitemapUrlsWithBlogPosts(): Promise<string[]> {
+  const { getBlogPostSitemapEntries } = await import("@/lib/blog/sitemap");
+  const base = getSitemapUrls();
+  const seen = new Set(base);
+  const posts = (await getBlogPostSitemapEntries()).map((e) => e.url).filter((u) => !seen.has(u));
+  return [...base, ...posts];
+}
+
 /** Legacy Google sitemap ping - deprecated since 2023; kept for logging only. */
 export async function pingGoogleSitemap(): Promise<{ ok: boolean; status: number }> {
   const sitemap = `${SITE_ORIGIN}/sitemap.xml`;

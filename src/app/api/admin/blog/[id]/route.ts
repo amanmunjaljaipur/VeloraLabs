@@ -1,10 +1,16 @@
-import { requireCmsEditor } from "@/lib/cms/admin-auth";
+import { requireCmsEditor, requireSuperAdmin } from "@/lib/cms/admin-auth";
+import {
+  applyManualEdit,
+  hasManualEditFields,
+  ManualPostError,
+  type ManualPostInput,
+} from "@/lib/blog/manual";
 import {
   deleteBlogPost,
   getBlogPost,
   saveBlogPost,
 } from "@/lib/blog/store";
-import type { BlogPostStatus } from "@/lib/blog/types";
+import type { BlogPost, BlogPostStatus } from "@/lib/blog/types";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -36,19 +42,43 @@ export async function PATCH(req: NextRequest, context: Ctx) {
     description?: string;
     summary?: string;
     featured?: boolean;
-  };
+  } & ManualPostInput;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
   }
 
-  const now = new Date().toISOString();
-  const next = { ...existing, updatedAt: now };
+  // Content edits from the "Write post manually" editor (body, slug, tags,
+  // cover image, key takeaway) are Super Admin only.
+  if (hasManualEditFields(body as Record<string, unknown>)) {
+    const superAdmin = await requireSuperAdmin();
+    if (!superAdmin) {
+      return NextResponse.json({ error: "Forbidden - Super Admin only" }, { status: 403 });
+    }
+  }
 
-  if (body.title?.trim()) next.title = body.title.trim();
-  if (body.description?.trim()) next.description = body.description.trim();
-  if (body.summary?.trim()) next.summary = body.summary.trim();
+  const now = new Date().toISOString();
+  let next: BlogPost = { ...existing, updatedAt: now };
+
+  try {
+    next = await applyManualEdit(next, {
+      title: body.title,
+      slug: body.slug,
+      description: body.description,
+      summary: body.summary,
+      bodyMarkdown: body.bodyMarkdown,
+      tags: body.tags,
+      image: body.image,
+      keyTakeaway: body.keyTakeaway,
+    });
+  } catch (error) {
+    if (error instanceof ManualPostError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    throw error;
+  }
+
   if (typeof body.featured === "boolean") next.featured = body.featured;
 
   if (body.status) {
