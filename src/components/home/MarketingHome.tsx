@@ -31,7 +31,7 @@ import {
   getFeaturedLibraryItems,
   getActiveTestimonials,
 } from "@/lib/content";
-import { SCHOOLS_ONLY } from "@/lib/tracks";
+import { SCHOOLS_ONLY, TESTIMONIALS_ENABLED } from "@/lib/tracks";
 import { getHomeContentData } from "@/lib/cms/home-content-data";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -234,6 +234,7 @@ export function MarketingHome() {
 
       <HomeFaq items={home.homeFaqs} />
 
+      {TESTIMONIALS_ENABLED && (
       <SectionShell id="testimonials" tinted>
         <div className="stack-header">
           <SectionHeader
@@ -256,6 +257,7 @@ export function MarketingHome() {
           </Link>
         </p>
       </SectionShell>
+      )}
 
       <Newsletter
         title={site.newsletter.title}

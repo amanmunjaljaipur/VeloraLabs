@@ -1,3 +1,4 @@
+import { TESTIMONIALS_ENABLED } from "@/lib/tracks";
 import type { PageBlock } from "@/lib/cms/page-builder-types";
 import { BlockErrorBoundary } from "@/components/page-builder/BlockErrorBoundary";
 import { AccordionBlockView } from "@/components/page-builder/blocks/AccordionBlockView";
@@ -116,7 +117,7 @@ export function BlockRenderer({ block }: { block: PageBlock }) {
     case "form-cta":
       return <FormCtaBlockView props={block.props} />;
     case "testimonials":
-      return <TestimonialsBlockView props={block.props} />;
+      return TESTIMONIALS_ENABLED ? <TestimonialsBlockView props={block.props} /> : null;
     case "logos":
       return <LogosBlockView props={block.props} />;
     case "team":

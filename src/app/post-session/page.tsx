@@ -10,7 +10,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { SCHOOLS_ONLY } from "@/lib/tracks";
+import { SCHOOLS_ONLY, TESTIMONIALS_ENABLED } from "@/lib/tracks";
 
 export const metadata: Metadata = {
   title: "Continue Your Journey",
@@ -83,6 +83,7 @@ export default async function PostSessionPage() {
         </div>
       </section>
 
+      {TESTIMONIALS_ENABLED && (
       <section className="py-16 bg-muted/30">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <h2 className="text-2xl font-semibold text-center mb-12">
@@ -95,6 +96,7 @@ export default async function PostSessionPage() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

@@ -2,7 +2,7 @@ import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { ALL_SOCIAL_URLS } from "@/lib/brand-social";
 import { getLeadTrainer } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
-import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
+import { SCHOOLS_ONLY, TESTIMONIALS_ENABLED, isTrackActive } from "@/lib/tracks";
 
 export function OrganizationJsonLd() {
   const trainer = getLeadTrainer();
@@ -58,7 +58,7 @@ export function OrganizationJsonLd() {
     ],
     sameAs: [
       ...ALL_SOCIAL_URLS,
-      `${SITE_ORIGIN}/testimonials`,
+      ...(TESTIMONIALS_ENABLED ? [`${SITE_ORIGIN}/testimonials`] : []),
       `${SITE_ORIGIN}/newsletter`,
       `${SITE_ORIGIN}/library`,
       `${SITE_ORIGIN}/mental-models`,

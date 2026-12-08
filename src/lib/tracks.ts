@@ -81,3 +81,15 @@ export function inactiveTrackRedirects(): { source: string; destination: string;
 export function isHiddenTrackPath(pathname: string): boolean {
   return inactiveTrackPages().some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
+
+/**
+ * Testimonials: Aman confirmed on 8 Dec 2026 that none of the testimonials on the site are real yet.
+ * While this is false, every testimonial card/carousel, the /testimonials page (307 to /),
+ * Review schema, testimonial counts and testimonial links are hidden across the site, whatever
+ * tracks are active. The testimonial data in content/testimonials.json is kept untouched.
+ * Flip to true (or set NEXT_PUBLIC_VERLIN_SHOW_TESTIMONIALS=1 and redeploy) once real, attributable quotes exist.
+ */
+export const TESTIMONIALS_ENABLED: boolean = process.env.NEXT_PUBLIC_VERLIN_SHOW_TESTIMONIALS === "1";
+
+/** Paths that only exist to show testimonials. */
+export const TESTIMONIAL_PAGES: readonly string[] = ["/testimonials", "/case-studies"];

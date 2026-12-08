@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { inactiveTrackPages, inactiveTrackRedirects } from "./src/lib/tracks";
+import { TESTIMONIALS_ENABLED, TESTIMONIAL_PAGES, inactiveTrackPages, inactiveTrackRedirects } from "./src/lib/tracks";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -58,6 +58,10 @@ const nextConfig: NextConfig = {
         ],
       },
       // Hidden tracks (see src/lib/tracks.ts): keep them out of search results while redirected.
+      ...(TESTIMONIALS_ENABLED ? [] : TESTIMONIAL_PAGES).map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       ...inactiveTrackPages().map((source) => ({
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
@@ -98,6 +102,10 @@ const nextConfig: NextConfig = {
         destination: "/corporate",
         permanent: true,
       },
+      // Testimonials are not real yet (Aman, 8 Dec 2026): the testimonial pages redirect temporarily to home.
+      ...(TESTIMONIALS_ENABLED
+        ? []
+        : TESTIMONIAL_PAGES.map((source) => ({ source, destination: "/", permanent: false as const }))),
     ];
   },
 };
