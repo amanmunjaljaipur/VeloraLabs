@@ -1,0 +1,70 @@
+{
+  "name": "Verlin Labs",
+  "tagline": "Clarity-first AI learning for school students",
+  "description": "Live online AI classes for school students in Classes 6-12. Free 2-hour session, mental models, safe supervised practice, and AI workshops for schools.",
+  "nav": [
+    {
+      "label": "Free Session",
+      "href": "/free-session"
+    },
+    {
+      "label": "For Schools",
+      "href": "/schools"
+    },
+    {
+      "label": "Courses",
+      "href": "/courses"
+    },
+    {
+      "label": "Mental Models",
+      "href": "/mental-models"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": {
+    "tagline": "I am Aman, a PM who has spent years building AI systems that move the needle. Verlin Labs is my attempt to make clear thinking about AI available to school students, their parents and their schools.",
+    "contact": {
+      "email": "contact@verlinlabs.com",
+      "location": "India",
+      "responseNote": "Response within 24–48 hours (India time)"
+    },
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/verlin-labs/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@VerlinLabs"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/Verlin_Labs"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=61588756291259"
+      },
+      {
+        "label": "Newsletter",
+        "href": "/newsletter"
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "Stay sharp on AI and technology",
+    "description": "Weekly mental models and clarity-first AI notes, in plain language - no noise.",
+    "cta": "Subscribe"
+  }
+}

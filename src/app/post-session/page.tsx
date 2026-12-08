@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CoursePrice } from "@/components/ui/CoursePrice";
 import { isEnrolledLearner } from "@/lib/enrollment";
-import { getCourses, getTestimonials } from "@/lib/content";
+import { getCourses, getActiveTestimonials } from "@/lib/content";
 import { Check } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 export const metadata: Metadata = {
   title: "Continue Your Journey",
@@ -16,8 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default async function PostSessionPage() {
+  // This page compares the PM program; while the site is schools-only send visitors to the student course.
+  if (SCHOOLS_ONLY) redirect("/courses");
   const courses = getCourses();
-  const testimonials = getTestimonials().slice(0, 3);
+  const testimonials = getActiveTestimonials().slice(0, 3);
   const session = await auth();
   const isEnrolled = session?.user
     ? isEnrolledLearner(session.user.email, session.user.role)

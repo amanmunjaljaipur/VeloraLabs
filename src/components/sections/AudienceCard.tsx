@@ -1,7 +1,7 @@
 "use client";
 
 import { Card } from "@/components/ui/Card";
-import { Briefcase, Code, GraduationCap, ArrowRight } from "lucide-react";
+import { Briefcase, Code, GraduationCap, ArrowRight, School, Users } from "lucide-react";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ const icons = {
   "graduation-cap": GraduationCap,
   code: Code,
   briefcase: Briefcase,
+  users: Users,
+  school: School,
 };
 
 interface AudienceCardProps {

@@ -1,14 +1,25 @@
 "use client";
 
 import { CountUp } from "@/components/ui/CountUp";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionReveal";
 
-const stats = [
+const ALL_STATS = [
   { value: "3", label: "Learning tracks" },
   { value: "16", label: "Max program days" },
   { value: "2hr", label: "Free intro session" },
   { value: "100%", label: "Clarity-first approach" },
 ];
+
+// Schools-only: facts taken from the public student course page (Classes 6-12, 8 days, free 2-hour session).
+const SCHOOL_STATS = [
+  { value: "6-12", label: "Classes covered" },
+  { value: "8", label: "Days in the student course" },
+  { value: "2hr", label: "Free intro session" },
+  { value: "Live", label: "Online classes, not recordings" },
+];
+
+const stats = SCHOOLS_ONLY ? SCHOOL_STATS : ALL_STATS;
 
 export function StatsBar() {
   return (

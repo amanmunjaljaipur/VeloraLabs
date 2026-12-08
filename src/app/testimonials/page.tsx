@@ -4,7 +4,8 @@ import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { TestimonialCard } from "@/components/sections/TestimonialCard";
 import { TestimonialSubmitForm } from "@/components/testimonials/TestimonialSubmitForm";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { getTestimonials } from "@/lib/content";
+import { getActiveTestimonials } from "@/lib/content";
+import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
 import { getApprovedSubmissionsAsTestimonials } from "@/lib/testimonial-submissions";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { TestimonialsJsonLd } from "@/components/seo/TestimonialsJsonLd";
@@ -39,7 +40,7 @@ const audienceSections: {
 
 export default async function TestimonialsPage() {
   const approvedSubmissions = await getApprovedSubmissionsAsTestimonials();
-  const testimonials = [...approvedSubmissions, ...getTestimonials()];
+  const testimonials = [...approvedSubmissions, ...getActiveTestimonials()].filter((t) => isTrackActive(t.audience));
 
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -54,7 +55,11 @@ export default async function TestimonialsPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="Social proof"
         title="What learners are saying"
-        subtitle="Real feedback from students, engineers, product managers, and parents who experienced clarity-first learning with Verlin Labs."
+        subtitle={
+          SCHOOLS_ONLY
+            ? "Feedback from students and parents who experienced clarity-first learning with Verlin Labs."
+            : "Real feedback from students, engineers, product managers, and parents who experienced clarity-first learning with Verlin Labs."
+        }
         image="/images/hq-testimonials.jpg"
         imageAlt="Learners connecting with clarity-first AI training"
         video="/videos/testimonials.mp4"
@@ -64,6 +69,7 @@ export default async function TestimonialsPage() {
       <section className="section-y">
         <div className="container-verlin !max-w-5xl space-y-14">
           {audienceSections.map((section) => {
+            if (!isTrackActive(section.key)) return null;
             const items = testimonials.filter((t) => t.audience === section.key);
 
             if (items.length === 0) return null;
@@ -109,8 +115,8 @@ export default async function TestimonialsPage() {
             <ButtonLink href="/free-session" size="lg" variant="cta">
               Book free session
             </ButtonLink>
-            <ButtonLink href="/programs" size="lg" variant="secondary">
-              View programs
+            <ButtonLink href="/courses" size="lg" variant="secondary">
+              View the student course
             </ButtonLink>
           </div>
         </div>

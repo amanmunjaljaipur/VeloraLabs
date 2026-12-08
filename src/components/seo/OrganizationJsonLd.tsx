@@ -2,6 +2,7 @@ import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { ALL_SOCIAL_URLS } from "@/lib/brand-social";
 import { getLeadTrainer } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
+import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
 
 export function OrganizationJsonLd() {
   const trainer = getLeadTrainer();
@@ -14,9 +15,12 @@ export function OrganizationJsonLd() {
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/icon.png`,
     image: `${SITE_ORIGIN}/images/brand-hero-clarity.jpg`,
-    description:
-      "Verlin Labs is a clarity-first AI education platform in India offering live training, mental models, free intro sessions, and hands-on programs for school students, college engineers, and product managers.",
-    slogan: "Clarity-first learning for the AI age",
+    description: SCHOOLS_ONLY
+      ? "Verlin Labs is a live online AI education company in India. It teaches school students in Classes 6-12 how AI works through mental models and supervised, hands-on practice, with a free 2-hour intro session and AI workshops for schools."
+      : "Verlin Labs is a clarity-first AI education platform in India offering live training, mental models, free intro sessions, and hands-on programs for school students, college engineers, and product managers.",
+    slogan: SCHOOLS_ONLY
+      ? "Clarity-first AI learning for school students"
+      : "Clarity-first learning for the AI age",
     email: CONTACT_EMAIL,
     foundingDate: "2025",
     areaServed: {
@@ -49,7 +53,7 @@ export function OrganizationJsonLd() {
         contactType: "sales",
         areaServed: "IN",
         availableLanguage: "English",
-        description: "Corporate AI workshop inquiries",
+        description: SCHOOLS_ONLY ? "School workshop enquiries" : "Corporate AI workshop inquiries",
       },
     ],
     sameAs: [
@@ -59,18 +63,28 @@ export function OrganizationJsonLd() {
       `${SITE_ORIGIN}/library`,
       `${SITE_ORIGIN}/mental-models`,
     ],
-    knowsAbout: [
-      "Artificial intelligence training",
-      "Mental models for technology",
-      "Large language models",
-      "Transformers and attention",
-      "Retrieval-augmented generation",
-      "AI product management",
-      "Prompt engineering",
-      "Corporate AI literacy",
-      "AI education for students",
-      "Live online workshops India",
-    ],
+    knowsAbout: SCHOOLS_ONLY
+      ? [
+          "Artificial intelligence education for school students",
+          "Mental models for technology",
+          "Large language models",
+          "Safe and responsible AI use",
+          "Prompt basics",
+          "AI literacy workshops for schools",
+          "Live online workshops India",
+        ]
+      : [
+          "Artificial intelligence training",
+          "Mental models for technology",
+          "Large language models",
+          "Transformers and attention",
+          "Retrieval-augmented generation",
+          "AI product management",
+          "Prompt engineering",
+          "Corporate AI literacy",
+          "AI education for students",
+          "Live online workshops India",
+        ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Verlin Labs AI Programs",
@@ -79,26 +93,34 @@ export function OrganizationJsonLd() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Course",
-            name: "AI Training for School Students",
+            name: "AI Explorers - AI Training for School Students",
             url: `${SITE_ORIGIN}/courses/students`,
           },
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Course",
-            name: "AI Training for College Engineers",
-            url: `${SITE_ORIGIN}/courses/engineers`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Course",
-            name: "AI Training for Product Managers",
-            url: `${SITE_ORIGIN}/courses/professionals`,
-          },
-        },
+        ...(isTrackActive("engineers")
+          ? [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Course",
+                  name: "AI Training for College Engineers",
+                  url: `${SITE_ORIGIN}/courses/engineers`,
+                },
+              },
+            ]
+          : []),
+        ...(isTrackActive("professionals")
+          ? [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Course",
+                  name: "AI Training for Product Managers",
+                  url: `${SITE_ORIGIN}/courses/professionals`,
+                },
+              },
+            ]
+          : []),
         {
           "@type": "Offer",
           itemOffered: {
@@ -107,14 +129,30 @@ export function OrganizationJsonLd() {
             url: `${SITE_ORIGIN}/free-session`,
           },
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Corporate AI Literacy Workshops",
-            url: `${SITE_ORIGIN}/corporate`,
-          },
-        },
+        ...(SCHOOLS_ONLY
+          ? [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "AI Workshops for Schools",
+                  url: `${SITE_ORIGIN}/schools`,
+                },
+              },
+            ]
+          : []),
+        ...(isTrackActive("corporate")
+          ? [
+              {
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: "Corporate AI Literacy Workshops",
+                  url: `${SITE_ORIGIN}/corporate`,
+                },
+              },
+            ]
+          : []),
       ],
     },
   };

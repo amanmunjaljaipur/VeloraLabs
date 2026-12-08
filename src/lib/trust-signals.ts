@@ -1,4 +1,4 @@
-import { readCmsJson } from "@/lib/cms/store";
+import { readCmsJsonForTracks } from "@/lib/cms/track-overlay";
 
 export interface TrustChannel {
   name: string;
@@ -29,5 +29,5 @@ export interface TrustSignals {
 }
 
 export function getTrustSignals(): TrustSignals {
-  return readCmsJson<TrustSignals>("trust-signals.json");
+  return readCmsJsonForTracks<TrustSignals>("trust-signals.json");
 }

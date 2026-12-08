@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { BookingSection } from "./BookingSection";
 import { Card } from "@/components/ui/Card";
 import { CheckCircle2 } from "lucide-react";
@@ -5,7 +6,7 @@ import { SITE_IMAGE_ALT } from "@/lib/image-alt";
 import Image from "next/image";
 
 const highlights = [
-  "Tailored to your background",
+  SCHOOLS_ONLY ? "Pitched at the student's class" : "Tailored to your background",
   "Live mental model walkthrough",
   "Hands-on exercise included",
   "Resource pack after session",
@@ -51,7 +52,7 @@ export function FreeSessionBooking() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-dark)]/80 via-[var(--surface-dark)]/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
-                  <p className="text-sm font-medium text-white">Live, interactive, and tailored to you</p>
+                  <p className="text-sm font-medium text-white">Live, interactive, and pitched at the student</p>
                 </div>
               </div>
             </div>

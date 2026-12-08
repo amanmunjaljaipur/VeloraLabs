@@ -8,12 +8,15 @@ import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { isTrackActive } from "@/lib/tracks";
 
-const AUDIENCE_OPTIONS: { value: "students" | "engineers" | "professionals"; label: string }[] = [
+const ALL_AUDIENCE_OPTIONS: { value: "students" | "engineers" | "professionals"; label: string }[] = [
   { value: "students", label: "Student / parent" },
   { value: "engineers", label: "Engineer" },
   { value: "professionals", label: "Product manager / leader" },
 ];
+
+const AUDIENCE_OPTIONS = ALL_AUDIENCE_OPTIONS.filter((o) => isTrackActive(o.value));
 
 export function TestimonialSubmitForm() {
   const { data: session, status } = useSession();
@@ -129,7 +132,7 @@ export function TestimonialSubmitForm() {
             type="text"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            placeholder="e.g. Senior Product Manager"
+            placeholder={isTrackActive("professionals") ? "e.g. Senior Product Manager" : "e.g. Class 9 student, or Parent of a Class 7 student"}
             maxLength={100}
             className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-teal"
           />

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { useToast } from "@/components/ui/Toast";
 import { submitForm } from "@/lib/submit-to-sheets";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,6 +23,9 @@ const TOPICS = [
   { value: "media", label: "Media / Press" },
   { value: "other", label: "Other" },
 ] as const;
+
+/** Topics offered in the dropdown. Corporate is hidden while the site is schools-only (src/lib/tracks.ts). */
+const VISIBLE_TOPICS = SCHOOLS_ONLY ? TOPICS.filter((t) => t.value !== "corporate") : TOPICS;
 
 const CONTACT_METHODS = [
   { value: "email", label: "Email" },
@@ -64,13 +68,13 @@ function formatMessage(data: FormData): string {
   return lines.join("\n");
 }
 
-const TOPIC_VALUES = TOPICS.map((t) => t.value);
 
 function resolveTopicFromQuery(value: string | null): FormData["topic"] {
-  if (value && TOPIC_VALUES.includes(value as FormData["topic"])) {
+  if (value && VISIBLE_TOPICS.some((t) => t.value === value)) {
     return value as FormData["topic"];
   }
-  return "general";
+  // Schools-only: default to the free-session enquiry (students and parents); schools pick "School Workshop Enquiry".
+  return SCHOOLS_ONLY ? "free-session" : "general";
 }
 
 export function ContactForm() {
@@ -171,7 +175,7 @@ export function ContactForm() {
 
         <Select
           label="I am reaching out about *"
-          options={TOPICS.map((t) => ({ value: t.value, label: t.label }))}
+          options={VISIBLE_TOPICS.map((t) => ({ value: t.value, label: t.label }))}
           error={errors.topic?.message}
           {...register("topic")}
         />

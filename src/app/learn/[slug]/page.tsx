@@ -3,7 +3,7 @@ import { SemanticHubPage } from "@/components/sections/SemanticHubPage";
 import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
 import { HowToJsonLd } from "@/components/seo/HowToJsonLd";
 import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
-import { PAGE_SEO } from "@/lib/page-metadata";
+import { PAGE_SEO, isKeyHidden } from "@/lib/page-metadata";
 import { getSemanticHub, getAllSemanticHubSlugs } from "@/lib/semantic-hubs";
 import { createMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: seo.description,
     keywords: seo.keywords,
     path: hub.path,
+    noIndex: isKeyHidden(hub.seoKey),
   });
 }
 

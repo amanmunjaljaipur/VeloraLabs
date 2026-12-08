@@ -5,7 +5,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card } from "@/components/ui/Card";
 import { CoursePrice } from "@/components/ui/CoursePrice";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { getAllCourseTracks } from "@/lib/content";
+import { getActiveCourseTracks } from "@/lib/content";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Code, GraduationCap } from "lucide-react";
@@ -37,7 +38,7 @@ const trackImages = {
 };
 
 export default function CoursesPage() {
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
 
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -51,9 +52,13 @@ export default function CoursesPage() {
       <BreadcrumbJsonLd items={breadcrumbs} currentPath="/courses" />
       <PageHeader
         breadcrumbs={breadcrumbs}
-        eyebrow="Learning tracks"
-        title="Courses"
-        subtitle="Choose the course that fits your stage - each track includes the full syllabus and session structure."
+        eyebrow={SCHOOLS_ONLY ? "Student course" : "Learning tracks"}
+        title={SCHOOLS_ONLY ? "AI Course for School Students" : "Courses"}
+        subtitle={
+          SCHOOLS_ONLY
+            ? "AI Explorers - a live online course for Classes 6-12. See the full syllabus and session structure."
+            : "Choose the course that fits your stage - each track includes the full syllabus and session structure."
+        }
         image={BRAND_MEDIA.courses.image}
         imageAlt={BRAND_MEDIA.courses.alt}
         video={BRAND_MEDIA.courses.video}
@@ -61,7 +66,7 @@ export default function CoursesPage() {
 
       <section className="section-y">
         <div className="container-verlin">
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className={SCHOOLS_ONLY ? "mx-auto grid max-w-xl gap-6" : "grid gap-6 md:grid-cols-3"}>
             {tracks.map(({ slug, course }) => {
               const Icon = icons[slug];
               const dayCount = course.phases.reduce((sum, p) => sum + p.days.length, 0);
@@ -114,15 +119,30 @@ export default function CoursesPage() {
         <div className="container-verlin">
           <SectionHeader
             eyebrow="Get started"
-            title="Not sure which course fits?"
-            subtitle="Start with a free 2-hour session - we will help you pick the right path."
+            title={SCHOOLS_ONLY ? "Not sure yet?" : "Not sure which course fits?"}
+            subtitle={
+              SCHOOLS_ONLY
+                ? "Start with a free 2-hour session - students and parents can see how we teach first."
+                : "Start with a free 2-hour session - we will help you pick the right path."
+            }
             className="mb-8"
           />
           <div className="text-center">
             <ButtonLink href="/free-session" size="lg" variant="cta" className="shadow-glow-amber">
               Book Free 2-Hour Session
             </ButtonLink>
-            <p className="mt-2 text-xs text-text-muted">No commitment · We&apos;ll help you choose</p>
+            <p className="mt-2 text-xs text-text-muted">
+              {SCHOOLS_ONLY ? (
+                <>
+                  No commitment · Are you a school?{" "}
+                  <Link href="/schools" className="text-teal hover:underline">
+                    Enquire about workshops
+                  </Link>
+                </>
+              ) : (
+                "No commitment · We'll help you choose"
+              )}
+            </p>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { Accordion } from "@/components/ui/Accordion";
 import { Card } from "@/components/ui/Card";
 import { Clock, MapPin, Users } from "lucide-react";
@@ -12,12 +13,13 @@ const faqs = [
   {
     question: "Can I book a session directly?",
     answer:
-      "Yes. For the fastest path to a free 2-hour session, use our booking page at /free-session. The contact form is best for custom questions, teams, or partnerships.",
+      "Yes. For the fastest path to a free 2-hour session, use our booking page at /free-session. The contact form is best for custom questions, school workshops, or partnerships.",
   },
   {
-    question: "Do you offer corporate or team training?",
-    answer:
-      "Yes. We run clarity-first workshops for teams - tailored examples, live Q&A, and follow-up resources. Mention your team size and goals in the form and we will share options.",
+    question: SCHOOLS_ONLY ? "Do you run AI workshops for schools?" : "Do you offer corporate or team training?",
+    answer: SCHOOLS_ONLY
+      ? "Yes. We run live, safety-first AI workshops for students in Classes 6-12. Choose the school enquiry topic, then mention your school, the classes and the number of students, and we will share options."
+      : "Yes. We run clarity-first workshops for teams - tailored examples, live Q&A, and follow-up resources. Mention your team size and goals in the form and we will share options.",
   },
   {
     question: "Is there a physical office I can visit?",

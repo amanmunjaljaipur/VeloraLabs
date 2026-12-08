@@ -23,12 +23,16 @@ const levelOptions = [
   { value: "Advanced", label: "Advanced" },
 ];
 
-const audienceOptions = [
+import { isTrackActive } from "@/lib/tracks";
+
+const ALL_AUDIENCE_OPTIONS = [
   { value: "", label: "All" },
   { value: "students", label: "Students" },
   { value: "engineers", label: "Engineers" },
   { value: "professionals", label: "Product Managers" },
 ];
+
+const audienceOptions = ALL_AUDIENCE_OPTIONS.filter((o) => !o.value || isTrackActive(o.value));
 
 const formatOptions = [
   { value: "", label: "All" },

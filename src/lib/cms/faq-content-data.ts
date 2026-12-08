@@ -1,5 +1,5 @@
 import type { SiteFaqCategory } from "@/lib/cms/faq-content-types";
-import { readCmsJson } from "@/lib/cms/store";
+import { readCmsJsonForTracks } from "@/lib/cms/track-overlay";
 
 export type { SiteFaqCategory } from "@/lib/cms/faq-content-types";
 
@@ -8,7 +8,7 @@ interface FaqContentFile {
 }
 
 export function getSiteFaqCategories(): SiteFaqCategory[] {
-  return readCmsJson<FaqContentFile>("faq-content.json").categories;
+  return readCmsJsonForTracks<FaqContentFile>("faq-content.json").categories;
 }
 
 export function getTotalFaqCount(): number {

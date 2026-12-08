@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "headline": "Verlin Labs - AI that school students actually understand",
+    "subheadline": "Live online AI classes for students in Classes 6-12. A new AI app shows up every month, so we teach the thinking behind the tools - through everyday mental models and safe, supervised practice - and the next one feels familiar in minutes. Start with a free 2-hour live session: no pitch, no card, parents welcome.",
+    "illustration": "/images/audience-students-premium.jpg",
+    "illustrationAlt": "School students learning AI concepts together",
+    "video": "/videos/hero-neural.mp4"
+  },
+  "whatWeCover": [
+    "Mental Models",
+    "How AI Works",
+    "Safe AI Use",
+    "Live Classes",
+    "Hands-on Projects",
+    "Prompting Basics"
+  ],
+  "howItWorks": [
+    {
+      "step": 1,
+      "title": "Discover",
+      "description": "Start with a free 2-hour live session. Students and parents can see how we teach before deciding anything.",
+      "icon": "calendar"
+    },
+    {
+      "step": 2,
+      "title": "Understand",
+      "description": "Learn how AI works through everyday analogies and mental models, with no jargon until the idea is clear.",
+      "icon": "brain"
+    },
+    {
+      "step": 3,
+      "title": "Build",
+      "description": "Try safe, supervised AI tools and work on a mini project from early on.",
+      "icon": "wrench"
+    },
+    {
+      "step": 4,
+      "title": "Showcase",
+      "description": "Present your mini project to teachers and parents.",
+      "icon": "rocket"
+    }
+  ],
+  "howItWorksIllustration": {
+    "src": "/images/brand-journey.jpg",
+    "alt": "Learning path stages",
+    "video": "/videos/journey.mp4"
+  },
+  "learningIllustrations": {
+    "mentalModels": {
+      "src": "/images/brand-mental-models-framework-v2.jpg",
+      "alt": "Mental models, not tool lists - a dozen scattered tools converging into one reusable Information, Framework, Clarity core"
+    },
+    "handsOn": {
+      "src": "/images/brand-hands-on.jpg",
+      "alt": "Modular project assembly",
+      "video": "/videos/hands-on.mp4"
+    }
+  },
+  "homeFaqs": [
+    {
+      "question": "Is the free session really free?",
+      "answer": "Yes - completely free with no hidden fees and no credit card. It is a live 2-hour session where students (and parents, if they like) see how we teach before deciding anything."
+    },
+    {
+      "question": "Who is Verlin Labs for?",
+      "answer": "School students in Classes 6-12, their parents, and schools. Parents are welcome to join the free session, and schools can enquire about live AI workshops for their students."
+    },
+    {
+      "question": "What is a mental model?",
+      "answer": "A simple picture of how something works. For example, thinking of ChatGPT as a very well-read friend who is quick, helpful and sometimes confidently wrong. Once students have the picture in their head, new apps and buzzwords stop feeling like a fresh mystery every time."
+    },
+    {
+      "question": "Does my child need any coding or AI background?",
+      "answer": "No. We start from zero, use everyday analogies and plain language, and introduce jargon only after the idea itself is clear."
+    },
+    {
+      "question": "Is it safe for children?",
+      "answer": "Safe use is part of what we teach. Students learn clear do's and don'ts for AI assistants, privacy basics, and when to trust - and not trust - an AI answer. Tool use is supervised."
+    },
+    {
+      "question": "How is this different from YouTube or other online courses?",
+      "answer": "Honestly, there is a lot of good free material on YouTube. The difference here is that we teach live, slow down for the mental models, answer students' messy questions on the spot, and finish with a small project they can show their parents and teachers."
+    },
+    {
+      "question": "What happens after the free session?",
+      "answer": "You receive a summary and optional next steps. If the student course fits, we share enrollment details - no pressure and no hard sell."
+    },
+    {
+      "question": "How much does the student course cost?",
+      "answer": "The AI Explorers course for school students (Classes 6-12, 8 days, live online) is ₹2,999. The free 2-hour session costs nothing and needs no credit card."
+    },
+    {
+      "question": "What do students learn?",
+      "answer": "What AI really is and is not, how apps and the internet work with privacy basics, using AI assistants responsibly for homework help and curiosity, mental models for learning any new technology, beginner prompting, and a mini project with a showcase."
+    },
+    {
+      "question": "Do you run workshops for schools?",
+      "answer": "Yes. We are taking enquiries from schools in Pune and across India for live, safety-first AI workshops for Classes 6-12. Tell us about your school on the school enquiry page and we will reply with format options and indicative pricing."
+    },
+    {
+      "question": "Can I reschedule my session?",
+      "answer": "Yes. Use the link in your confirmation email to reschedule up to 24 hours before your session."
+    },
+    {
+      "question": "Where is Verlin Labs based?",
+      "answer": "Verlin Labs is based in India and runs live online sessions for learners nationwide. Sessions are scheduled in India Standard Time (IST)."
+    }
+  ],
+  "testimonialAvatars": {
+    "Priya Sharma": "/images/avatar-priya-sharma.jpg",
+    "Arjun Mehta": "/images/avatar-arjun-mehta.jpg",
+    "Sarah Chen": "/images/avatar-sarah-chen.jpg",
+    "Rajesh Kumar": "/images/avatar-rajesh-kumar.jpg",
+    "David Okonkwo": "/images/avatar-david-okonkwo.jpg",
+    "Maria Gonzalez": "/images/avatar-maria-gonzalez.jpg"
+  },
+  "freeSessionIllustration": {
+    "src": "/images/brand-free-session.jpg",
+    "alt": "Session atmosphere",
+    "video": "/videos/free-session.mp4"
+  }
+}

@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { TrainerProfile as TrainerProfileData } from "@/lib/content";
@@ -16,7 +17,11 @@ export function TrainerProfile({ trainer }: TrainerProfileProps) {
         <SectionHeader
           eyebrow="About the instructors"
           title="Meet Aman Munjal - founder & lead instructor"
-          subtitle="Learn directly from the educator who designed Verlin Labs' mental-model curriculum across every track."
+          subtitle={
+            SCHOOLS_ONLY
+              ? "Learn directly from the educator who designed Verlin Labs' mental-model curriculum."
+              : "Learn directly from the educator who designed Verlin Labs' mental-model curriculum across every track."
+          }
           className="mb-12 md:mb-16"
         />
 

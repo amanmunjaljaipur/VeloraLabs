@@ -1,8 +1,8 @@
-import { getTestimonials } from "@/lib/content";
+import { getActiveTestimonials } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
 
 export function TestimonialsJsonLd() {
-  const testimonials = getTestimonials();
+  const testimonials = getActiveTestimonials();
 
   const jsonLd = {
     "@context": "https://schema.org",

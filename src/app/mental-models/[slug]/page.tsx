@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MentalModelArticle } from "@/components/sections/MentalModelArticle";
@@ -117,7 +118,11 @@ export default async function MentalModelDetailPage({
 
       <CourseTrackLinks
         title="Turn this mental model into practice"
-        subtitle="Live programs connect frameworks to real projects - with mentor feedback and a demo-day capstone on every track."
+        subtitle={
+          SCHOOLS_ONLY
+            ? "Live programs connect frameworks to real projects - with instructor feedback and a student showcase."
+            : "Live programs connect frameworks to real projects - with mentor feedback and a demo-day capstone on every track."
+        }
         className="section-y border-t border-border bg-muted/15"
       />
 

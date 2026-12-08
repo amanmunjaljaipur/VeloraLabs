@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { inactiveTrackPages, inactiveTrackRedirects } from "./src/lib/tracks";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -56,6 +57,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Hidden tracks (see src/lib/tracks.ts): keep them out of search results while redirected.
+      ...inactiveTrackPages().map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/(.*)",
         headers: securityHeaders,
@@ -64,6 +70,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Temporary (307) redirects for tracks that are switched off. Must stay first so they
+      // win over the permanent rules below. Driven by ACTIVE_TRACKS in src/lib/tracks.ts.
+      ...inactiveTrackRedirects(),
       {
         source: "/for/:slug",
         destination: "/courses/:slug",

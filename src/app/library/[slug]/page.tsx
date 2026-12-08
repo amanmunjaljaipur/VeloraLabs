@@ -5,7 +5,7 @@ import { LibraryArticle } from "@/components/sections/LibraryArticle";
 import { ContentCard } from "@/components/sections/ContentCard";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { Button } from "@/components/ui/Button";
-import { getLibraryItem, getLibraryItems } from "@/lib/content";
+import { getLibraryItem, getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { trimMetaDescription } from "@/lib/meta-description";
 import { createMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -32,6 +32,7 @@ export async function generateMetadata({
     path: `/library/${slug}`,
     image: item.image,
     type: "article",
+    noIndex: isLibraryItemHidden(item),
   });
 }
 

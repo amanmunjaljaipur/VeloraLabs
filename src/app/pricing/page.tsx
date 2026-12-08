@@ -10,6 +10,7 @@ import { getIntroPricing } from "@/lib/pricing";
 import { getAllCourseTracks } from "@/lib/content";
 import { Check, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
 
 export const metadata = staticPageMetadata("pricing", "/pricing");
 
@@ -29,6 +30,8 @@ function Feature({ text }: TierFeature) {
 }
 
 export default function PricingPage() {
+  const showProfessional = isTrackActive("engineers") || isTrackActive("professionals");
+  const showEnterprise = isTrackActive("corporate");
   const tracks = getAllCourseTracks();
   const studentTrack = tracks.find((t) => t.slug === "students")!;
   const engineerTrack = tracks.find((t) => t.slug === "engineers")!;
@@ -45,14 +48,18 @@ export default function PricingPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="Pricing"
         title="Simple, transparent pricing"
-        subtitle="Start free. Pick the track that fits where you are - school, college, or work. No hidden fees, no recurring subscription traps."
+        subtitle={
+          SCHOOLS_ONLY
+            ? "Start free. Then the AI Explorers course for school students. No hidden fees, no recurring subscription."
+            : "Start free. Pick the track that fits where you are - school, college, or work. No hidden fees, no recurring subscription traps."
+        }
         compact
         align="center"
       />
 
       <section className="section-y pt-0">
         <div className="container-verlin">
-          <div className="grid gap-6 lg:grid-cols-4">
+          <div className={`grid gap-6 ${SCHOOLS_ONLY ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {/* Free trial tier */}
             <Card className="flex flex-col p-6 md:p-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
@@ -100,7 +107,8 @@ export default function PricingPage() {
               </ButtonLink>
             </Card>
 
-            {/* Professional tier - covers Engineers + PMs */}
+            {/* Professional tier - covers Engineers + PMs (hidden while schools-only) */}
+            {showProfessional && (
             <Card variant="glass" className="flex flex-col border-2 border-accent-teal/40 p-6 shadow-glow-teal md:p-7">
               <div className="flex items-center gap-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal">Professional</p>
@@ -141,8 +149,30 @@ export default function PricingPage() {
                 </ButtonLink>
               </div>
             </Card>
+            )}
 
-            {/* Enterprise tier */}
+            {/* Schools tier - shown while schools-only; no price is published for school workshops yet */}
+            {SCHOOLS_ONLY && (
+              <Card className="flex flex-col p-6 md:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+                  Schools
+                </p>
+                <h3 className="mt-2 text-xl font-semibold text-foreground">AI Workshops for Schools</h3>
+                <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">Enquire</p>
+                <p className="mt-1 text-xs text-text-secondary">Tell us about your school and we will reply</p>
+                <ul className="mt-6 flex-1 space-y-3">
+                  <Feature text="Live, safety-first workshops for Classes 6-12" />
+                  <Feature text="Mental models and supervised, hands-on practice" />
+                  <Feature text="Tell us your school and class range - we reply with details" />
+                </ul>
+                <ButtonLink href="/schools" size="md" className="mt-6 w-full" variant="secondary">
+                  Enquire for your school
+                </ButtonLink>
+              </Card>
+            )}
+
+            {/* Enterprise tier (hidden while schools-only) */}
+            {showEnterprise && (
             <Card className="flex flex-col p-6 md:p-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                 Enterprise
@@ -160,6 +190,7 @@ export default function PricingPage() {
                 Contact sales
               </ButtonLink>
             </Card>
+            )}
           </div>
 
           <p className="mt-8 text-center text-xs text-text-secondary">
@@ -179,7 +210,11 @@ export default function PricingPage() {
           <SectionHeader
             eyebrow="Not sure which plan?"
             title="Start with the free session"
-            subtitle="Every learner starts here - we help you pick the right paid track after you have met your instructor."
+            subtitle={
+              SCHOOLS_ONLY
+                ? "Students and parents start here - meet your instructor, then decide on the course."
+                : "Every learner starts here - we help you pick the right paid track after you have met your instructor."
+            }
             className="mb-8"
           />
           <div className="text-center">

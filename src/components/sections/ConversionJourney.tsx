@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { CalendarCheck, ClipboardCheck, Rocket, UserPlus } from "lucide-react";
 
 const STEPS = [
@@ -23,7 +24,9 @@ const STEPS = [
     icon: ClipboardCheck,
     step: "3",
     title: "Choose your plan",
-    body: "Student, Engineer, PM, or Enterprise - pick the track that matches where you are.",
+    body: SCHOOLS_ONLY
+      ? "See the student course, what it covers and what it costs."
+      : "Student, Engineer, PM, or Enterprise - pick the track that matches where you are.",
     href: "/pricing",
     cta: "View plans",
   },
@@ -31,7 +34,7 @@ const STEPS = [
     icon: Rocket,
     step: "4",
     title: "Enroll and start learning",
-    body: "Get access to your live program, session recordings, and progress dashboard.",
+    body: "Get access to your live course, session recordings, and progress dashboard.",
     href: "/contact",
     cta: "Talk to us",
   },

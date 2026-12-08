@@ -8,6 +8,7 @@ import { HOME_HERO } from "@/lib/home-content";
 import { BRAND_MEDIA } from "@/lib/brand-media";
 import { DURATION, EASE_OUT } from "@/lib/motion";
 import { motion, useReducedMotion } from "framer-motion";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 interface HeroSectionProps {
   hero?: HomeContentData["hero"];
@@ -79,7 +80,9 @@ export function HeroSection({ hero = HOME_HERO }: HeroSectionProps) {
               */}
               <div className="mt-8 w-full max-w-full sm:w-fit">
                 <p className="text-center text-sm text-white/55">
-                  Free 2-hour session · Three tracks · Clarity-first teaching
+                  {SCHOOLS_ONLY
+                    ? "Free 2-hour session · Classes 6-12 · Live online"
+                    : "Free 2-hour session · Three tracks · Clarity-first teaching"}
                 </p>
 
                 <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center">
@@ -97,7 +100,7 @@ export function HeroSection({ hero = HOME_HERO }: HeroSectionProps) {
                     size="lg"
                     className="justify-center border-white/25 bg-white/10 text-white hover:border-white/40 hover:bg-white/15 hover:text-white sm:min-w-[10rem]"
                   >
-                    View courses
+                    {SCHOOLS_ONLY ? "View the student course" : "View courses"}
                   </ButtonLink>
                 </div>
 

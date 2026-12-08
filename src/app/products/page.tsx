@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
@@ -124,6 +125,15 @@ export default function ProductsPage() {
     },
   ];
 
+  // Bundles for switched-off tracks are hidden, not deleted (see src/lib/tracks.ts).
+  const BUNDLE_TRACK: Record<string, string> = {
+    "student-bundle": "students",
+    "engineer-toolkit": "engineers",
+    "pm-toolkit": "professionals",
+    "corporate-literacy": "corporate",
+  };
+  const visibleBundles = bundles.filter((b) => isTrackActive(BUNDLE_TRACK[b.slug] ?? "students"));
+
   return (
     <>
       <BreadcrumbJsonLd items={breadcrumbs} currentPath="/products" />
@@ -131,14 +141,18 @@ export default function ProductsPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="Products"
         title="Packaged offerings, built on mental models"
-        subtitle="Every bundle below is the same clarity-first curriculum, packaged for where you are - school, college, work, or your whole team."
+        subtitle={
+          SCHOOLS_ONLY
+            ? "The same clarity-first curriculum, packaged for school students in Classes 6-12."
+            : "Every bundle below is the same clarity-first curriculum, packaged for where you are - school, college, work, or your whole team."
+        }
         compact
       />
 
       <section className="section-y pt-0">
         <div className="container-verlin">
           <div className="grid gap-6 md:grid-cols-2">
-            {bundles.map((bundle) => {
+            {visibleBundles.map((bundle) => {
               const Icon = bundle.icon;
               return (
                 <Card
@@ -242,7 +256,11 @@ export default function ProductsPage() {
           <SectionHeader
             eyebrow="See full pricing"
             title="Compare every plan side by side"
-            subtitle="Free trial, per-track pricing, and enterprise plans - all on one page."
+            subtitle={
+              SCHOOLS_ONLY
+                ? "The free session, the student course and school enquiries - all on one page."
+                : "Free trial, per-track pricing, and enterprise plans - all on one page."
+            }
             className="mb-8"
           />
           <div className="text-center">

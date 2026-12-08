@@ -27,22 +27,24 @@ const HomeFaq = dynamic(() =>
 import { SectionShell } from "@/components/layout/SectionShell";
 import {
   getSiteConfig,
-  getAudiences,
+  getActiveAudiences,
   getFeaturedLibraryItems,
-  getTestimonials,
+  getActiveTestimonials,
 } from "@/lib/content";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { getHomeContentData } from "@/lib/cms/home-content-data";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SeoRichTextSection } from "@/components/seo/SeoRichTextSection";
 import { HOME_SEO_BLOCK } from "@/lib/seo-content";
 
 export function MarketingHome() {
   const site = getSiteConfig();
-  const audiences = getAudiences();
+  const audiences = getActiveAudiences();
   const featured = getFeaturedLibraryItems();
-  const testimonials = getTestimonials();
+  const testimonials = getActiveTestimonials();
   const home = getHomeContentData();
 
   return (
@@ -52,6 +54,45 @@ export function MarketingHome() {
       <StatsBar />
 
       <SectionShell id="audiences" divider={false}>
+        {SCHOOLS_ONLY ? (
+          <>
+            <div className="stack-header">
+              <SectionHeader
+                eyebrow="Who it is for"
+                title="Built for students, parents and schools"
+                subtitle="Live AI learning for Classes 6-12, with the parents and schools who support them."
+              />
+            </div>
+            <MotionStagger className="grid-editorial md:grid-cols-3">
+              <MotionStaggerItem className="h-full min-w-0">
+                <AudienceCard
+                  title="Students (Classes 6-12)"
+                  description="An 8-day live course with everyday analogies, safe supervised tool use and a mini project students can show their parents and teachers."
+                  icon="graduation-cap"
+                  image={audiences[0]?.image}
+                  href="/courses"
+                />
+              </MotionStaggerItem>
+              <MotionStaggerItem className="h-full min-w-0">
+                <AudienceCard
+                  title="Parents"
+                  description="Join the free 2-hour session to see how we teach and how AI is used safely, before deciding anything."
+                  icon="users"
+                  href="/free-session"
+                />
+              </MotionStaggerItem>
+              <MotionStaggerItem className="h-full min-w-0">
+                <AudienceCard
+                  title="Schools, teachers and principals"
+                  description="Live, safety-first AI workshops for your students. Tell us about your school and we will reply with options."
+                  icon="school"
+                  href="/schools"
+                />
+              </MotionStaggerItem>
+            </MotionStagger>
+          </>
+        ) : (
+          <>
         <div className="stack-header">
           <SectionHeader
             eyebrow="Learning paths"
@@ -80,6 +121,8 @@ export function MarketingHome() {
             </MotionStaggerItem>
           ))}
         </MotionStagger>
+          </>
+        )}
       </SectionShell>
 
       <SectionShell id="approach" tinted>
@@ -99,12 +142,16 @@ export function MarketingHome() {
             items={[
               "Visual frameworks for complex AI concepts",
               "Live sessions - not passive video dumps",
-              "Examples paced for your background",
+              SCHOOLS_ONLY ? "Examples paced for the student's class" : "Examples paced for your background",
             ]}
           />
           <LearningSplit
             title="Hands-on from day one"
-            description="This is not magic - it is practice. Every program ends with something real: a project, portfolio piece, or working MVP."
+            description={
+              SCHOOLS_ONLY
+                ? "This is not magic - it is practice. The course ends with something real: a mini project students present to their teachers and parents."
+                : "This is not magic - it is practice. Every program ends with something real: a project, portfolio piece, or working MVP."
+            }
             image={home.learningIllustrations.handsOn.src}
             imageAlt={home.learningIllustrations.handsOn.alt}
             video={
@@ -114,16 +161,41 @@ export function MarketingHome() {
             }
             illustration
             reverse
-            items={[
-              "Free 2-hour session with live exercises",
-              "Capstone demo day on every track",
-              "Real tools: ChatGPT, Claude, Lovable, Replit",
-            ]}
+            items={
+              SCHOOLS_ONLY
+                ? [
+                    "Free 2-hour session with live exercises",
+                    "Safe, supervised use of AI assistants",
+                    "A mini project and showcase at the end",
+                  ]
+                : [
+                    "Free 2-hour session with live exercises",
+                    "Capstone demo day on every track",
+                    "Real tools: ChatGPT, Claude, Lovable, Replit",
+                  ]
+            }
           />
         </div>
       </SectionShell>
 
       <CinematicCta />
+
+      {SCHOOLS_ONLY && (
+        <SectionShell id="free-course" divider={false}>
+          <div className="stack-header">
+            <SectionHeader
+              eyebrow="Try it at home"
+              title="Free AI Basics course for Classes 6-10"
+              subtitle="Six short lessons with activities on how AI works, free to read any time. A good first step before the live session."
+            />
+          </div>
+          <p className="text-center">
+            <ButtonLink href="/free-course" variant="cta" size="lg">
+              Start the free course
+            </ButtonLink>
+          </p>
+        </SectionShell>
+      )}
 
       <HomeFreeSessionForm />
 
@@ -137,7 +209,11 @@ export function MarketingHome() {
           <SectionHeader
             eyebrow="Content library"
             title="Featured content"
-            subtitle="Start with our most popular articles, guides, and workshops - then explore the full library."
+            subtitle={
+              SCHOOLS_ONLY
+                ? "Start with our most popular articles and guides for students and curious parents - then explore the full library."
+                : "Start with our most popular articles, guides, and workshops - then explore the full library."
+            }
           />
         </div>
         <MotionStagger className="grid-editorial sm:grid-cols-2 lg:grid-cols-3">
@@ -162,8 +238,12 @@ export function MarketingHome() {
         <div className="stack-header">
           <SectionHeader
             eyebrow="Testimonials"
-            title="What learners are saying"
-            subtitle="Real feedback from learners who went from confused to confident."
+            title={SCHOOLS_ONLY ? "What students and parents say" : "What learners are saying"}
+            subtitle={
+              SCHOOLS_ONLY
+                ? "Feedback from students and parents who tried Verlin Labs."
+                : "Real feedback from learners who went from confused to confident."
+            }
           />
         </div>
         <TestimonialCarousel testimonials={testimonials} />

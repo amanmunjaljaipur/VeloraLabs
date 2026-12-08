@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import { getSitemapSectionLinks, type SitemapSectionId } from "@/lib/site-sitemap";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -17,7 +18,9 @@ const SECTION_DEFAULTS: Record<
 > = {
   programs: {
     title: "Explore programs",
-    subtitle: "Free session, paid tracks, and team workshops.",
+    subtitle: SCHOOLS_ONLY
+      ? "Free session, the student course, and school workshops."
+      : "Free session, paid tracks, and team workshops.",
   },
   learn: {
     title: "Keep learning",
