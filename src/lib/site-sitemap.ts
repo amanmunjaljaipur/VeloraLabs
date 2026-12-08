@@ -9,6 +9,7 @@ import { getLiveBuilderSections, readBuilderPageContent } from "@/lib/cms/page-b
 import { isBuilderPageContent } from "@/lib/cms/page-builder-types";
 import { readRichPageContent } from "@/lib/cms/rich-content";
 import type { MetadataRoute } from "next";
+import { FREE_COURSE_LESSONS, getLessonPath } from "@/lib/free-course/data";
 import { SITE_ORIGIN } from "@/lib/seo";
 
 export { SITE_ORIGIN };
@@ -231,6 +232,19 @@ const STATIC_PAGES: SitemapPage[] = [
     inHeader: true,
     inFooter: true,
     navGroup: "products",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    href: "/free-course",
+    label: "Free AI Course",
+    title: "Free AI Course for School Students (Classes 6-10)",
+    description:
+      "Six short, free lessons on how AI works - mental models, activities and quick checks for school students in India.",
+    section: "learn",
+    inHeader: true,
+    inFooter: true,
+    navGroup: "learn",
     priority: 0.8,
     changeFrequency: "monthly",
   },
@@ -492,6 +506,18 @@ function courseTrackPages(): SitemapPage[] {
   }));
 }
 
+function freeCourseLessonPages(): SitemapPage[] {
+  return FREE_COURSE_LESSONS.map((lesson) => ({
+    href: getLessonPath(lesson.slug),
+    label: `Lesson ${lesson.number}: ${lesson.shortTitle}`,
+    title: lesson.title,
+    description: lesson.metaDescription,
+    section: "learn" as const,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  }));
+}
+
 function libraryPages(): SitemapPage[] {
   return getLibraryItems().map((item) => ({
     href: `/library/${item.slug}`,
@@ -594,7 +620,12 @@ export function getAllSitemapPages(): SitemapPage[] {
     for (const page of courseTrackPages()) {
       pageMap.set(page.href, page);
     }
-    for (const page of [...libraryPages(), ...mentalModelPages(), ...resourceDownloadPages()]) {
+    for (const page of [
+      ...freeCourseLessonPages(),
+      ...libraryPages(),
+      ...mentalModelPages(),
+      ...resourceDownloadPages(),
+    ]) {
       if (!pageMap.has(page.href)) {
         pageMap.set(page.href, page);
       }
