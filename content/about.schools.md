@@ -11,7 +11,7 @@ If you have ever finished a tutorial and still could not explain what you learne
 
 ## The Gap I Could Not Ignore
 
-For over a decade, I worked at the intersection of product and artificial intelligence. I built and scaled AI systems that powered real decisions inside large organizations - systems that needed to be reliable, explainable, and useful.
+I hold an MBA (Marketing) from Symbiosis (2016–2018) and have spent 11+ years in product management, now working as an AI and GenAI product leader. Along the way I have worked on multi-agent GenAI knowledge search, on AI fraud prevention in banking, and, back in 2017, on offline-first loan and KYC forms for field agents in remote, low-network areas.
 
 Over time, I started noticing a pattern that concerned me.
 
