@@ -72,8 +72,35 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      // Blog Studio images are committed to public/images/blog/ via the GitHub API.
+      // Until the next deploy includes a new file, serve it from the repo (public).
+      fallback: [
+        {
+          source: "/images/blog/:path*",
+          destination:
+            "https://raw.githubusercontent.com/amanmunjaljaipur/VeloraLabs/main/public/images/blog/:path*",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
+      // Blog images that used to be served from Vercel Blob (store suspended Dec 2026)
+      // now live in the repo.
+      {
+        source: "/api/media/blog-images/manual/checkaianswers-1796787982968-1ea5058b.webp",
+        destination: "/images/blog/manual/checkaianswers-cover.webp",
+        permanent: true,
+      },
+      {
+        source: "/api/media/blog-images/manual/checkaianswers-1796788012363-24312f1f.webp",
+        destination: "/images/blog/manual/checkaianswers-3s-check.webp",
+        permanent: true,
+      },
       // Temporary (307) redirects for tracks that are switched off. Must stay first so they
       // win over the permanent rules below. Driven by ACTIVE_TRACKS in src/lib/tracks.ts.
       ...inactiveTrackRedirects(),

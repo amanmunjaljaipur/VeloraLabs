@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { Outfit, Work_Sans, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
@@ -210,6 +211,11 @@ export default async function RootLayout({
                 contact={site.footer.contact}
               />
               <PageViewTracker />
+              {/* Vercel Web Analytics (free on Hobby): page views without any app storage writes */}
+              <Script id="vercel-analytics-queue" strategy="afterInteractive">
+                {"window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"}
+              </Script>
+              <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
               <ChatWidgetLoader />
               <LegalAcceptanceGateLoader />
             </ToastProvider>

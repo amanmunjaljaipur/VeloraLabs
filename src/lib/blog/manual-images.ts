@@ -1,10 +1,10 @@
-import { put } from "@vercel/blob";
 import { randomUUID } from "crypto";
 import { lookup } from "dns/promises";
 import fs from "fs";
 import net from "net";
 import path from "path";
 import sharp from "sharp";
+import { isRepoStorageConfigured, writeRepoFile } from "@/lib/blog/github-content";
 
 /** Keep uploads small: Vercel serverless request bodies are capped at ~4.5 MB. */
 export const MAX_BLOG_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -14,12 +14,12 @@ const FETCH_TIMEOUT_MS = 12_000;
 const ALLOWED_INPUT = new Set(["jpeg", "png", "webp", "gif", "avif"]);
 
 export interface StoredBlogImage {
-  /** Site-relative URL, e.g. /api/media/blog-images/manual/abc.webp */
+  /** Site-relative URL, e.g. /images/blog/manual/abc.webp */
   url: string;
   width: number;
   height: number;
   bytes: number;
-  storage: "blob" | "local";
+  storage: "repo" | "local";
 }
 
 export class BlogImageError extends Error {
@@ -28,10 +28,6 @@ export class BlogImageError extends Error {
     super(message);
     this.status = status;
   }
-}
-
-function localRoot(): string {
-  return path.join(process.cwd(), ".data", "avatar-media");
 }
 
 /**
@@ -62,7 +58,12 @@ async function normalise(input: Buffer): Promise<{ bytes: Buffer; width: number;
   };
 }
 
-/** Store a blog image where the site already stores blog cover images: Vercel Blob under blog-images/. */
+/**
+ * Store a blog image in the repo under public/images/blog/manual/ (one commit
+ * via the GitHub API). It is served statically from /images/blog/manual/... once
+ * Vercel redeploys; until then next.config's fallback rewrite serves it from
+ * raw.githubusercontent.com so the admin preview works right away.
+ */
 export async function storeBlogImage(input: Buffer, slugHint?: string): Promise<StoredBlogImage> {
   if (input.byteLength === 0) throw new BlogImageError("The image is empty.");
   if (input.byteLength > MAX_BLOG_IMAGE_BYTES) {
@@ -75,30 +76,35 @@ export async function storeBlogImage(input: Buffer, slugHint?: string): Promise<
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
   const name = `${safeSlug ? `${safeSlug}-` : ""}${Date.now()}-${randomUUID().slice(0, 8)}.webp`;
-  const key = `blog-images/manual/${name}`;
+  const repoPath = `public/images/blog/manual/${name}`;
+  const url = `/images/blog/manual/${name}`;
 
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    await put(key, bytes, {
-      access: "private",
-      contentType: "image/webp",
-      addRandomSuffix: false,
-    });
-    return { url: `/api/media/${key}`, width, height, bytes: bytes.byteLength, storage: "blob" };
+  if (isRepoStorageConfigured()) {
+    try {
+      await writeRepoFile({
+        path: repoPath,
+        content: bytes,
+        message: `Blog Studio: add image ${name}`,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "upload failed";
+      throw new BlogImageError(`Could not save the image to the site repo: ${message}`, 502);
+    }
+    return { url, width, height, bytes: bytes.byteLength, storage: "repo" };
   }
 
   if (process.env.VERCEL) {
     throw new BlogImageError(
-      "Image storage is not configured (BLOB_READ_WRITE_TOKEN missing). Paste an image URL instead.",
+      "Image storage is not connected yet (BLOG_GITHUB_TOKEN missing on Vercel). Use a site path like /images/... instead.",
       503
     );
   }
 
-  // Local dev fallback - served by /api/media/local/...
-  const abs = path.join(localRoot(), key);
+  // Local dev fallback - write straight into public/ (commit it with your change).
+  const abs = path.join(process.cwd(), repoPath);
   fs.mkdirSync(path.dirname(abs), { recursive: true });
   fs.writeFileSync(abs, bytes);
-  fs.writeFileSync(`${abs}.meta.json`, JSON.stringify({ mimeType: "image/webp" }));
-  return { url: `/api/media/local/${key}`, width, height, bytes: bytes.byteLength, storage: "local" };
+  return { url, width, height, bytes: bytes.byteLength, storage: "local" };
 }
 
 function isPrivateAddress(ip: string): boolean {
