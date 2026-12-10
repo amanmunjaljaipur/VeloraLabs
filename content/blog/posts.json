@@ -3,6 +3,119 @@
   "updatedAt": "2026-12-10T04:02:13.048Z",
   "posts": [
     {
+      "id": "manual-how-to-teach-ai-class-8-1796875333048",
+      "slug": "how-to-teach-ai-class-8",
+      "title": "How to Teach AI to Class 8: A 6-Lesson Starter Plan for Teachers",
+      "description": "A practical 6-lesson plan to teach AI to Class 8 students: patterns, learning from examples, chatbots, prompting, fact-checking and safe, honest use.",
+      "summary": "A practical 6-lesson plan to teach AI to Class 8 students: patterns, learning from examples, chatbots, prompting, fact-checking and safe, honest use.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/how-to-teach-ai-class-8-cover.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-10T04:02:13.048Z",
+      "updatedAt": "2026-12-10T04:02:13.048Z",
+      "tags": [
+        "AI for schools",
+        "teachers",
+        "AI curriculum",
+        "Class 8",
+        "AI literacy"
+      ],
+      "sections": [
+        {
+          "title": "How to Teach AI to Class 8: A 6-Lesson Starter Plan for Teachers",
+          "paragraphs": [
+            "Many teachers we speak with have the same question: \"My students already use AI. Where do I even start teaching it?\"",
+            "The good news is that you do not need a computer lab, a coding background or a new subscription to teach AI well in Class 8. What students need first is not a list of tools. They need a few clear mental models: what AI actually is, why it gets things wrong, and how to use it honestly. Tools change every few months. These ideas do not.",
+            "Below is a simple six-lesson starter plan you can run in a term, one period a week. It is the same sequence we use in our [free AI Basics course for Classes 6–10](/free-course), so every lesson has a ready reading, activity and worksheet you can borrow."
+          ]
+        },
+        {
+          "title": "Why start with ideas, not apps",
+          "paragraphs": [
+            "A Class 8 student can learn to open a chatbot in two minutes. What takes longer is learning to judge what it says. If students only learn buttons, they learn to copy. If they learn how AI works, they learn to question it. That is the skill parents and schools actually want.",
+            "So each lesson below has one idea, one offline activity and one question students can answer in their own words."
+          ]
+        },
+        {
+          "title": "Lesson 1: AI is a pattern finder, not a thinker",
+          "paragraphs": [
+            "**Big idea:** AI looks for patterns in huge amounts of data. It does not \"understand\" the way people do.",
+            "**Activity:** Pattern hunt. Show students everyday examples (a spam filter, a phone unlocking with a face, a shopping app suggesting products) and ask: is this a fixed rule someone wrote, or a pattern the machine learned?",
+            "**Exit question:** \"Name one app you use that finds patterns. What pattern is it finding?\""
+          ]
+        },
+        {
+          "title": "Lesson 2: Machines learn from examples",
+          "paragraphs": [
+            "**Big idea:** Examples go in, a rule comes out. If the examples are poor or one-sided, the rule will be too.",
+            "**Activity:** The secret rule game. One group sorts cards by a hidden rule; the class guesses the rule only from the examples. Then remove some examples and watch the guesses go wrong.",
+            "**Exit question:** \"What could go wrong if a machine only saw examples from one city or one group of people?\""
+          ]
+        },
+        {
+          "title": "Lesson 3: How chatbots like ChatGPT predict words",
+          "paragraphs": [
+            "**Big idea:** A chatbot is super-powered autocomplete. It predicts the next likely word, again and again.",
+            "**Activity:** Autocomplete relay. Students build a sentence one word at a time, each choosing the \"most likely\" next word. Discuss why the result sounds fluent but is not always true.",
+            "**Exit question:** \"Why can a chatbot sound confident even when it is wrong?\""
+          ]
+        },
+        {
+          "title": "Lesson 4: Prompting is clear thinking",
+          "paragraphs": [
+            "**Big idea:** A good prompt is a clear brief. If you cannot explain what you want to a classmate, the AI will not get it either.",
+            "**Activity:** Prompt makeover. Give students a vague prompt (\"tell me about rivers\") and have them improve it by answering four questions: who is it for, what exactly do I need, in what format, and what should be left out.",
+            "**Exit question:** \"Rewrite one vague question you asked an AI tool this week.\""
+          ]
+        },
+        {
+          "title": "Lesson 5: When AI is wrong",
+          "paragraphs": [
+            "**Big idea:** Confident is not the same as correct. AI can invent facts, sources and quotes.",
+            "**Activity:** Fact-check detective. Give students a short AI-style answer with a few planted errors. They use a simple 3S check: **Source** (where is this from?), **Sense** (does it fit what I already know?) and **Second opinion** (does a textbook or trusted site agree?). We explain the 3S check in more detail in [How to Check ChatGPT Answers](/blog/checkaianswers).",
+            "**Exit question:** \"Which of the three checks caught the most mistakes today?\""
+          ]
+        },
+        {
+          "title": "Lesson 6: Using AI safely and honestly for school",
+          "paragraphs": [
+            "**Big idea:** AI is a study partner, not a substitute. Students should think first, ask clearly, check the answer and tell their teacher when they used AI.",
+            "**Activity:** AI-Smart Study Card. Each student writes their own four-line rule card for using AI on homework, and a short note on what they will never share with an AI tool (full name, address, school, photos, passwords).",
+            "**Exit question:** \"When is it okay to use AI for homework, and when is it not?\""
+          ]
+        },
+        {
+          "title": "Tips for running the plan",
+          "paragraphs": [],
+          "bullets": [
+            "**Keep devices optional.** Every activity above works on paper. If you do use a tool, demonstrate it from one teacher screen.",
+            "**Check age rules.** Many AI tools set a minimum age and some need parental permission. Ask students to read each tool's rules, and keep your school's own policy in front of you.",
+            "**Bring parents in.** Send home the Lesson 6 study card so families talk about AI use at home too.",
+            "**Assess thinking, not output.** Grade the exit questions and the fact-check, not how polished an AI answer looks."
+          ]
+        },
+        {
+          "title": "Want help bringing this to your school?",
+          "paragraphs": [
+            "If you would like to try the lessons yourself first, start with our [free AI Basics course](/free-course). If you are a principal or teacher planning AI literacy for your school, Verlin Labs is preparing live AI literacy workshops for schools from February 2027, starting in Pune. You can see the formats and send an enquiry on our [AI workshops for schools](/schools) page."
+          ]
+        }
+      ],
+      "bodyMarkdown": "Many teachers we speak with have the same question: \"My students already use AI. Where do I even start teaching it?\"\n\nThe good news is that you do not need a computer lab, a coding background or a new subscription to teach AI well in Class 8. What students need first is not a list of tools. They need a few clear mental models: what AI actually is, why it gets things wrong, and how to use it honestly. Tools change every few months. These ideas do not.\n\nBelow is a simple six-lesson starter plan you can run in a term, one period a week. It is the same sequence we use in our [free AI Basics course for Classes 6–10](/free-course), so every lesson has a ready reading, activity and worksheet you can borrow.\n\n## Why start with ideas, not apps\n\nA Class 8 student can learn to open a chatbot in two minutes. What takes longer is learning to judge what it says. If students only learn buttons, they learn to copy. If they learn how AI works, they learn to question it. That is the skill parents and schools actually want.\n\nSo each lesson below has one idea, one offline activity and one question students can answer in their own words.\n\n![Six-lesson path for teaching AI to Class 8: patterns, learning from examples, how chatbots predict words, prompting, fact-checking, and safe, honest use](/images/blog/manual/how-to-teach-ai-class-8-lesson-path.webp)\n\n## Lesson 1: AI is a pattern finder, not a thinker\n\n**Big idea:** AI looks for patterns in huge amounts of data. It does not \"understand\" the way people do.\n\n**Activity:** Pattern hunt. Show students everyday examples (a spam filter, a phone unlocking with a face, a shopping app suggesting products) and ask: is this a fixed rule someone wrote, or a pattern the machine learned?\n\n**Exit question:** \"Name one app you use that finds patterns. What pattern is it finding?\"\n\n## Lesson 2: Machines learn from examples\n\n**Big idea:** Examples go in, a rule comes out. If the examples are poor or one-sided, the rule will be too.\n\n**Activity:** The secret rule game. One group sorts cards by a hidden rule; the class guesses the rule only from the examples. Then remove some examples and watch the guesses go wrong.\n\n**Exit question:** \"What could go wrong if a machine only saw examples from one city or one group of people?\"\n\n## Lesson 3: How chatbots like ChatGPT predict words\n\n**Big idea:** A chatbot is super-powered autocomplete. It predicts the next likely word, again and again.\n\n**Activity:** Autocomplete relay. Students build a sentence one word at a time, each choosing the \"most likely\" next word. Discuss why the result sounds fluent but is not always true.\n\n**Exit question:** \"Why can a chatbot sound confident even when it is wrong?\"\n\n## Lesson 4: Prompting is clear thinking\n\n**Big idea:** A good prompt is a clear brief. If you cannot explain what you want to a classmate, the AI will not get it either.\n\n**Activity:** Prompt makeover. Give students a vague prompt (\"tell me about rivers\") and have them improve it by answering four questions: who is it for, what exactly do I need, in what format, and what should be left out.\n\n**Exit question:** \"Rewrite one vague question you asked an AI tool this week.\"\n\n## Lesson 5: When AI is wrong\n\n**Big idea:** Confident is not the same as correct. AI can invent facts, sources and quotes.\n\n**Activity:** Fact-check detective. Give students a short AI-style answer with a few planted errors. They use a simple 3S check: **Source** (where is this from?), **Sense** (does it fit what I already know?) and **Second opinion** (does a textbook or trusted site agree?). We explain the 3S check in more detail in [How to Check ChatGPT Answers](/blog/checkaianswers).\n\n**Exit question:** \"Which of the three checks caught the most mistakes today?\"\n\n## Lesson 6: Using AI safely and honestly for school\n\n**Big idea:** AI is a study partner, not a substitute. Students should think first, ask clearly, check the answer and tell their teacher when they used AI.\n\n**Activity:** AI-Smart Study Card. Each student writes their own four-line rule card for using AI on homework, and a short note on what they will never share with an AI tool (full name, address, school, photos, passwords).\n\n**Exit question:** \"When is it okay to use AI for homework, and when is it not?\"\n\n## Tips for running the plan\n\n- **Keep devices optional.** Every activity above works on paper. If you do use a tool, demonstrate it from one teacher screen.\n- **Check age rules.** Many AI tools set a minimum age and some need parental permission. Ask students to read each tool's rules, and keep your school's own policy in front of you.\n- **Bring parents in.** Send home the Lesson 6 study card so families talk about AI use at home too.\n- **Assess thinking, not output.** Grade the exit questions and the fact-check, not how polished an AI answer looks.\n\n## Want help bringing this to your school?\n\nIf you would like to try the lessons yourself first, start with our [free AI Basics course](/free-course). If you are a principal or teacher planning AI literacy for your school, Verlin Labs is preparing live AI literacy workshops for schools from February 2027, starting in Pune. You can see the formats and send an enquiry on our [AI workshops for schools](/schools) page.\n",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-10T04:02:13.048Z"
+    },
+    {
       "id": "manual-checkaianswers-restored",
       "slug": "checkaianswers",
       "title": "How to Check ChatGPT Answers: The 3S Check for Students",
