@@ -42,6 +42,21 @@ function slugifyClient(input: string): string {
   return slug.replace(/-+$/g, "");
 }
 
+/**
+ * Lenient version used while typing in the slug field: same character rules
+ * (lowercase a-z, 0-9, single hyphens) but keeps one trailing hyphen so the
+ * user can type "mental-model". The final slug is cleaned by slugifyClient on save.
+ */
+function slugifyTyping(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+/g, "")
+    .slice(0, 72);
+}
+
 function toLocalInput(iso: string | null | undefined): string {
   if (!iso) return "";
   const d = new Date(iso);
@@ -139,7 +154,8 @@ export function BlogManualPostForm({ editingPost, onCancelEdit, onSaved }: BlogM
   const isEditing = Boolean(editingPost);
 
 
-  const effectiveSlug = slugTouched ? slug : slugifyClient(title);
+  const displaySlug = slugTouched ? slug : slugifyClient(title);
+  const effectiveSlug = slugifyClient(displaySlug);
   const wordCount = useMemo(() => body.split(/\s+/).filter(Boolean).length, [body]);
 
   function resetForm() {
@@ -442,10 +458,13 @@ export function BlogManualPostForm({ editingPost, onCancelEdit, onSaved }: BlogM
             <div className="flex items-center gap-1">
               <span className="text-xs text-text-muted">/blog/</span>
               <input
-                value={effectiveSlug}
+                value={displaySlug}
                 onChange={(e) => {
                   setSlugTouched(true);
-                  setSlug(slugifyClient(e.target.value) || e.target.value.toLowerCase());
+                  setSlug(slugifyTyping(e.target.value));
+                }}
+                onBlur={() => {
+                  if (slugTouched) setSlug(slugifyClient(slug));
                 }}
                 placeholder="auto-generated from title"
                 className={`${inputCls} font-mono text-xs`}
