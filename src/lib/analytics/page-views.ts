@@ -1,4 +1,15 @@
-import { readJsonFile, writeJsonFile } from "@/lib/data-store";
+import { readJsonFile } from "@/lib/data-store";
+import fs from "fs";
+import os from "os";
+import path from "path";
+
+/**
+ * Page views are counted by Vercel Web Analytics (free on Hobby, see the
+ * script in src/app/layout.tsx). This in-app counter is kept only as a
+ * per-instance, best-effort tally in /tmp and is never written to Blob or any
+ * other paid storage - writing on every page view is what exhausted the Vercel
+ * Blob Hobby quota in Dec 2026.
+ */
 
 const PAGE_VIEWS_FILE = "page-analytics.json";
 
@@ -25,7 +36,14 @@ function readStore(): PageAnalyticsStore {
 
 function writeStore(store: PageAnalyticsStore): void {
   store.updatedAt = new Date().toISOString();
-  writeJsonFile(PAGE_VIEWS_FILE, store, JSON.stringify(EMPTY));
+  try {
+    const dir = process.env.VERCEL ? path.join(os.tmpdir(), "verlin-labs-data") : path.join(process.cwd(), "content");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, PAGE_VIEWS_FILE), `${JSON.stringify(store, null, 2)}
+`, "utf8");
+  } catch {
+    // best-effort only
+  }
 }
 
 function normalizePath(path: string): string {

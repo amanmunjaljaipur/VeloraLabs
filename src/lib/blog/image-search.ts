@@ -1,4 +1,4 @@
-import { put } from "@vercel/blob";
+import { isRepoStorageConfigured, writeRepoFile } from "@/lib/blog/github-content";
 
 /**
  * Sources a fresh, relevant cover image for each generated blog post instead
@@ -7,7 +7,7 @@ import { put } from "@vercel/blob";
  * images - so this works out of the box on the free tier alongside the free
  * Groq/Gemini text generation, no paid image API required.
  *
- * The chosen image is re-hosted on Vercel Blob (same storage already used
+ * The chosen image is re-hosted in the site repo (public/images/blog/covers, same storage as manual uploads; was Vercel Blob,
  * for JSON persistence) so we control uptime/caching and never hotlink a
  * third-party origin that could disappear or rate-limit us.
  *
@@ -23,7 +23,6 @@ const FETCH_TIMEOUT_MS = 12_000;
 // https://vercel.com/docs/vercel-blob/private-storage), so uploads use
 // access:"private" and are served back out through /api/media/... instead
 // of the raw blob.url, which would 403 for a reader's browser.
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.verlinlabs.com").replace(/\/$/, "");
 
 interface OpenverseResult {
   id: string;
@@ -98,7 +97,7 @@ async function searchOpenverse(query: string): Promise<OpenverseResult | null> {
 }
 
 /**
- * Fetches a relevant image for `query`, uploads it to Vercel Blob under
+ * Fetches a relevant image for `query`, commits it to the repo under public/images/blog/covers/ (was Vercel Blob)
  * `blog-images/<slug>.<ext>`, and returns the hosted URL. Returns null on
  * any failure (network, no BLOB token, bad content-type, etc.).
  */
@@ -106,7 +105,7 @@ export async function fetchBlogCoverImage(input: {
   query: string;
   slug: string;
 }): Promise<string | null> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
+  if (!isRepoStorageConfigured()) return null;
 
   try {
     const picked = await searchOpenverse(input.query);
@@ -129,14 +128,14 @@ export async function fetchBlogCoverImage(input: {
         ? "webp"
         : "jpg";
 
-    const key = `blog-images/${input.slug}.${ext}`;
-    await put(key, buffer, {
-      access: "private",
-      contentType,
-      addRandomSuffix: false,
+    const name = `${input.slug}-${Date.now()}.${ext}`;
+    await writeRepoFile({
+      path: `public/images/blog/covers/${name}`,
+      content: buffer,
+      message: `Blog Studio: add cover image ${name}`,
     });
 
-    return `${SITE_URL}/api/media/${key}`;
+    return `/images/blog/covers/${name}`;
   } catch (error) {
     console.error("[blog] image search failed, using fallback image:", error);
     return null;

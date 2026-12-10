@@ -11,11 +11,20 @@ import {
   saveBlogPost,
 } from "@/lib/blog/store";
 import type { BlogPost, BlogPostStatus } from "@/lib/blog/types";
+import { RepoStorageError } from "@/lib/blog/github-content";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 type Ctx = { params: Promise<{ id: string }> };
+
+function storageErrorResponse(error: unknown, fallback: string) {
+  if (error instanceof RepoStorageError) {
+    return NextResponse.json({ error: error.message }, { status: error.status });
+  }
+  const message = error instanceof Error ? error.message : fallback;
+  return NextResponse.json({ error: message }, { status: 500 });
+}
 
 export async function GET(_req: NextRequest, context: Ctx) {
   const session = await requireCmsEditor();
@@ -109,7 +118,11 @@ export async function PATCH(req: NextRequest, context: Ctx) {
     }
   }
 
-  await saveBlogPost(next);
+  try {
+    await saveBlogPost(next);
+  } catch (error) {
+    return storageErrorResponse(error, "Failed to save post");
+  }
   return NextResponse.json({ post: next });
 }
 
@@ -118,8 +131,12 @@ export async function DELETE(_req: NextRequest, context: Ctx) {
   if (!session) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { id } = await context.params;
-  if (!(await deleteBlogPost(id))) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  try {
+    if (!(await deleteBlogPost(id))) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+  } catch (error) {
+    return storageErrorResponse(error, "Failed to delete post");
   }
   return NextResponse.json({ ok: true });
 }

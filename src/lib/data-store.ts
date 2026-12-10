@@ -184,6 +184,23 @@ const AWAIT_BLOB_PERSIST_FILES = new Set([
 
 const hydrationPromises = new Map<string, Promise<boolean>>();
 
+/**
+ * Files whose durable copy could not be read on this instance (e.g. Vercel Blob
+ * suspended or erroring). We must never upload this instance's /tmp copy over
+ * them, because it may be an empty seed - that would overwrite real data the
+ * moment the store comes back. Cleared after a successful hydrate.
+ */
+const durableReadFailed = new Set<string>();
+
+/** Last successful forced hydrate per file, to throttle forced Blob reads. */
+const lastForcedHydrateAt = new Map<string, number>();
+/**
+ * Forced hydrates within this window reuse the local copy instead of calling
+ * Blob again. Writes on the same instance update the local copy immediately.
+ * Keeps Hobby Blob read operations bounded (was one uncached read per request).
+ */
+const FORCED_HYDRATE_TTL_MS = Number(process.env.BLOB_FORCED_HYDRATE_TTL_MS ?? 15_000);
+
 function isVercelRuntime(): boolean {
   return process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 }
@@ -246,6 +263,13 @@ function shouldSeedFromGit(filename: string): boolean {
 
 async function persistToBlob(filename: string, content: string): Promise<void> {
   if (!isBlobEnabled()) return;
+  if (filename === "page-analytics.json") return; // analytics moved to Vercel Web Analytics
+  if (durableReadFailed.has(filename)) {
+    console.error(
+      `[data-store] Not uploading ${filename} to Blob: its Blob copy could not be read on this instance, so the local copy may be incomplete.`
+    );
+    return;
+  }
 
   await put(blobKey(filename), content, {
     access: "private",
@@ -322,6 +346,14 @@ export async function hydrateFileFromDurable(
 
   const runtimePath = getRuntimePath(filename);
   if (!force && fs.existsSync(runtimePath)) return true;
+  if (
+    force &&
+    !durableReadFailed.has(filename) &&
+    fs.existsSync(runtimePath) &&
+    Date.now() - (lastForcedHydrateAt.get(filename) ?? 0) < FORCED_HYDRATE_TTL_MS
+  ) {
+    return true;
+  }
 
   const cacheKey = force ? `${filename}:force` : filename;
   const existing = hydrationPromises.get(cacheKey);
@@ -342,9 +374,11 @@ export async function hydrateFileFromDurable(
       // 2) Blob fallback (legacy / media-adjacent JSON still on Blob)
       if (isBlobEnabled()) {
         const content = await readBlobContent(blobKey(filename));
+        durableReadFailed.delete(filename);
         if (!content) return false;
         ensureRuntimeDir();
         fs.writeFileSync(runtimePath, content, "utf8");
+        lastForcedHydrateAt.set(filename, Date.now());
         // Opportunistic migrate: if DB is configured but row missing, copy once
         if (isDatabaseConfigured()) {
           void putRuntimeDoc(filename, content).catch(() => null);
@@ -354,6 +388,7 @@ export async function hydrateFileFromDurable(
 
       return false;
     } catch (error) {
+      durableReadFailed.add(filename);
       console.error(`Failed to hydrate ${filename} from durable store:`, error);
       return false;
     } finally {
@@ -385,6 +420,10 @@ export async function ensureDataFileHydrated(
 
 export async function hydrateAllFromBlob(): Promise<void> {
   if (!isBlobEnabled() || !isVercelRuntime()) return;
+  // Reading every Blob file on every cold start used ~50 Blob reads per cold
+  // start and helped exhaust the Hobby quota. Files are hydrated on demand
+  // instead; set BLOB_HYDRATE_ALL_ON_BOOT=1 to restore the old behaviour.
+  if (process.env.BLOB_HYDRATE_ALL_ON_BOOT !== "1") return;
 
   try {
     let cursor: string | undefined;
