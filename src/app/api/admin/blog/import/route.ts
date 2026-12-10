@@ -1,5 +1,6 @@
 import { requireCmsEditor } from "@/lib/cms/admin-auth";
 import { saveBlogPost, uniqueBlogSlug, listBlogPosts } from "@/lib/blog/store";
+import { slugifyBlog, SLUG_PATTERN } from "@/lib/blog/markdown";
 import type { BlogPost, BlogPostStatus, BlogSection } from "@/lib/blog/types";
 import { NextResponse } from "next/server";
 
@@ -67,7 +68,13 @@ export async function POST(request: Request) {
       }
 
       const existingPosts = [...(await listBlogPosts()), ...saved];
-      const slug = input.slug?.trim() || uniqueBlogSlug(input.title, existingPosts);
+      // Same rules as the manual editor: lowercase a-z, 0-9 and single hyphens.
+      // Already-valid slugs (e.g. "mentalmodelforai") pass through unchanged.
+      const requestedSlug = input.slug?.trim() ? slugifyBlog(input.slug) : "";
+      if (input.slug?.trim() && !SLUG_PATTERN.test(requestedSlug)) {
+        throw new Error("slug must use lowercase letters, numbers and single hyphens");
+      }
+      const slug = requestedSlug || uniqueBlogSlug(input.title, existingPosts);
       const now = new Date().toISOString();
 
       const scheduledAt = input.status === "scheduled" ? input.scheduledAt ?? null : null;
