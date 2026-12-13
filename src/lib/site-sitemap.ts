@@ -558,6 +558,7 @@ function freeCourseLessonPages(): SitemapPage[] {
     title: lesson.title,
     description: lesson.metaDescription,
     section: "learn" as const,
+    lastModified: "2026-12-08",
     priority: 0.7,
     changeFrequency: "monthly" as const,
   }));
