@@ -19,6 +19,8 @@ export const FREE_COURSE_VIDEO_URLS: Record<string, string> = {
   "prompting-is-clear-thinking": "",
   "when-ai-is-wrong": "",
   "using-ai-safely-and-honestly": "",
+  "vibe-coding-for-kids": "",
+  "study-smarter-with-ai": "",
 };
 
 export const FREE_COURSE_SLUG = "free-course";
@@ -78,7 +80,7 @@ export const FREE_COURSE = {
   title: "AI Basics for Classes 6–10",
   metaTitle: "Free AI Course for School Students in India (Classes 6–10)",
   metaDescription:
-    "A free AI course for school students in India: 6 short lessons on how AI works, ChatGPT, prompting, fact-checking and safe use - with activities and quick checks.",
+    "A free AI course for school students in India: 8 short lessons on how AI works, ChatGPT, prompting, fact-checking, safe use, a first vibe-coding project and studying smarter - with activities and quick checks.",
   keywords: [
     "free AI course for school students India",
     "AI classes for kids online",
@@ -90,14 +92,14 @@ export const FREE_COURSE = {
     "Verlin Labs free course",
   ],
   subtitle:
-    "Six short, plain-language lessons that explain how AI really works - with simple mental models, a hands-on activity in every lesson, and no coding needed.",
+    "Eight short, plain-language lessons that explain how AI really works - with simple mental models, a hands-on activity in every lesson, and no coding knowledge needed.",
   audience: "Students in Classes 6–10 (about ages 11–16), parents and teachers",
   lessonMinutes: "5–7 minute read per lesson, plus a 10–15 minute activity",
   faqs: [
     {
       question: "Is this AI course really free?",
       answer:
-        "Yes. All six lessons, the activities, worksheets and quick-check questions are free to read on this site. You do not need to pay or create an account.",
+        "Yes. All eight lessons, the activities, worksheets and quick-check questions are free to read on this site. You do not need to pay or create an account.",
     },
     {
       question: "Which classes is it for?",
@@ -107,7 +109,7 @@ export const FREE_COURSE = {
     {
       question: "Do students need to know coding or maths?",
       answer:
-        "No. The course explains AI with everyday examples from school life, such as cricket, the school bus and exam revision. There is no coding. The activities use pen, paper and a friend.",
+        "No. The course explains AI with everyday examples from school life, such as cricket, the school bus and exam revision. There is no code to learn - even the mini-app project in Lesson 7 uses plain-English instructions. Most activities use pen, paper and a friend.",
     },
     {
       question: "Do students need a laptop or an AI app?",
@@ -810,11 +812,11 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
     minutes: 7,
     model: "AI is a study partner, not a substitute",
     summary:
-      "Finish the course with four habits for using AI safely and honestly - and a mini project that puts everything you learned to work.",
+      "Four habits for using AI safely and honestly - and a mini project that puts everything you have learned so far to work.",
     objectives: [
       "Know what personal information should never be shared with an AI tool",
       "Use AI in a way that follows school rules and keeps your own learning real",
-      "Complete a mini project that applies all six lessons",
+      "Complete a mini project that applies Lessons 1 to 6",
     ],
     sections: [
       {
@@ -866,7 +868,7 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
       {
         heading: "Your mini project",
         paragraphs: [
-          `Make a one-page "AI-Smart Study Card" on any topic from your school subjects. You will use all six lessons, and you can do it without any AI tool at all - or with one, if a parent or teacher agrees. Full steps are in the activity below. Keep it: it is something you can proudly show a teacher or bring to the free live session.`,
+          `Make a one-page "AI-Smart Study Card" on any topic from your school subjects. You will use everything from Lessons 1 to 6, and you can do it without any AI tool at all - or with one, if a parent or teacher agrees. Full steps are in the activity below. Keep it: it is something you can proudly show a teacher or bring to the free live session.`,
         ],
       },
     ],
@@ -932,6 +934,287 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
         answer: 1,
         explanation:
           "Tell a trusted adult. Asking for help is always the right choice.",
+      },
+    ],
+  },
+  {
+    slug: "vibe-coding-for-kids",
+    number: 7,
+    title: "Build Your First Mini Project with Vibe Coding",
+    shortTitle: "Your first vibe-coding project",
+    metaTitle: "Vibe Coding for Kids: Build a Mini App with Plain-English Prompts",
+    metaDescription:
+      "What is vibe coding? School students learn to describe a small app in plain English, test it and improve it - no code to memorise. Free lesson for Classes 6–10.",
+    keywords: [
+      "vibe coding for kids",
+      "build an app with AI for students",
+      "AI project ideas for school students",
+      "no-code AI project for Class 8",
+    ],
+    minutes: 7,
+    model: "Describe, Test, Tweak",
+    summary:
+      "Turn an idea into a tiny working app by describing it in plain English - then test it, tweak it and stay the creator in charge.",
+    objectives: [
+      "Explain what vibe coding is in one sentence",
+      "Write a clear description for a small, useful project",
+      "Use the Describe, Test, Tweak loop and keep a project safe and private",
+    ],
+    sections: [
+      {
+        heading: "What is vibe coding?",
+        paragraphs: [
+          `Vibe coding means describing what you want in plain English and letting an AI tool write the code for a small app or web page. You do not need to memorise commands or type a single line of code. You bring the idea and the clear instructions; the AI does the typing.`,
+          `It connects everything from this course. The AI is still a pattern finder (Lesson 1) that predicts the next piece of text (Lesson 3) - only now that text is code. That is why a clear description (Lesson 4) matters so much, and why you must test the result instead of trusting it (Lesson 5).`,
+        ],
+        callout: {
+          title: "Mental model: Describe, Test, Tweak",
+          text: "Describe what you want clearly. Test the small project it makes. Tweak your description and try again. Repeat until it feels right - just like improving a drawing one rough sketch at a time.",
+        },
+      },
+      {
+        heading: "Pick a small, useful idea",
+        paragraphs: [
+          `Your first project should be tiny and useful for your own school life. Small projects work; giant ones get confusing. Some ideas:`,
+        ],
+        bullets: [
+          `A flashcard quiz for any subject - one question at a time, click to see the answer.`,
+          `A homework timer - 25 minutes of focus, then a 5-minute break.`,
+          `A word-of-the-day page for English vocabulary practice.`,
+          `A weekly mood tracker with a smiley for each day.`,
+        ],
+      },
+      {
+        heading: "Write a clear description",
+        paragraphs: [
+          `"Make a quiz" is too vague - the AI has to guess. A clear description says what the project does, who will use it, and the main buttons or steps. Keep the first version very simple; you can add features later.`,
+          `Example: "Make a simple flashcard quiz for Class 8 science. Show one question at a time. When I click the card, show the answer. Add a Next button. Use big, easy-to-read letters."`,
+        ],
+        bullets: [
+          `What should it do? (one or two sentences)`,
+          `Who will use it? (for example, a Class 8 student revising science)`,
+          `Which buttons or steps does it need?`,
+          `What can wait for version 2?`,
+        ],
+      },
+      {
+        heading: "Test and tweak, one change at a time",
+        paragraphs: [
+          `When the AI gives you a project, become the tester. Click every button. Read every word - AI can put wrong facts into your quiz questions, so check them against your textbook. Ask a friend or parent to try it and watch where they get confused.`,
+          `Then change one small thing at a time: "Make the Next button bigger" or "Show the score at the end." Small tweaks are easier to check than ten changes at once.`,
+        ],
+      },
+      {
+        heading: "Stay safe, and stay the creator",
+        paragraphs: [
+          `Many AI tools set a minimum age, often 13, and some need a parent's permission. Build together with a parent or teacher, and follow the rules of the tool and your school.`,
+        ],
+        bullets: [
+          `Never put personal information (full name, school, address, phone, photos) into a project or a prompt.`,
+          `Check facts before you share a project with anyone.`,
+          `Keep your first projects private.`,
+          `Ask a parent if you are unsure about anything.`,
+        ],
+      },
+    ],
+    takeaway:
+      "You bring the idea and the clear description; AI helps with the building; you test, tweak and decide when it is ready.",
+    activity: {
+      title: "Plan (and optionally build) a mini app",
+      minutes: 20,
+      materials: ["Paper and pencil", "A friend or family member", "Optional: an AI app-building tool used together with a parent or teacher"],
+      steps: [
+        `Choose one small project idea from this lesson, or invent your own that would help you study.`,
+        `Draw a rough sketch of the screen: the title, the main box and each button.`,
+        `Write a clear description in 3–4 sentences: what it does, who uses it, and the main buttons or steps.`,
+        `Offline version: give your description to a friend and ask them to draw the app using only your words. Compare their drawing with your sketch - every difference shows a place where your description was unclear.`,
+        `Optional, with a parent or teacher: paste your description into an AI app-building tool, then test every button and every fact.`,
+        `Write one tweak you would make next, as a clear sentence.`,
+      ],
+      reflect:
+        "Which part of your description did your friend (or the AI) misunderstand? How did you make it clearer?",
+    },
+    worksheet: {
+      title: "Lesson 7 worksheet: My mini-app plan",
+      prompts: [
+        "My project idea: ______",
+        "Who will use it: ______",
+        "Main buttons or steps: ______",
+        "My clear description (3–4 sentences): ______",
+        "Test checklist: every button works? Yes / No. Every fact checked? Yes / No. Friend tried it? Yes / No",
+        "One tweak for version 2: ______",
+        "Safety check: no personal details in my project or prompt. Yes / No",
+      ],
+    },
+    quickCheck: [
+      {
+        question: "What is vibe coding?",
+        options: [
+          "Memorising hundreds of programming commands",
+          "Describing what you want in plain English so an AI tool can build a small project",
+          "Copying an app made by someone else",
+        ],
+        answer: 1,
+        explanation:
+          "Vibe coding means describing your idea clearly in plain English. The AI writes the code, and you test and improve the result.",
+      },
+      {
+        question: "Which description will most likely give the best first version?",
+        options: [
+          `"Make an app"`,
+          `"Make a simple flashcard quiz for Class 8 science with one question at a time and a Next button"`,
+          `"Make the best study app in the world with every feature"`,
+        ],
+        answer: 1,
+        explanation:
+          "A clear, specific and simple description tells the AI exactly what to build. Start small and add features later.",
+      },
+      {
+        question: "The AI builds your quiz, and one answer looks wrong. What should you do?",
+        options: [
+          "Share it with the whole class straight away",
+          "Check the fact in your textbook, then tweak the description to fix it",
+          "Assume the AI is always right",
+        ],
+        answer: 1,
+        explanation:
+          "AI can put wrong facts into a project. Testing and checking - then tweaking - is part of being the creator.",
+      },
+    ],
+  },
+  {
+    slug: "study-smarter-with-ai",
+    number: 8,
+    title: "Study Smarter with AI (Without Cheating)",
+    shortTitle: "Study smarter with AI",
+    metaTitle: "How Students Can Use AI to Study Smarter - Without Cheating",
+    metaDescription:
+      "Use AI as a personal tutor, not an answer machine: quizzes, step-by-step explanations, hints and self-tests for school students. Free lesson for Classes 6–10.",
+    keywords: [
+      "how to use AI to study for students",
+      "AI tutor for school students India",
+      "use ChatGPT for revision without cheating",
+      "AI study tips for Class 9 and 10",
+    ],
+    minutes: 7,
+    model: "AI as a tutor, not an answer machine",
+    summary:
+      "Use AI to quiz you, explain step by step and give hints - then close it and prove to yourself that you really learned.",
+    objectives: [
+      "Ask AI for quizzes, simple explanations and hints instead of finished answers",
+      "Check your own understanding without any help",
+      "Follow honest rules for using AI in your studies",
+    ],
+    sections: [
+      {
+        heading: "Answer machine or personal tutor?",
+        paragraphs: [
+          `You can use AI in two ways. As an answer machine, it hands you finished answers - you copy, and you learn nothing. As a personal tutor, it quizzes you, explains things simply and gives hints, while you do the thinking. Only the second way helps you in the exam hall, where no AI is sitting next to you.`,
+        ],
+        callout: {
+          title: "Mental model: a tutor, not an answer machine",
+          text: "A good tutor never does your homework for you. They ask questions, explain step by step and give a hint when you are stuck. Ask AI to behave the same way.",
+        },
+      },
+      {
+        heading: "Ask for quizzes, not answers",
+        paragraphs: [
+          `Try: "Quiz me with 5 questions on Class 7 science, Chapter 1 (Nutrition in Plants). Ask one question at a time and wait for my answer." Answer each question yourself first - on paper - and only then check. Pulling an answer out of your own memory is what makes it stick.`,
+        ],
+      },
+      {
+        heading: "Ask for step-by-step explanations and hints",
+        paragraphs: [
+          `When a topic is confusing, ask: "Explain this one step at a time, in simple words, for a Class 8 student. Stop after each step." Pause after every step and check that you follow it. Connect it to something you already know, then rewrite the idea in your own words.`,
+          `Stuck on a question? Ask: "Give me a hint, not the answer." Try again after the hint. Use AI like a patient teacher who nudges you forward but never solves the question for you.`,
+        ],
+        bullets: [
+          `Quiz prompt: "Quiz me on ___, one question at a time."`,
+          `Explain prompt: "Explain ___ step by step for Class ___."`,
+          `Hint prompt: "Give me a hint, not the answer, for this question: ___."`,
+        ],
+      },
+      {
+        heading: "Close the screen and check yourself",
+        paragraphs: [
+          `The real test comes after the AI is closed. Try a similar question with no help. Explain the topic to a parent or a younger sibling in two minutes. Whatever you cannot explain is what you still need to revise. And remember Lesson 5: if the AI explained a fact, check it against your textbook.`,
+        ],
+      },
+      {
+        heading: "Honest rules for studying with AI",
+        paragraphs: [
+          `Follow your school's rules first - some teachers allow AI for practice, some do not. Within those rules:`,
+        ],
+        bullets: [
+          `Never submit AI-written answers as your own work.`,
+          `Understand everything you hand in, well enough to explain it without a screen.`,
+          `Tell your teacher when AI helped you, and how.`,
+          `Use AI to learn, not to hide.`,
+        ],
+      },
+    ],
+    takeaway:
+      "Quiz yourself, ask for simple explanations, take hints and try again - and always finish by testing yourself alone.",
+    activity: {
+      title: "The 20-minute tutor session",
+      minutes: 20,
+      materials: ["Textbook or notes for one chapter", "Paper and pen", "A parent, sibling or friend", "Optional: an AI tool used together with a parent or teacher"],
+      steps: [
+        `Pick one chapter you are studying this week.`,
+        `Write the three prompts you would use: one quiz prompt, one explain prompt and one hint prompt.`,
+        `Offline version: give your quiz prompt to a parent or friend and let them quiz you from the textbook. Optional: use an AI tool with a parent or teacher nearby.`,
+        `Answer every question on paper before checking. Mark each one Right, Wrong or Not sure.`,
+        `For each Wrong or Not sure answer, ask for a step-by-step explanation (from the book, a person or the AI) and rewrite it in your own words.`,
+        `Close everything. Explain the chapter to someone in two minutes, then write down what you still need to revise.`,
+      ],
+      reflect:
+        "Which question did you get wrong first and then understand? How did the hint or explanation help?",
+    },
+    worksheet: {
+      title: "Lesson 8 worksheet: My smart study plan",
+      prompts: [
+        "My chapter: ______",
+        "My quiz prompt: ______",
+        "My explain prompt: ______",
+        "My hint prompt: ______",
+        "Score on my first try: ___ out of ___. Things I got wrong: ______",
+        "Explained to ______ without help? Yes / No. Still to revise: ______",
+        "Honesty check: everything I hand in is my own work and I understand it. Yes / No",
+      ],
+    },
+    quickCheck: [
+      {
+        question: "Which prompt uses AI as a tutor, not an answer machine?",
+        options: [
+          `"Write my science homework for me"`,
+          `"Quiz me on this chapter, one question at a time"`,
+          `"Give me all the answers to this worksheet"`,
+        ],
+        answer: 1,
+        explanation:
+          "A quiz makes you pull answers from your own memory, which builds real learning. Asking for finished answers skips the learning.",
+      },
+      {
+        question: "You are stuck on a maths question. What is the smartest thing to ask?",
+        options: [
+          `"Give me a hint, not the answer"`,
+          `"Solve it and show only the final answer"`,
+          `"Do the whole exercise for me"`,
+        ],
+        answer: 0,
+        explanation:
+          "A hint lets you keep thinking and solve it yourself, so you can do similar questions in the exam.",
+      },
+      {
+        question: "What is the best way to check that you really learned a topic?",
+        options: [
+          "Read the AI answer one more time",
+          "Close the AI and explain the topic or solve a similar question on your own",
+          "Ask the AI if you understood it",
+        ],
+        answer: 1,
+        explanation:
+          "Testing yourself without help shows what you truly know - and what you still need to revise.",
       },
     ],
   },

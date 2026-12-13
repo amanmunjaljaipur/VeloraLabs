@@ -247,11 +247,11 @@ const STATIC_PAGES: SitemapPage[] = [
   },
   {
     href: "/free-course",
-    lastModified: "2026-12-08",
+    lastModified: "2026-12-13",
     label: "Free AI Course",
     title: "Free AI Course for School Students (Classes 6-10)",
     description:
-      "Six short, free lessons on how AI works - mental models, activities and quick checks for school students in India.",
+      "Eight short, free lessons on how AI works - mental models, activities and quick checks for school students in India.",
     section: "learn",
     inHeader: true,
     inFooter: true,
@@ -558,7 +558,8 @@ function freeCourseLessonPages(): SitemapPage[] {
     title: lesson.title,
     description: lesson.metaDescription,
     section: "learn" as const,
-    lastModified: "2026-12-08",
+    // Lessons 6-8 changed on 13 Dec (Lessons 7 and 8 added, Lesson 6 no longer the last lesson).
+    lastModified: lesson.number >= 6 ? "2026-12-13" : "2026-12-08",
     priority: 0.7,
     changeFrequency: "monthly" as const,
   }));

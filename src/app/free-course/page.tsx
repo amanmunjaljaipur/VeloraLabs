@@ -113,7 +113,7 @@ export default function FreeCoursePage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-foreground">The six lessons</h2>
+            <h2 className="text-2xl font-semibold text-foreground">The eight lessons</h2>
             <p className="mt-2 text-sm text-text-secondary">
               Best taken in order, one lesson a day or one a week. Who it is for: {FREE_COURSE.audience}.
             </p>

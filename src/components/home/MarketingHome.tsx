@@ -186,7 +186,7 @@ export function MarketingHome() {
             <SectionHeader
               eyebrow="Try it at home"
               title="Free AI Basics course for Classes 6-10"
-              subtitle="Six short lessons with activities on how AI works, free to read any time. A good first step before the live session."
+              subtitle="Eight short lessons with activities on how AI works, free to read any time. A good first step before the live session."
             />
           </div>
           <p className="text-center">

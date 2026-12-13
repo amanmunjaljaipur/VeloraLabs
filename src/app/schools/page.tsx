@@ -183,7 +183,7 @@ export default function SchoolsPage() {
             <Link href="/free-course" className="text-teal hover:underline">
               free AI Basics course for Classes 6-10
             </Link>
-            , six short lessons with activities. Or prefer to experience the teaching live? Students and parents can join a{" "}
+            , eight short lessons with activities. Or prefer to experience the teaching live? Students and parents can join a{" "}
             <Link href="/free-session" className="text-teal hover:underline">
               free 2-hour intro session
             </Link>
