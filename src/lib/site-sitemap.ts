@@ -33,6 +33,11 @@ export interface SitemapPage {
    * Offerings visually separated from Learning Content in the nav.
    */
   navGroup?: "products" | "learn";
+  /**
+   * Set to false to keep a page out of the on-page "Explore ..." link cards
+   * (SiteExploreLinks). The page stays live and in sitemap.xml.
+   */
+  inExploreLinks?: boolean;
 }
 
 export interface SitemapSection {
@@ -85,6 +90,7 @@ const STATIC_PAGES: SitemapPage[] = [
     // kept out of the main navigation and footer. The page stays live and in sitemap.xml.
     inHeader: false,
     inFooter: false,
+    inExploreLinks: false,
     priority: 0.6,
     changeFrequency: "monthly",
   },
@@ -790,7 +796,11 @@ export function getSitemapSectionLinks(
   excludeHref?: string
 ): SitemapPage[] {
   return getAllSitemapPages().filter(
-    (page) => page.section === section && page.href !== excludeHref && page.href !== "/"
+    (page) =>
+      page.section === section &&
+      page.href !== excludeHref &&
+      page.href !== "/" &&
+      page.inExploreLinks !== false
   );
 }
 
