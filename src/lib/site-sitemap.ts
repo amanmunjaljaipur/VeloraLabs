@@ -38,6 +38,8 @@ export interface SitemapPage {
    * (SiteExploreLinks). The page stays live and in sitemap.xml.
    */
   inExploreLinks?: boolean;
+  /** Optional YYYY-MM-DD date this page's content last changed. */
+  lastModified?: string;
 }
 
 export interface SitemapSection {
@@ -804,6 +806,9 @@ export function getSitemapSectionLinks(
   );
 }
 
+/** Fixed sitemap date. Update when content changes, never use new Date(). */
+export const SITEMAP_CONTENT_REVIEWED = "2026-12-13";
+
 const EXCLUDED_XML_PREFIXES = ["/admin", "/api", "/sessions", "/my-course", "/login", "/signup"];
 
 export function getXmlSitemapEntries(): MetadataRoute.Sitemap {
@@ -811,7 +816,7 @@ export function getXmlSitemapEntries(): MetadataRoute.Sitemap {
     .filter((page) => !EXCLUDED_XML_PREFIXES.some((prefix) => page.href.startsWith(prefix)))
     .map((page) => ({
       url: `${SITE_ORIGIN}${page.href === "/" ? "/" : page.href}`,
-      lastModified: new Date(),
+      lastModified: new Date(page.lastModified ?? SITEMAP_CONTENT_REVIEWED),
       changeFrequency: page.changeFrequency ?? "monthly",
       priority: page.priority ?? 0.5,
     }));
