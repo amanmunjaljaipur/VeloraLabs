@@ -72,6 +72,7 @@ const STATIC_PAGES: SitemapPage[] = [
   },
   {
     href: "/free-session",
+    lastModified: "2026-12-08",
     label: "Free Session",
     title: "Free 2-Hour Session",
     description: "Book a free introductory session and experience clarity-first AI learning live.",
@@ -246,6 +247,7 @@ const STATIC_PAGES: SitemapPage[] = [
   },
   {
     href: "/free-course",
+    lastModified: "2026-12-08",
     label: "Free AI Course",
     title: "Free AI Course for School Students (Classes 6-10)",
     description:
@@ -365,6 +367,7 @@ const STATIC_PAGES: SitemapPage[] = [
   },
   {
     href: "/about",
+    lastModified: "2026-12-09",
     label: "About",
     title: "About Verlin Labs",
     description:
