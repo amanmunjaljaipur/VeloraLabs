@@ -1,7 +1,120 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T04:02:13.048Z",
+  "updatedAt": "2026-12-13T03:42:21.094Z",
   "posts": [
+    {
+      "id": "manual-ai-projects-for-students-1797133340916",
+      "slug": "ai-projects-for-students",
+      "title": "6 Beginner AI Projects for School Students (Classes 6–12)",
+      "description": "Six beginner AI projects for Classes 6–12 that build real understanding, not copy-paste. Most need no coding, and each has a safety tip for parents.",
+      "summary": "Six beginner AI projects for Classes 6–12 that build real understanding, not copy-paste. Most need no coding, and each has a safety tip for parents.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/ai-projects-for-students-1797133281086-2df79434.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-13T03:42:20.916Z",
+      "updatedAt": "2026-12-13T03:42:20.916Z",
+      "tags": [
+        "AI for students",
+        "AI projects",
+        "Class 6-12",
+        "parents",
+        "AI literacy"
+      ],
+      "sections": [
+        {
+          "title": "6 Beginner AI Projects for School Students (Classes 6–12)",
+          "paragraphs": [
+            "\"What AI project can my child actually do?\" is one of the most common questions we hear from parents, and from students who want something better than \"I asked a chatbot to write my essay.\"",
+            "A good school AI project does not need expensive tools or advanced coding. It needs one clear question, a small experiment, and an honest write-up of what worked and what didn't. That is how students learn how AI behaves, which matters far more than learning which app is popular this month.",
+            "Below are six beginner projects, ordered roughly from Class 6 up to Class 12. Most need no coding at all. Each one ends with a tip for parents."
+          ]
+        },
+        {
+          "title": "Before you start: three simple rules",
+          "paragraphs": [],
+          "bullets": [
+            "1. **Check the tool's age rules.** Many AI chatbots require users to be at least 13, and parent permission for under-18s. Younger students can do projects 1 and 2 offline or with a parent at the keyboard.",
+            "2. **No personal information.** No full names, school names, photos of faces, addresses or phone numbers go into any AI tool.",
+            "3. **Write down predictions first.** Before each test, students write what they *expect* to happen. Comparing the prediction with the result is where the learning happens."
+          ]
+        },
+        {
+          "title": "1. The pattern-sorting game (Classes 6–7, no computer)",
+          "paragraphs": [
+            "Give students 20 picture cards (fruits, animals, vehicles) and ask them to invent sorting rules. Then remove a few cards and see whether their rule still works on new ones.",
+            "**What they learn:** AI is a pattern finder. A rule that works on the examples you have can still fail on new ones.",
+            "**Parent tip:** Ask, \"Why did your rule fail on that card?\" That question is the whole lesson."
+          ]
+        },
+        {
+          "title": "2. Train a mini image model (Classes 6–9)",
+          "paragraphs": [
+            "Free browser tools such as Google's Teachable Machine let students train a simple model with a webcam or uploaded pictures, for example \"thumbs up vs thumbs down\" or \"pen vs pencil.\" Then they test it with poor lighting, odd angles and new objects.",
+            "**What they learn:** machines learn from examples, so too few or too similar examples make poor rules. This is the simplest way to understand bias.",
+            "**Parent tip:** Use objects, not faces, and keep the project on your family device."
+          ]
+        },
+        {
+          "title": "3. The \"confident but wrong\" hunt (Classes 7–10)",
+          "paragraphs": [
+            "Students ask a chatbot ten questions they can check in their textbook (dates, science facts, maths word problems) and record which answers were correct, partly correct or wrong, and how confident the answer sounded.",
+            "**What they learn:** fluent is not the same as correct. This is the habit we teach as the [3S check for AI answers](/blog/checkaianswers).",
+            "**Parent tip:** Look at the results table together. It is the best conversation starter about AI and homework you will get."
+          ]
+        },
+        {
+          "title": "4. Prompt clarity experiment (Classes 8–10)",
+          "paragraphs": [
+            "Pick one task, such as \"explain photosynthesis to a Class 6 student.\" Write three prompts: a vague one, a clearer one, and one with audience, length and format. Compare the three answers against a simple checklist.",
+            "**What they learn:** a good prompt is clear thinking. Students who can describe exactly what they want also write better essays and lab reports.",
+            "**Parent tip:** Ask your child to explain why prompt three worked better. If they can explain it, they understood it."
+          ]
+        },
+        {
+          "title": "5. Spot the AI-made content (Classes 9–12)",
+          "paragraphs": [
+            "Collect ten short texts or images, some human-made and some AI-made (labelled by the teacher or parent beforehand). Students guess which is which, explain their reasons, and then check their accuracy.",
+            "**What they learn:** AI-made content can be hard to spot, so source-checking matters more than gut feeling. This builds media literacy for exams, news and social media.",
+            "**Parent tip:** Discuss a recent forward on the family WhatsApp group. How would you check it?"
+          ]
+        },
+        {
+          "title": "6. A simple AI helper with clear limits (Classes 10–12)",
+          "paragraphs": [
+            "Older students can design a study helper for one chapter: a written \"instruction sheet\" for a chatbot (what it should do, what it must refuse, how it should show its sources), then test it with tricky questions and record failures. Students who code can build it in Python; others can do it as a prompt-design project.",
+            "**What they learn:** real AI products are mostly about rules, testing and limits, not just the model. This is a strong project for science exhibitions and college applications because it shows judgement, not just tool use.",
+            "**Parent tip:** Ask to see the failure log. A project that honestly lists what went wrong is more impressive than one that claims everything worked."
+          ]
+        },
+        {
+          "title": "How to present an AI project at school",
+          "paragraphs": [
+            "Whatever the project, a strong write-up has five parts: the question, the prediction, the method, the results (including failures), and what the student would change next time. Teachers and judges look for that thinking, not for flashy screenshots."
+          ]
+        },
+        {
+          "title": "Where to go next",
+          "paragraphs": [
+            "If your child wants a structured start, our free self-paced [AI Basics course for Classes 6–10](/free-course) covers the same ideas in six short lessons, each with an activity and worksheet. Schools and teachers who want to bring AI literacy into the classroom can see our upcoming workshops for schools at [verlinlabs.com/schools](/schools).",
+            "The goal is not to turn every student into an AI engineer. It is to make sure every student can use AI with understanding, honesty and good judgement."
+          ]
+        }
+      ],
+      "bodyMarkdown": "\"What AI project can my child actually do?\" is one of the most common questions we hear from parents, and from students who want something better than \"I asked a chatbot to write my essay.\"\n\nA good school AI project does not need expensive tools or advanced coding. It needs one clear question, a small experiment, and an honest write-up of what worked and what didn't. That is how students learn how AI behaves, which matters far more than learning which app is popular this month.\n\nBelow are six beginner projects, ordered roughly from Class 6 up to Class 12. Most need no coding at all. Each one ends with a tip for parents.\n\n## Before you start: three simple rules\n\n1. **Check the tool's age rules.** Many AI chatbots require users to be at least 13, and parent permission for under-18s. Younger students can do projects 1 and 2 offline or with a parent at the keyboard.\n2. **No personal information.** No full names, school names, photos of faces, addresses or phone numbers go into any AI tool.\n3. **Write down predictions first.** Before each test, students write what they *expect* to happen. Comparing the prediction with the result is where the learning happens.\n\n## 1. The pattern-sorting game (Classes 6–7, no computer)\n\nGive students 20 picture cards (fruits, animals, vehicles) and ask them to invent sorting rules. Then remove a few cards and see whether their rule still works on new ones.\n\n**What they learn:** AI is a pattern finder. A rule that works on the examples you have can still fail on new ones.\n\n**Parent tip:** Ask, \"Why did your rule fail on that card?\" That question is the whole lesson.\n\n## 2. Train a mini image model (Classes 6–9)\n\nFree browser tools such as Google's Teachable Machine let students train a simple model with a webcam or uploaded pictures, for example \"thumbs up vs thumbs down\" or \"pen vs pencil.\" Then they test it with poor lighting, odd angles and new objects.\n\n**What they learn:** machines learn from examples, so too few or too similar examples make poor rules. This is the simplest way to understand bias.\n\n**Parent tip:** Use objects, not faces, and keep the project on your family device.\n\n## 3. The \"confident but wrong\" hunt (Classes 7–10)\n\nStudents ask a chatbot ten questions they can check in their textbook (dates, science facts, maths word problems) and record which answers were correct, partly correct or wrong, and how confident the answer sounded.\n\n**What they learn:** fluent is not the same as correct. This is the habit we teach as the [3S check for AI answers](/blog/checkaianswers).\n\n**Parent tip:** Look at the results table together. It is the best conversation starter about AI and homework you will get.\n\n## 4. Prompt clarity experiment (Classes 8–10)\n\nPick one task, such as \"explain photosynthesis to a Class 6 student.\" Write three prompts: a vague one, a clearer one, and one with audience, length and format. Compare the three answers against a simple checklist.\n\n**What they learn:** a good prompt is clear thinking. Students who can describe exactly what they want also write better essays and lab reports.\n\n**Parent tip:** Ask your child to explain why prompt three worked better. If they can explain it, they understood it.\n\n## 5. Spot the AI-made content (Classes 9–12)\n\nCollect ten short texts or images, some human-made and some AI-made (labelled by the teacher or parent beforehand). Students guess which is which, explain their reasons, and then check their accuracy.\n\n**What they learn:** AI-made content can be hard to spot, so source-checking matters more than gut feeling. This builds media literacy for exams, news and social media.\n\n**Parent tip:** Discuss a recent forward on the family WhatsApp group. How would you check it?\n\n## 6. A simple AI helper with clear limits (Classes 10–12)\n\nOlder students can design a study helper for one chapter: a written \"instruction sheet\" for a chatbot (what it should do, what it must refuse, how it should show its sources), then test it with tricky questions and record failures. Students who code can build it in Python; others can do it as a prompt-design project.\n\n**What they learn:** real AI products are mostly about rules, testing and limits, not just the model. This is a strong project for science exhibitions and college applications because it shows judgement, not just tool use.\n\n**Parent tip:** Ask to see the failure log. A project that honestly lists what went wrong is more impressive than one that claims everything worked.\n\n## How to present an AI project at school\n\nWhatever the project, a strong write-up has five parts: the question, the prediction, the method, the results (including failures), and what the student would change next time. Teachers and judges look for that thinking, not for flashy screenshots.\n\n![Five-step AI project loop: question, prediction, method, results, improve](/images/blog/manual/ai-projects-for-students-1797133322229-cf0e5140.webp)\n\n## Where to go next\n\nIf your child wants a structured start, our free self-paced [AI Basics course for Classes 6–10](/free-course) covers the same ideas in six short lessons, each with an activity and worksheet. Schools and teachers who want to bring AI literacy into the classroom can see our upcoming workshops for schools at [verlinlabs.com/schools](/schools).\n\nThe goal is not to turn every student into an AI engineer. It is to make sure every student can use AI with understanding, honesty and good judgement.",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-13T03:42:20.916Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-how-to-teach-ai-class-8-1796875333048",
       "slug": "how-to-teach-ai-class-8",
