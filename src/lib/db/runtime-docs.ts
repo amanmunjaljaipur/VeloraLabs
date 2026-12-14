@@ -43,6 +43,26 @@ export async function putRuntimeDoc(filename: string, content: string): Promise<
   }
 }
 
+/** Insert only when no row exists (never overwrites). Returns true when a row was inserted. */
+export async function putRuntimeDocIfMissing(filename: string, content: string): Promise<boolean> {
+  if (!isDatabaseConfigured()) return false;
+  try {
+    await ensureRuntimeSchema();
+    const client = getSql();
+    if (!client) return false;
+    const rows = await client`
+      INSERT INTO runtime_docs (filename, content, updated_at)
+      VALUES (${filename}, ${content}, NOW())
+      ON CONFLICT (filename) DO NOTHING
+      RETURNING filename
+    `;
+    return rows.length > 0;
+  } catch (error) {
+    console.error("[db/runtime-docs] insert-if-missing failed for " + filename + ":", error);
+    return false;
+  }
+}
+
 export async function listRuntimeDocFilenames(prefix = ""): Promise<string[]> {
   if (!isDatabaseConfigured()) return [];
   try {

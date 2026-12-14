@@ -26,18 +26,19 @@ export interface SlotDefinition {
 }
 
 /**
- * Five daily slots - the original shared pool, kept as the "free" category's
+ * Six daily 30-minute morning slots (07:00-09:30 IST) - the shared pool, kept as the "free" category's
  * default/fallback so nothing that depended on the old behavior breaks. A
  * super admin can now also define separate per-track slot pools (Free,
  * Students, Engineers, Professionals) via /admin/bookings/slots - see
  * src/lib/booking/slots-store.ts.
  */
 export const DAILY_SLOTS: SlotDefinition[] = [
-  { id: "s1", time: "10:00", capacity: 5 },
-  { id: "s2", time: "12:00", capacity: 5 },
-  { id: "s3", time: "14:00", capacity: 5 },
-  { id: "s4", time: "16:00", capacity: 5 },
-  { id: "s5", time: "18:00", capacity: 5 },
+  { id: "s1", time: "07:00", capacity: 5 },
+  { id: "s2", time: "07:30", capacity: 5 },
+  { id: "s3", time: "08:00", capacity: 5 },
+  { id: "s4", time: "08:30", capacity: 5 },
+  { id: "s5", time: "09:00", capacity: 5 },
+  { id: "s6", time: "09:30", capacity: 5 },
 ];
 
 export interface BookingRecord {

@@ -1,6 +1,7 @@
 import { verifyApiKey } from "@/lib/api-key-auth";
 import { publishWeeklyNewsletterViaMcp } from "@/lib/newsletter-publish-weekly";
 import { logError } from "@/lib/diagnostics/log-store";
+import { getDurableBackend } from "@/lib/data-store";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -25,6 +26,16 @@ export async function GET(request: NextRequest) {
   const paused = await assertAgentActive("cron-newsletter");
   if (paused) {
     return NextResponse.json({ success: false, ...paused });
+  }
+
+  // Fail loudly instead of "sending" to an empty list: subscribers and editions live in
+  // runtime storage, and Vercel Blob is suspended on this plan. Postgres (DATABASE_URL) is required.
+  if (getDurableBackend() !== "postgres" && process.env.NEWSLETTER_ALLOW_BLOB !== "1") {
+    const error =
+      "Newsletter storage unavailable: DATABASE_URL is not set (Vercel Blob is suspended). Connect a Postgres database to this Vercel project.";
+    console.error("[cron/newsletter] " + error);
+    void logError("cron/newsletter", "storage_unavailable", { error });
+    return NextResponse.json({ success: false, error }, { status: 503 });
   }
 
   try {

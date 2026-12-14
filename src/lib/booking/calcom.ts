@@ -13,11 +13,12 @@ export interface BookingResult {
 
 const MOCK_SLOTS: Record<string, TimeSlot[]> = {
   default: [
-    { id: "s1", time: "10:00", available: 3, total: 5 },
-    { id: "s2", time: "12:00", available: 1, total: 5 },
-    { id: "s3", time: "14:00", available: 4, total: 5 },
-    { id: "s4", time: "16:00", available: 2, total: 5 },
-    { id: "s5", time: "18:00", available: 0, total: 5 },
+    { id: "s1", time: "07:00", available: 5, total: 5 },
+    { id: "s2", time: "07:30", available: 5, total: 5 },
+    { id: "s3", time: "08:00", available: 5, total: 5 },
+    { id: "s4", time: "08:30", available: 5, total: 5 },
+    { id: "s5", time: "09:00", available: 5, total: 5 },
+    { id: "s6", time: "09:30", available: 5, total: 5 },
   ],
 };
 
