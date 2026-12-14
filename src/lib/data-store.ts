@@ -2,7 +2,7 @@ import { get, list, put } from "@vercel/blob";
 import { after } from "next/server";
 import fs from "fs";
 import path from "path";
-import { getRuntimeDoc, putRuntimeDoc } from "@/lib/db/runtime-docs";
+import { getRuntimeDoc, putRuntimeDoc, putRuntimeDocIfMissing } from "@/lib/db/runtime-docs";
 import {
   isDatabaseConfigured,
   resolveDurableBackend,
@@ -181,6 +181,14 @@ const AWAIT_BLOB_PERSIST_FILES = new Set([
   "avatar-training-batches.json",
   "avatar-training-settings.json",
 ]);
+
+/**
+ * Files that may be seeded from the git-tracked content/ copy the first time
+ * Postgres has no row for them (a brand-new database). Only for tiny lists that
+ * must exist for a feature to work; the seed is written to Postgres once and
+ * never overwrites an existing row.
+ */
+const SEED_FROM_GIT_WHEN_DB_EMPTY = new Set(["newsletter-subscribers.json"]);
 
 const hydrationPromises = new Map<string, Promise<boolean>>();
 
@@ -369,10 +377,27 @@ export async function hydrateFileFromDurable(
           fs.writeFileSync(runtimePath, fromDb, "utf8");
           return true;
         }
+
+        // 1b) Brand-new database: seed a few essential lists from git (never overwrites a row).
+        if (SEED_FROM_GIT_WHEN_DB_EMPTY.has(filename)) {
+          const seedPath = path.join(CONTENT_DIR, filename);
+          if (fs.existsSync(seedPath)) {
+            const seed = fs.readFileSync(seedPath, "utf8");
+            const inserted = await putRuntimeDocIfMissing(filename, seed);
+            const current = inserted ? seed : await getRuntimeDoc(filename);
+            if (current != null) {
+              ensureRuntimeDir();
+              fs.writeFileSync(runtimePath, current, "utf8");
+              return true;
+            }
+          }
+        }
       }
 
-      // 2) Blob fallback (legacy / media-adjacent JSON still on Blob)
-      if (isBlobEnabled()) {
+      // 2) Blob fallback (legacy / media-adjacent JSON still on Blob). Skipped once
+      // Postgres is configured (Vercel Blob is suspended on this plan); set
+      // BLOB_MIGRATE_FROM=1 to pull remaining docs from Blob into Postgres.
+      if (isBlobEnabled() && (!isDatabaseConfigured() || process.env.BLOB_MIGRATE_FROM === "1")) {
         const content = await readBlobContent(blobKey(filename));
         durableReadFailed.delete(filename);
         if (!content) return false;

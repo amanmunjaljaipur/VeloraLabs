@@ -32,30 +32,50 @@ interface SlotTemplateStore {
 }
 
 /**
- * Default seed: the original 5-daily-slots pool, tagged "free" - preserves
- * the exact behavior that existed before per-category slots were
- * introduced. Students/Engineers/Professionals pools start empty; a super
+ * Default seed: six daily 30-minute morning slots (07:00-09:30 IST), 5 seats
+ * each, tagged "free". (Originally five slots at 10:00-18:00.) Students/Engineers/Professionals pools start empty; a super
  * admin adds slots for them from /admin/bookings/slots. Until they do,
  * getSlotPoolForAudience() falls back to the "free" pool for those
  * categories too, so booking never breaks for a category with no slots yet.
  */
-const DEFAULT_FREE_SLOTS: ManagedSlot[] = [
-  { id: "s1", category: "free", time: "10:00", capacity: 5, createdAt: new Date(0).toISOString() },
-  { id: "s2", category: "free", time: "12:00", capacity: 5, createdAt: new Date(0).toISOString() },
-  { id: "s3", category: "free", time: "14:00", capacity: 5, createdAt: new Date(0).toISOString() },
-  { id: "s4", category: "free", time: "16:00", capacity: 5, createdAt: new Date(0).toISOString() },
-  { id: "s5", category: "free", time: "18:00", capacity: 5, createdAt: new Date(0).toISOString() },
-];
+const DEFAULT_SLOT_TIMES = ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"] as const;
+
+const DEFAULT_FREE_SLOTS: ManagedSlot[] = DEFAULT_SLOT_TIMES.map((time, i) => ({
+  id: "s" + String(i + 1),
+  category: "free" as const,
+  time,
+  capacity: 5,
+  createdAt: new Date(0).toISOString(),
+}));
+
+/** The previous default pool (10:00-18:00). A stored copy that still equals this is upgraded in place. */
+const LEGACY_DEFAULT_TIMES = ["10:00", "12:00", "14:00", "16:00", "18:00"];
+
+/** Bump when DEFAULT_FREE_SLOTS changes. */
+const STORE_VERSION = 2;
 
 const DEFAULT_STORE: SlotTemplateStore = {
-  version: 1,
+  version: STORE_VERSION,
   updatedAt: new Date(0).toISOString(),
   slots: DEFAULT_FREE_SLOTS,
 };
 const DEFAULT_STORE_JSON = JSON.stringify(DEFAULT_STORE);
 
+/** True when the stored pool is exactly the untouched legacy default (never edited by an admin). */
+function isUntouchedLegacyDefault(data: SlotTemplateStore): boolean {
+  if ((data.version ?? 1) >= STORE_VERSION || !Array.isArray(data.slots)) return false;
+  if (data.slots.length !== LEGACY_DEFAULT_TIMES.length) return false;
+  return LEGACY_DEFAULT_TIMES.every((t, i) => {
+    const slot = data.slots[i];
+    return slot?.category === "free" && slot.time === t && slot.capacity === 5;
+  });
+}
+
 function readLocal(): SlotTemplateStore {
   const data = readJsonFile<SlotTemplateStore>(SLOTS_FILE, DEFAULT_STORE_JSON);
+  if (isUntouchedLegacyDefault(data)) {
+    return { ...DEFAULT_STORE, slots: DEFAULT_FREE_SLOTS.map((slot) => ({ ...slot })) };
+  }
   return {
     version: data.version ?? 1,
     updatedAt: data.updatedAt ?? new Date(0).toISOString(),
