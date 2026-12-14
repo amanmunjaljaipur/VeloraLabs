@@ -13,7 +13,7 @@
 
 /** Paste YouTube links here, keyed by lesson slug. "" = video coming soon. */
 export const FREE_COURSE_VIDEO_URLS: Record<string, string> = {
-  "what-is-ai": "",
+  "what-is-ai": "https://www.youtube.com/watch?v=GTx7eL-7OOs",
   "how-machines-learn": "",
   "how-chatbots-predict-words": "",
   "prompting-is-clear-thinking": "",
