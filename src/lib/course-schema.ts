@@ -1,3 +1,4 @@
+import { getIntroPricing } from "@/lib/pricing";
 import {
   getActiveCourseTracks,
   getAudience,
@@ -34,7 +35,8 @@ export function buildCourseJsonLd({
   course: CourseContent;
   audience: Audience;
 }) {
-  const price = parsePriceInr(course.price);
+  // Structured data states the price visitors actually pay (the introductory price), not the list price.
+  const price = String(getIntroPricing(course.price).currentAmount);
   const teaches = syllabusTopics(course);
   const dayCount = course.phases.reduce((sum, phase) => sum + phase.days.length, 0);
   const landingPath =

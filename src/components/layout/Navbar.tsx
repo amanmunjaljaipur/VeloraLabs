@@ -204,10 +204,10 @@ export function Navbar({ nav }: NavbarProps) {
               isn't needed at the lg+ breakpoint this row appears at. */}
           <div className="hidden min-w-0 flex-1 items-center justify-start gap-x-3 lg:flex xl:gap-x-5 2xl:gap-x-6">
             {productItems.length > 0 && (
-              <NavDropdown label="Products" items={productItems} isActive={isGroupActive(productItems)} />
+              <NavDropdown label="Programs" items={productItems} isActive={isGroupActive(productItems)} />
             )}
             {learnItems.length > 0 && (
-              <NavDropdown label="Learning" items={learnItems} isActive={isGroupActive(learnItems)} />
+              <NavDropdown label="Learn" items={learnItems} isActive={isGroupActive(learnItems)} />
             )}
             {flatItems.map((item) =>
               isExternal(item.href) ? (
@@ -241,7 +241,7 @@ export function Navbar({ nav }: NavbarProps) {
               <>
                 <Link href="/free-session" className="hidden lg:block xl:hidden">
                   <Button variant="cta" size="sm" className="whitespace-nowrap px-4">
-                    Book Free
+                    Book Free Session
                   </Button>
                 </Link>
                 <Link href="/free-session" className="hidden xl:block">
@@ -323,7 +323,7 @@ export function Navbar({ nav }: NavbarProps) {
                 {productItems.length > 0 && (
                   <div className="mt-2 border-t border-border pt-3">
                     <p className="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                      Products
+                      Programs
                     </p>
                     {productItems.map((item) => (
                       <Link
@@ -346,7 +346,7 @@ export function Navbar({ nav }: NavbarProps) {
                 {learnItems.length > 0 && (
                   <div className="mt-2 border-t border-border pt-3">
                     <p className="px-3 pb-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                      Learning
+                      Learn
                     </p>
                     {learnItems.map((item) => (
                       <Link

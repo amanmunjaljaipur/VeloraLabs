@@ -211,7 +211,7 @@ export function MarketingHome() {
             title="Featured content"
             subtitle={
               SCHOOLS_ONLY
-                ? "Start with our most popular articles and guides for students and curious parents - then explore the full library."
+                ? "Plain-language guides on how AI works and how students can use it safely, for students and curious parents."
                 : "Start with our most popular articles, guides, and workshops - then explore the full library."
             }
           />

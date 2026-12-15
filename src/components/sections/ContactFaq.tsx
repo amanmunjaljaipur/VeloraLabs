@@ -13,7 +13,7 @@ const faqs = [
   {
     question: "Can I book a session directly?",
     answer:
-      "Yes. For the fastest path to a free 2-hour session, use our booking page at /free-session. The contact form is best for custom questions, school workshops, or partnerships.",
+      "Yes. For the fastest path to a free 2-hour session, use our booking page (verlinlabs.com/free-session). The contact form is best for custom questions, school workshops, or partnerships.",
   },
   {
     question: SCHOOLS_ONLY ? "Do you run AI workshops for schools?" : "Do you offer corporate or team training?",
@@ -34,7 +34,9 @@ const faqs = [
   {
     question: "What should I include in my message?",
     answer:
-      "Your background, what you are trying to learn or solve, team size (if applicable), and any timeline. The more context you share, the more useful our reply will be.",
+      SCHOOLS_ONLY
+        ? "The student's class, what you would like them to learn, and any timeline. Schools can add the school name, the classes and the number of students. The more context you share, the more useful our reply will be."
+        : "Your background, what you are trying to learn or solve, team size (if applicable), and any timeline. The more context you share, the more useful our reply will be.",
   },
 ];
 
@@ -59,7 +61,9 @@ export function ContactExpectations() {
                 {
                   icon: Users,
                   title: "Include context up front",
-                  text: "Role, goals, and team size help us tailor the reply on the first message.",
+                  text: SCHOOLS_ONLY
+                    ? "The student's class and your questions help us reply usefully the first time."
+                    : "Role, goals, and team size help us tailor the reply on the first message.",
                 },
                 {
                   icon: MapPin,

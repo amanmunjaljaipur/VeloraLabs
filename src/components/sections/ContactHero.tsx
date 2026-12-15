@@ -28,8 +28,9 @@ export function ContactHero() {
               Let&apos;s talk about clarity-first learning
             </h1>
             <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">
-              Whether you&apos;re booking a session, exploring team programs, or pitching a
-              partnership - we respond thoughtfully and without pressure.
+              Whether you are booking a free session for your child, asking about the student
+              course, or enquiring about an AI workshop for your school, we reply thoughtfully and
+              without pressure.
             </p>
             <div className="mt-9 w-full max-w-full sm:w-fit">
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">

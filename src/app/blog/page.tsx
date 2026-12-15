@@ -6,7 +6,6 @@ import {
   blogPostToLibraryItem,
   getPublishedBlogPosts,
 } from "@/lib/blog/store";
-import { BLOG_SEQUENCES } from "@/lib/blog/sequences";
 import { getLibraryItems } from "@/lib/content";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { formatContentDateTime } from "@/lib/utils";
@@ -50,31 +49,11 @@ export default async function BlogPage() {
         breadcrumbs={breadcrumbs}
         eyebrow="Blog"
         title="Ideas worth understanding"
-        subtitle="Clarity-first articles on AI fundamentals, product thinking, and mental models - published with full date and time."
+        subtitle="Plain-language articles on how AI works, using it safely at school, and helping children in Classes 6-12 learn with AI."
         align="center"
         compact
       />
 
-      <section className="border-b border-border/80 bg-muted/20 py-10">
-        <div className="container-verlin">
-          <h2 className="text-lg font-semibold text-foreground">Daily sequences</h2>
-          <p className="mt-1 max-w-2xl text-sm text-text-secondary">
-            Posts are generated and scheduled by topic sequence so the blog stays consistent over
-            time.
-          </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {BLOG_SEQUENCES.map((seq) => (
-              <div
-                key={seq.id}
-                className="rounded-2xl border border-border bg-card p-4"
-              >
-                <p className="text-sm font-semibold text-foreground">{seq.label}</p>
-                <p className="mt-1 text-xs text-text-secondary">{seq.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <div className="container-verlin -mt-2 mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-4 text-sm text-text-secondary">
         <span>{posts.length} articles</span>

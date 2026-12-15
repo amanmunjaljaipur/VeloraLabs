@@ -74,7 +74,6 @@ export function LearningSplit({
                   <Check strokeWidth={3} />
                 </span>
                 <span>
-                  <span className="sr-only">Point {index + 1}: </span>
                   {item}
                 </span>
               </li>

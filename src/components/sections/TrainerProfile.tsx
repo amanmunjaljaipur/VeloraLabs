@@ -15,7 +15,7 @@ export function TrainerProfile({ trainer }: TrainerProfileProps) {
     <section className="section-y section-divider bg-muted/20">
       <div className="container-verlin">
         <SectionHeader
-          eyebrow="About the instructors"
+          eyebrow={SCHOOLS_ONLY ? "Meet your trainer" : "About the instructors"}
           title="Meet Aman Munjal - founder & lead instructor"
           subtitle={
             SCHOOLS_ONLY

@@ -9,6 +9,7 @@ import type { LibraryItem } from "@/lib/content";
 import { formatContentDateTime } from "@/lib/utils";
 import { ArrowRight, Calendar } from "lucide-react";
 import { libraryCoverAlt } from "@/lib/image-alt";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -46,7 +47,7 @@ function renderParagraph(text: string) {
 }
 
 const audienceLabels = {
-  all: "All learners",
+  all: "Students, parents and teachers",
   students: "Students",
   engineers: "Engineers",
   professionals: "Professionals",
@@ -84,7 +85,9 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Badge variant="difficulty">{item.level}</Badge>
           <Badge>{item.type}</Badge>
-          <Badge>{audienceLabels[item.audience]}</Badge>
+          {SCHOOLS_ONLY && (item.audience === "engineers" || item.audience === "professionals") ? null : (
+            <Badge>{audienceLabels[item.audience]}</Badge>
+          )}
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-text-secondary">

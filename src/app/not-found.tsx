@@ -3,12 +3,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page does not exist on Verlin Labs. Try our school AI programmes, the free course or the blog.",
+  description: "This page does not exist on Verlin Labs. Try our school AI programs, the free course or the blog.",
   robots: { index: false, follow: true },
+  // Do not inherit the homepage canonical from the root layout.
+  alternates: { canonical: null },
 };
 
 const links = [
-  { href: "/schools", label: "AI for schools", detail: "Workshops and programmes for Classes 6-12." },
+  { href: "/schools", label: "AI for schools", detail: "Workshops and programs for Classes 6-12." },
   { href: "/ai-for-students", label: "AI for students", detail: "How students learn AI with Verlin Labs." },
   { href: "/free-course", label: "Free AI basics course", detail: "Short lessons for Classes 6-10." },
   { href: "/blog", label: "Blog", detail: "Practical articles about learning AI." },

@@ -71,7 +71,7 @@ export default function PricingPage() {
               </p>
               <p className="mt-1 text-xs text-text-secondary">No card required</p>
               <ul className="mt-6 flex-1 space-y-3">
-                <Feature text="Live 2-hour session with a real instructor" />
+                <Feature text="Live 2-hour session with the founder" />
                 <Feature text="Hands-on mental-model walkthrough" />
                 <Feature text="Personalized track recommendation" />
                 <Feature text="No commitment - decide after the session" />
@@ -89,12 +89,6 @@ export default function PricingPage() {
                 <span className="text-4xl font-bold tabular-nums tracking-tight text-teal">
                   {studentPricing.current}
                 </span>
-                <span className="text-sm font-medium text-text-muted line-through decoration-2">
-                  {studentPricing.original}
-                </span>
-              </p>
-              <p className="mt-1 text-xs text-text-secondary">
-                Introductory offer · You save {studentPricing.savings}
               </p>
               <ul className="mt-6 flex-1 space-y-3">
                 <Feature text={`${studentTrack.course.duration} live program`} />
@@ -103,7 +97,7 @@ export default function PricingPage() {
                 <Feature text="Hands-on mini projects + showcase" />
               </ul>
               <ButtonLink href="/courses/students" size="md" className="mt-6 w-full" variant="cta">
-                View student track
+                View the student course
               </ButtonLink>
             </Card>
 
@@ -194,8 +188,7 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-8 text-center text-xs text-text-secondary">
-            All program prices are one-time - no recurring subscription. Introductory pricing shown
-            above is available for a limited time.{" "}
+            Prices are one-time, with no recurring subscription.{" "}
             <Link href="/faq" className="font-medium text-teal hover:underline">
               See pricing FAQ
             </Link>

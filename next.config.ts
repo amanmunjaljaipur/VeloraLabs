@@ -129,6 +129,18 @@ const nextConfig: NextConfig = {
         destination: "/corporate",
         permanent: true,
       },
+      // Developer/enterprise docs are leftover from the earlier multi-track site; not part of the
+      // school-facing site. Temporary redirect so the page can come back if ever needed.
+      {
+        source: "/docs",
+        destination: "/resources",
+        permanent: false,
+      },
+      {
+        source: "/docs/:path*",
+        destination: "/resources",
+        permanent: false,
+      },
       // Testimonials are not real yet (Aman, 8 Dec 2026): the testimonial pages redirect temporarily to home.
       ...(TESTIMONIALS_ENABLED
         ? []

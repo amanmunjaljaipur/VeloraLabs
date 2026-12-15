@@ -18,7 +18,7 @@ export function TrustSignals({ compact = false }: TrustSignalsProps) {
     >
       <div className="container-verlin">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="section-eyebrow">Trust & authority</p>
+          <p className="section-eyebrow">About Verlin Labs</p>
           <h2 id="trust-signals-heading" className="section-title">
             {trust.headline}
           </h2>
@@ -90,7 +90,7 @@ export function TrustSignals({ compact = false }: TrustSignalsProps) {
 
         {trust.directories && trust.directories.length > 0 && (
           <div className="mt-10 border-t border-border pt-8">
-            <p className="section-eyebrow text-center">Citations & external presence</p>
+            <p className="section-eyebrow text-center">Also on</p>
             <ul className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm">
               {trust.directories.map((entry) => (
                 <li key={entry.href}>

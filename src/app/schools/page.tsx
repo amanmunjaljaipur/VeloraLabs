@@ -13,7 +13,7 @@ import Link from "next/link";
 export const metadata = staticPageMetadata("schools", "/schools");
 
 /**
- * Content here is deliberately limited to what the public student programme
+ * Content here is deliberately limited to what the public student program
  * (/courses/students) already says. Per-batch pricing, dates, school names and
  * board-alignment claims are intentionally NOT published until confirmed.
  */
@@ -57,7 +57,7 @@ const schoolFaqs = [
   {
     question: "Are these online live classes or in-school workshops?",
     answer:
-      "Both. Students can already join our live online AI Explorers programme (8 days, ₹2,999). In-school workshops start in February 2027, with schools in Pune first, and we are taking enquiries from schools across India now.",
+      "Both. Students can already join our live online AI Explorers program (8 days, ₹2,999). In-school workshops start in February 2027, with schools in Pune first, and we are taking enquiries from schools across India now.",
   },
   {
     question: "How do you keep students safe and protect their privacy?",
@@ -72,7 +72,7 @@ const schoolFaqs = [
   {
     question: "Do students get a certificate?",
     answer:
-      "Our 8-day AI Explorers programme for Classes 6-12 ends with a mini project showcase, a certificate and a next-steps roadmap. For school workshops, the format is agreed with your school.",
+      "Our 8-day AI Explorers program for Classes 6-12 ends with a mini project showcase, a certificate and a next-steps roadmap. For school workshops, the format is agreed with your school.",
   },
   {
     question: "How are teachers involved?",
@@ -86,7 +86,7 @@ const schoolFaqs = [
   },
   {
     question: "How do we book a free session or contact Verlin Labs?",
-    answer: `Schools can use the school enquiry form or email ${CONTACT_EMAIL}; we usually reply within 24-48 hours on weekdays (India time). Students and parents can book a free 2-hour live intro session at /free-session or start the free AI Basics course at /free-course.`,
+    answer: `Schools can use the school enquiry form or email ${CONTACT_EMAIL}; we usually reply within 24-48 hours on weekdays (India time). Students and parents can book a free 2-hour live intro session at verlinlabs.com/free-session or start the free AI Basics course at verlinlabs.com/free-course.`,
   },
 ];
 
@@ -127,7 +127,7 @@ export default function SchoolsPage() {
               </Link>
               <Link href="/courses/students">
                 <Button variant="secondary" size="lg">
-                  See the student programme
+                  See the student program
                 </Button>
               </Link>
               <Link href="/free-course">
@@ -158,7 +158,7 @@ export default function SchoolsPage() {
           <div>
             <h2 className="text-2xl font-semibold text-foreground">What students cover</h2>
             <p className="mt-2 text-sm text-text-secondary">
-              Based on our public 8-day AI Explorers programme for Classes 6-12. Workshop length
+              Based on our public 8-day AI Explorers program for Classes 6-12. Workshop length
               and depth for your school are agreed with you.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">

@@ -71,7 +71,7 @@ export function HomeFreeSessionForm() {
                 SCHOOLS_ONLY
                   ? "Made for students in Classes 6-12, and parents are welcome"
                   : "Tailored to students, engineers, or product managers",
-                "Live Q&A with real instructors",
+                "Live Q&A with the founder, who teaches every session",
                 "Leave with frameworks you can reuse immediately",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
