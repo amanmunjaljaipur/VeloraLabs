@@ -18,7 +18,7 @@ export function InstructorsSection({ compact = false, className }: InstructorsSe
     <section className={className ?? "section-y bg-muted/20"}>
       <div className="container-verlin">
         <SectionHeader
-          eyebrow="About the instructors"
+          eyebrow={SCHOOLS_ONLY ? "Meet your trainer" : "About the instructors"}
           title="Learn from Aman Munjal, founder of Verlin Labs"
           subtitle={
             SCHOOLS_ONLY

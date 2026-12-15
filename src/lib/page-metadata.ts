@@ -536,6 +536,42 @@ const SCHOOLS_ONLY_SEO: Partial<Record<keyof typeof BASE_PAGE_SEO, SeoEntry>> = 
       "Answers for students and parents: the free 2-hour session, the AI Explorers course for Classes 6-12, safety, schedule and AI workshops for schools.",
     keywords: ["AI classes for students FAQ", "AI course for kids questions", "Verlin Labs FAQ"],
   },
+  blog: {
+    title: "AI Blog for School Students, Parents and Teachers",
+    description:
+      "Plain-language articles from Verlin Labs on how AI works, using AI safely at school, and helping students in Classes 6-12 learn with AI.",
+    keywords: ["AI blog for students", "AI for parents", "safe AI for kids", "AI literacy schools", "Verlin Labs blog"],
+  },
+  library: {
+    title: "AI Learning Library for School Students",
+    description:
+      "Free long-form guides from Verlin Labs that explain how AI works in plain language, for school students, parents and teachers.",
+    keywords: ["AI guides for students", "learn AI basics", "Verlin Labs library"],
+  },
+  mentalModels: {
+    title: "AI Mental Models - Simple Frameworks for Students",
+    description:
+      "Free AI mental models from Verlin Labs: simple, visual ways to understand how AI works, written for school students, parents and teachers.",
+    keywords: ["AI mental models", "mental models for students", "Verlin Labs"],
+  },
+  newsletter: {
+    title: "AI Newsletter for Students and Parents",
+    description:
+      "Subscribe to the Verlin Labs newsletter: weekly mental models and plain-language AI notes for school students, parents and teachers.",
+    keywords: ["AI newsletter for parents", "AI newsletter students", "Verlin Labs newsletter"],
+  },
+  newsletterWeekly: {
+    title: "Weekly AI Roundup - Latest Newsletter Edition",
+    description:
+      "Read the latest Verlin Labs weekly newsletter: AI news, mental models and plain-language notes for school students, parents and teachers.",
+    keywords: ["AI weekly roundup", "Verlin Labs newsletter edition"],
+  },
+  sitemap: {
+    title: "Site Map - Browse All Verlin Labs Pages",
+    description:
+      "Browse every Verlin Labs page: the free session, the student course, AI workshops for schools, the free AI course, guides, legal pages and company info.",
+    keywords: ["Verlin Labs sitemap"],
+  },
 };
 
 /** Keys whose pages belong to a switched-off track: these get noindex (and redirect, see next.config.ts). */

@@ -1,5 +1,6 @@
 "use client";
 
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MotionStagger, MotionStaggerItem } from "@/components/ui/MotionReveal";
 import { MediaFrame } from "@/components/ui/MediaFrame";
@@ -41,7 +42,7 @@ export function HowItWorks({
           <SectionHeader
             eyebrow="Your journey"
             title="How it works"
-            subtitle="From free session to demo day - four clear steps."
+            subtitle={SCHOOLS_ONLY ? "From the free session to the mini project showcase: four clear steps." : "From free session to demo day - four clear steps."}
           />
         </div>
 

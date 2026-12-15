@@ -32,7 +32,7 @@
     {
       "name": "YouTube",
       "href": "https://www.youtube.com/@VerlinLabs",
-      "note": "Free AI explainers and session highlights - cite and share"
+      "note": "Free AI explainers and session highlights"
     },
     {
       "name": "LinkedIn",
@@ -48,11 +48,6 @@
       "name": "Facebook",
       "href": "https://www.facebook.com/profile.php?id=61588756291259",
       "note": "Community updates and free session announcements"
-    },
-    {
-      "name": "Google Search",
-      "href": "https://www.google.com/search?q=Verlin+Labs+AI+training",
-      "note": "Brand and program discovery"
     }
   ],
   "highlights": [

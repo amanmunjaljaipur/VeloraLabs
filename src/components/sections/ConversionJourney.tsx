@@ -15,8 +15,8 @@ const STEPS = [
   {
     icon: CalendarCheck,
     step: "2",
-    title: "Book your free trial",
-    body: "A live 2-hour session with a real instructor - decide if it's right for you before paying anything.",
+    title: "Book your free session",
+    body: "A live 2-hour session with the founder - decide if it's right for you before paying anything.",
     href: "/free-session",
     cta: "Book free session",
   },
@@ -28,7 +28,7 @@ const STEPS = [
       ? "See the student course, what it covers and what it costs."
       : "Student, Engineer, PM, or Enterprise - pick the track that matches where you are.",
     href: "/pricing",
-    cta: "View plans",
+    cta: SCHOOLS_ONLY ? "View pricing" : "View plans",
   },
   {
     icon: Rocket,

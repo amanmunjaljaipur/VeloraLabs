@@ -79,7 +79,7 @@
       {
         "id": "contact",
         "heading": "15. Contact",
-        "content": "Questions about these terms: contact@verlinlabs.com or our contact page at /contact."
+        "content": "Questions about these terms: contact@verlinlabs.com or our contact page (verlinlabs.com/contact)."
       }
     ]
   },
@@ -163,7 +163,7 @@
       {
         "id": "contact",
         "heading": "15. Contact us",
-        "content": "Privacy questions: contact@verlinlabs.com or /contact."
+        "content": "Privacy questions: contact@verlinlabs.com or verlinlabs.com/contact."
       }
     ]
   },
@@ -227,7 +227,7 @@
       {
         "id": "contact",
         "heading": "11. Contact",
-        "content": "Refund and cancellation questions: contact@verlinlabs.com or our contact page at /contact."
+        "content": "Refund and cancellation questions: contact@verlinlabs.com or our contact page (verlinlabs.com/contact)."
       }
     ]
   }

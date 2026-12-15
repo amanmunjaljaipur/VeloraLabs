@@ -188,7 +188,7 @@ export function ContactForm() {
             id="message"
             rows={6}
             className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-text-secondary/60 focus:border-accent-teal focus:ring-2 focus:ring-accent-teal/20 focus:outline-none"
-            placeholder="Tell us what you are looking for - goals, team size, timeline, or questions."
+            placeholder="Tell us what you are looking for: the student's class, your questions, or your school's plans."
             {...register("message")}
           />
           {errors.message && (

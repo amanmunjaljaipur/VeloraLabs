@@ -195,11 +195,6 @@ export default function ProductsPage() {
                         <span className="text-2xl font-bold tabular-nums tracking-tight text-teal">
                           {bundle.price}
                         </span>
-                        {bundle.originalPrice && (
-                          <span className="ml-2 text-sm font-medium text-text-muted line-through decoration-2">
-                            {bundle.originalPrice}
-                          </span>
-                        )}
                       </div>
                       <ButtonLink href={bundle.href} size="sm" variant="cta">
                         {bundle.ctaLabel}

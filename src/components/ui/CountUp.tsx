@@ -32,14 +32,18 @@ export function CountUp({ value, className, delay = 0 }: CountUpProps) {
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduceMotion = useReducedMotion();
   const parsed = parseNumeric(value);
-  const [display, setDisplay] = useState(parsed ? `${parsed.prefix}0${parsed.suffix}` : value);
-
+  // Start from the real value so the server-rendered HTML (and visitors without JavaScript,
+  // slow connections or reduced motion) never shows "0" / "0hr". The count-up starts in the browser.
+  const [display, setDisplay] = useState(value);
   useEffect(() => {
     if (!parsed) return;
-    if (!inView || reduceMotion) {
+    if (reduceMotion) {
       setDisplay(value);
       return;
     }
+    if (!inView) return;
+    // Reset to zero just before animating up to the target.
+    setDisplay(`${parsed.prefix}0${parsed.suffix}`);
 
     const controls = animate(0, parsed.value, {
       duration: DURATION.reveal + 0.5,

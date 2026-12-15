@@ -73,16 +73,6 @@ export default async function BlogArticlePage({
       <div className="container-verlin border-b border-border/80 bg-hero-mesh py-4">
         <Breadcrumbs items={breadcrumbs} />
       </div>
-      {scheduled ? (
-        <div className="border-b border-border bg-muted/20">
-          <div className="container-verlin flex flex-wrap items-center gap-3 py-3 text-xs text-text-secondary">
-            <span className="rounded-full bg-accent-teal/15 px-2.5 py-0.5 font-semibold uppercase tracking-wide text-accent-teal">
-              Scheduled series
-            </span>
-            <span>{scheduled.sequenceLabel}</span>
-          </div>
-        </div>
-      ) : null}
       <LibraryArticle item={item} basePath="/blog" />
       <CourseTrackLinks className="section-y border-t border-border bg-muted/15" />
       <section className="py-12 text-center">

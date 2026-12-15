@@ -61,10 +61,12 @@ export function CourseTrackLinks({
                     <Icon className="h-5 w-5" aria-hidden />
                   </div>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent-teal">
-                    {linkLabels[audience.slug]}
+                    {SCHOOLS_ONLY && audience.slug === "students" ? "AI Explorers course" : linkLabels[audience.slug]}
                   </p>
                   <h3 className="mt-2 text-lg font-semibold text-foreground group-hover:text-teal">
-                    {audience.shortTitle} track
+                    {SCHOOLS_ONLY && audience.slug === "students"
+                      ? "AI course for school students (Classes 6-12)"
+                      : `{audience.shortTitle} track`}
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-text-secondary">
                     {course.description}
@@ -74,7 +76,9 @@ export function CourseTrackLinks({
                     <CoursePrice price={course.price} />
                   </div>
                   <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-teal">
-                    View {audience.shortTitle.toLowerCase()} program
+                    {SCHOOLS_ONLY && audience.slug === "students"
+                      ? "View the student course"
+                      : `View {audience.shortTitle.toLowerCase()} program`}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </p>
                 </Card>
@@ -83,18 +87,34 @@ export function CourseTrackLinks({
           })}
         </div>
         <p className="mt-6 text-sm text-text-secondary">
-          Not sure which track fits?{" "}
-          <Link href="/free-session" className="font-medium text-teal hover:underline">
-            Start with a free 2-hour session
-          </Link>{" "}
-          or read our guide{" "}
-          <Link
-            href="/library/how-to-learn-ai-for-product-management"
-            className="font-medium text-teal hover:underline"
-          >
-            How to learn AI for product management
-          </Link>
-          .
+          {SCHOOLS_ONLY ? (
+            <>
+              Not sure where to start?{" "}
+              <Link href="/free-session" className="font-medium text-teal hover:underline">
+                Book a free 2-hour session
+              </Link>{" "}
+              or try the{" "}
+              <Link href="/free-course" className="font-medium text-teal hover:underline">
+                free AI Basics course
+              </Link>
+              .
+            </>
+          ) : (
+            <>
+              Not sure which track fits?{" "}
+              <Link href="/free-session" className="font-medium text-teal hover:underline">
+                Start with a free 2-hour session
+              </Link>{" "}
+              or read our guide{" "}
+              <Link
+                href="/library/how-to-learn-ai-for-product-management"
+                className="font-medium text-teal hover:underline"
+              >
+                How to learn AI for product management
+              </Link>
+              .
+            </>
+          )}
         </p>
       </div>
     </section>

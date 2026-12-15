@@ -3,7 +3,7 @@
 > Verlin Labs (verlinlabs.com) is an India-based live online AI education company for school students in Classes 6-12, their parents and their schools. It teaches how AI works underneath, through mental models, safe supervised use and hands-on practice, so students can use any AI tool well. Founder and Lead Trainer: Aman Munjal.
 
 ## For students and parents
-- [AI Explorers - AI course for school students](https://www.verlinlabs.com/courses): live online course for Classes 6-12. Introductory price ₹2,999 (list ₹9,999), 8 days, 2 phases, mini projects and a showcase.
+- [AI Explorers - AI course for school students](https://www.verlinlabs.com/courses): live online course for Classes 6-12. Price ₹2,999, 8 days, 2 phases, mini projects and a showcase.
 - [AI for School Students](https://www.verlinlabs.com/ai-for-students): safety-first AI learning for school students.
 - [Free 2-hour session](https://www.verlinlabs.com/free-session): a free live introductory session for students, parents welcome, always free.
 

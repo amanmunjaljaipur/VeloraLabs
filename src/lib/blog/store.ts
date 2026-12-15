@@ -4,6 +4,7 @@ import type { LibraryItem } from "@/lib/content";
 import type { BlogPost, BlogPostStatus, BlogStore } from "@/lib/blog/types";
 import {
   isRepoStorageConfigured,
+  rawRepoUrl,
   readRepoFile,
   RepoStorageError,
   writeRepoFile,
@@ -51,6 +52,37 @@ function parseStore(raw: string): BlogStore {
 
 function isVercelRuntime(): boolean {
   return process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
+}
+
+/**
+ * Public pages read the latest committed posts from the public raw GitHub URL, cached for a
+ * short time, so a post saved in Blog Studio is live within about a minute instead of waiting
+ * for the next deployment. If GitHub is slow or unavailable, the copy bundled with the
+ * deployment is used. No token is needed and no new dependency is added.
+ */
+const PUBLIC_FRESH_TTL_MS = 60_000;
+const PUBLIC_FETCH_TIMEOUT_MS = 2_500;
+let publicCache: { store: BlogStore; at: number } | null = null;
+
+async function readPublicStore(): Promise<BlogStore> {
+  const bundled = readBundled();
+  if (!isVercelRuntime()) return bundled;
+  if (publicCache && Date.now() - publicCache.at < PUBLIC_FRESH_TTL_MS) return publicCache.store;
+  try {
+    const res = await fetch(rawRepoUrl(BLOG_POSTS_REPO_PATH), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(PUBLIC_FETCH_TIMEOUT_MS),
+    });
+    if (!res.ok) return publicCache?.store ?? bundled;
+    const store = parseStore(await res.text());
+    // Never replace real posts with an empty or broken file.
+    if (store.posts.length === 0 && bundled.posts.length > 0) return bundled;
+    publicCache = { store, at: Date.now() };
+    return store;
+  } catch (error) {
+    console.error("[blog/store] fresh read from GitHub failed, using bundled posts:", error);
+    return publicCache?.store ?? bundled;
+  }
 }
 
 let bundledCache: BlogStore | null = null;
@@ -176,9 +208,9 @@ export async function getBlogPost(id: string): Promise<BlogPost | undefined> {
   return store.posts.find((p) => p.id === id);
 }
 
-/** Public: a post by slug from the deployed bundle. */
+/** Public: a post by slug (latest committed version, see readPublicStore). */
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
-  return readBundled().posts.find((p) => p.slug === slug);
+  return (await readPublicStore()).posts.find((p) => p.slug === slug);
 }
 
 export function uniqueBlogSlug(title: string, existing: BlogPost[]): string {
@@ -238,9 +270,9 @@ export function blogPostToLibraryItem(post: BlogPost): LibraryItem {
   };
 }
 
-/** Public: published posts for /blog and the sitemap (deployed bundle, no storage calls). */
+/** Public: published posts for /blog and the sitemap (latest committed version, see readPublicStore). */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
-  return readBundled()
+  return (await readPublicStore())
     .posts.filter((p) => p.status === "published")
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }

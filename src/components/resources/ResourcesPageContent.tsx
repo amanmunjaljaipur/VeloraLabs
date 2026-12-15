@@ -257,7 +257,7 @@ export function ResourcesPageContent() {
             <h2 className="text-2xl font-semibold text-foreground">Ready to go deeper?</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">
               Resources are a great start - live programs add structure, feedback, and cohort
-              learning. Join our newsletter, book a free session, or explore paid tracks.
+              learning. Join our newsletter, book a free session, or see the student course.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href="/free-session" variant="cta" size="lg">

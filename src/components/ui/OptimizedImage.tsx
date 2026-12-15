@@ -85,9 +85,6 @@ export function OptimizedImage({
         />
       ) : null}
       {image}
-      {!loaded ? (
-        <span className="sr-only">Loading image{safeAlt ? `: ${safeAlt}` : ""}…</span>
-      ) : null}
     </span>
   );
 }

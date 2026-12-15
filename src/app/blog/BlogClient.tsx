@@ -14,6 +14,7 @@ import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import Link from "next/link";
 import { formatContentDateTime } from "@/lib/utils";
 import { useMemo, useState } from "react";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 const BLOG_PAGE_SIZE = 6;
 
@@ -27,6 +28,12 @@ const categoryOptions = [
   { value: "Agents", label: "Agents" },
   { value: "Students", label: "Students" },
 ];
+
+// Schools-only: drop filters named after the paused engineer/PM tracks.
+const SCHOOL_HIDDEN_CATEGORIES = new Set(["Product", "Engineering", "RAG", "Agents"]);
+const visibleCategoryOptions = SCHOOLS_ONLY
+  ? categoryOptions.filter((option) => !SCHOOL_HIDDEN_CATEGORIES.has(option.value))
+  : categoryOptions;
 
 export function BlogClient({ posts }: { posts: LibraryItem[] }) {
   const [search, setSearch] = useState("");
@@ -73,7 +80,7 @@ export function BlogClient({ posts }: { posts: LibraryItem[] }) {
         </div>
 
         <div className="mb-10 flex justify-center">
-          <FilterTabs label="Topic" options={categoryOptions} value={category} onChange={setCategory} />
+          <FilterTabs label="Topic" options={visibleCategoryOptions} value={category} onChange={setCategory} />
         </div>
 
         <AnimatePresence mode="wait">

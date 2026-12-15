@@ -1,3 +1,4 @@
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { getLibraryItems } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
 
@@ -11,7 +12,9 @@ export function BlogCollectionJsonLd() {
     "@type": "Blog",
     name: "Verlin Labs AI Blog & Content Hub",
     description:
-      "Clarity-first AI articles, guides, and explainers for students, engineers, and product managers.",
+      SCHOOLS_ONLY
+        ? "Plain-language AI articles and guides for school students, parents and teachers."
+        : "Clarity-first AI articles, guides, and explainers for students, engineers, and product managers.",
     url: `${SITE_ORIGIN}/blog`,
     publisher: {
       "@type": "Organization",

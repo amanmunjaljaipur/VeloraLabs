@@ -40,6 +40,8 @@ export interface SitemapPage {
   inExploreLinks?: boolean;
   /** Optional YYYY-MM-DD date this page's content last changed. */
   lastModified?: string;
+  /** Set to false to keep a page out of sitemap.xml. */
+  inSitemap?: boolean;
 }
 
 export interface SitemapSection {
@@ -518,15 +520,24 @@ const SCHOOLS_ONLY_OVERRIDES: Record<string, Partial<SitemapPage>> = {
   "/products": {
     inHeader: false,
     inFooter: false,
+    inExploreLinks: false,
     description: "What Verlin Labs offers - the free session, the student course and school workshops.",
   },
-  "/programs": { description: "Verlin Labs programs for school students, their parents and schools." },
+  // "Programs" repeats the group heading in the footer, so it is left out there.
+  "/programs": {
+    inFooter: false,
+    description: "Verlin Labs programs for school students, their parents and schools.",
+  },
+  // Same course as "Student Course" (/courses); keep one link per destination in the footer.
+  "/ai-for-students": { inFooter: false },
   "/courses": {
     title: "AI Course for School Students",
     label: "Student Course",
     description: "AI Explorers - a live online AI course for school students in Classes 6-12.",
   },
-  "/demo": { inHeader: false, inFooter: false },
+  "/demo": { inHeader: false, inFooter: false, inExploreLinks: false },
+  // Developer/enterprise docs are not part of the school-facing site: keep them out of sitemap.xml.
+  "/docs": { inSitemap: false },
   "/case-studies": {
     inHeader: false,
     inFooter: false,
@@ -545,7 +556,8 @@ function courseTrackPages(): SitemapPage[] {
     title: course.title,
     description: course.description,
     section: "programs" as const,
-    inFooter: true,
+    // Schools-only: duplicates "Student Course" (/courses), so it stays out of the footer.
+    inFooter: !SCHOOLS_ONLY,
     priority: 0.8,
     changeFrequency: "monthly" as const,
   }));
@@ -764,7 +776,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
 }
 
 export function buildSitemapSections(): SitemapSection[] {
-  const pages = getAllSitemapPages();
+  const pages = getAllSitemapPages().filter((page) => page.inSitemap !== false);
   const accountPages = pages.filter((page) => page.section === "account");
 
   return HTML_SITEMAP_SECTIONS.map((id) => {
@@ -819,6 +831,7 @@ const EXCLUDED_XML_PREFIXES = ["/admin", "/api", "/sessions", "/my-course", "/lo
 export function getXmlSitemapEntries(): MetadataRoute.Sitemap {
   return getAllSitemapPages()
     .filter((page) => !EXCLUDED_XML_PREFIXES.some((prefix) => page.href.startsWith(prefix)))
+    .filter((page) => page.inSitemap !== false)
     .map((page) => ({
       url: `${SITE_ORIGIN}${page.href === "/" ? "/" : page.href}`,
       lastModified: new Date(page.lastModified ?? SITEMAP_CONTENT_REVIEWED),
