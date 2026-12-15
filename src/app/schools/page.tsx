@@ -4,9 +4,9 @@ import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
+import { SchoolsServiceJsonLd } from "@/components/seo/SchoolsServiceJsonLd";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { staticPageMetadata } from "@/lib/page-metadata";
-import { SITE_ORIGIN } from "@/lib/seo";
 import { BookOpenCheck, CheckCircle2, MessageSquare, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -97,30 +97,9 @@ export default function SchoolsPage() {
     { label: "For Schools" },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "AI Workshops for Schools",
-    description:
-      "Live, safety-first AI workshops for school students in Classes 6-12, built on mental models and supervised, hands-on practice.",
-    provider: {
-      "@type": "EducationalOrganization",
-      name: "Verlin Labs",
-      url: SITE_ORIGIN,
-      email: CONTACT_EMAIL,
-    },
-    areaServed: { "@type": "Country", name: "India" },
-    serviceType: "AI literacy workshops for school students",
-    audience: { "@type": "Audience", audienceType: "School students, Classes 6-12" },
-    url: `${SITE_ORIGIN}/schools`,
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <SchoolsServiceJsonLd />
       <BreadcrumbJsonLd items={breadcrumbs} currentPath="/schools" />
       <FaqPageJsonLd items={schoolFaqs} path="/schools" />
       <PageHeader
