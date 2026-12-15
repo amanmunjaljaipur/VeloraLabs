@@ -40,7 +40,7 @@ export async function generateMetadata({
     description: lesson.metaDescription,
     keywords: [...lesson.keywords, ...FREE_COURSE.keywords.slice(0, 2)],
     path: getLessonPath(lesson.slug),
-    image: "/images/audience-students-premium.jpg",
+    image: "/images/audience-students-hero-v3.jpg",
   });
 }
 

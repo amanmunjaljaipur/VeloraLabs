@@ -89,6 +89,15 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Old off-audience images replaced by school-student illustrations (Dec 2026).
+      // /images/* is cached immutable for a year, so the new art uses new filenames;
+      // these keep old URLs (cached pages, saved CMS blocks) working.
+      { source: "/images/audience-students-premium.jpg", destination: "/images/audience-students-hero-v3.jpg", permanent: true },
+      { source: "/images/collaboration.jpg", destination: "/images/online-class-welcome.jpg", permanent: true },
+      { source: "/images/presentation.jpg", destination: "/images/student-question-online-class.jpg", permanent: true },
+      { source: "/images/ai-learning.jpg", destination: "/images/student-ai-ideas.jpg", permanent: true },
+      { source: "/images/mental-models.jpg", destination: "/images/student-mind-map.jpg", permanent: true },
+      { source: "/images/workshop.jpg", destination: "/images/students-image-sorter.jpg", permanent: true },
       // Blog images that used to be served from Vercel Blob (store suspended Dec 2026)
       // now live in the repo.
       {

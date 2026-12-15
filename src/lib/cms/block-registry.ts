@@ -535,7 +535,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           title: "Clarity-first sessions",
           bodyHtml:
             "<p>Live workshops, mental models, and projects - structured so complex AI ideas finally stick.</p>",
-          image: "/images/workshop.jpg",
+          image: "/images/students-image-sorter.jpg",
           imageAlt: "Learners in a Verlin Labs workshop",
           imagePosition: "right",
           ctaLabel: "See how it works",
@@ -699,7 +699,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           eyebrow: "Free intro",
           title: "2-hour clarity session",
           description: "Meet the teaching style before you commit to a full program.",
-          image: "/images/workshop.jpg",
+          image: "/images/students-image-sorter.jpg",
           imageAlt: "Live free session workshop",
           linkLabel: "Book free session",
           linkHref: "/free-session",
@@ -804,7 +804,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
         id,
         type,
         props: {
-          src: "/images/workshop.jpg",
+          src: "/images/students-image-sorter.jpg",
           alt: "Live workshop session at Verlin Labs",
           caption: "",
           linkHref: "",
@@ -818,7 +818,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           title: "In the room",
           columns: "3",
           items: [
-            { src: "/images/workshop.jpg", alt: "Workshop overview", caption: "" },
+            { src: "/images/students-image-sorter.jpg", alt: "Workshop overview", caption: "" },
             { src: "/images/hero-side.jpg", alt: "Learning moment", caption: "" },
             { src: "/images/hero-home-visual.jpg", alt: "Session visual", caption: "" },
           ],

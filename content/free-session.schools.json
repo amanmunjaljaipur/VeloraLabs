@@ -33,35 +33,35 @@
       "duration": "15 min",
       "title": "Welcome & context setting",
       "description": "Understand your goals and what clarity-first learning means.",
-      "image": "/images/collaboration.jpg"
+      "image": "/images/online-class-welcome.jpg"
     },
     {
       "time": "0:15",
       "duration": "30 min",
       "title": "Mental models primer",
       "description": "A live demonstration of how we map complex ideas to understandable frameworks.",
-      "image": "/images/mental-models.jpg"
+      "image": "/images/student-mind-map.jpg"
     },
     {
       "time": "0:45",
       "duration": "30 min",
       "title": "AI deep-dive for school students",
       "description": "Walk through a core AI concept with everyday analogies, pitched at the students' class level.",
-      "image": "/images/ai-learning.jpg"
+      "image": "/images/student-ai-ideas.jpg"
     },
     {
       "time": "1:15",
       "duration": "30 min",
       "title": "Hands-on exercise",
       "description": "Apply the framework to a real problem - together.",
-      "image": "/images/workshop.jpg"
+      "image": "/images/students-image-sorter.jpg"
     },
     {
       "time": "1:45",
       "duration": "15 min",
       "title": "Your learning path & Q&A",
       "description": "Personalized next steps and open discussion.",
-      "image": "/images/presentation.jpg"
+      "image": "/images/student-question-online-class.jpg"
     }
   ],
   "faqCategories": [

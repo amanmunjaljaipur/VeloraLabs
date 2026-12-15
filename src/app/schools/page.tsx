@@ -107,8 +107,8 @@ export default function SchoolsPage() {
         eyebrow="For schools"
         title="AI Workshops for Schools"
         subtitle="Clarity-first, safety-first AI learning for students in Classes 6-12 - taught live by Verlin Labs"
-        image="/images/audience-students-premium.jpg"
-        imageAlt="School students learning AI concepts together"
+        image="/images/audience-students-hero-v3.jpg"
+        imageAlt="Three Indian school students in uniform learning AI together on a laptop, surrounded by friendly AI icons"
         compact
       />
 
