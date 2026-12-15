@@ -1,7 +1,90 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T03:45:54.732Z",
+  "updatedAt": "2026-12-15T03:40:25.813Z",
   "posts": [
+    {
+      "id": "manual-ai-careers-for-students-1797306025527",
+      "slug": "ai-careers-for-students",
+      "title": "AI Careers for School Students: A Guide for Classes 9–12",
+      "description": "Which AI careers can Class 9–12 students prepare for? Real roles, the school subjects that help, and simple first steps for students and parents.",
+      "summary": "Which AI careers can Class 9–12 students prepare for? Real roles, the school subjects that help, and simple first steps for students and parents.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/ai-careers-for-students-1797305977709-45a68984.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-15T03:40:25.527Z",
+      "updatedAt": "2026-12-15T03:40:25.527Z",
+      "tags": [
+        "AI careers for students",
+        "career guidance",
+        "Class 9-12",
+        "parents",
+        "AI literacy"
+      ],
+      "sections": [
+        {
+          "title": "AI Careers for School Students: A Guide for Classes 9–12",
+          "paragraphs": [
+            "\"Should my child become an AI engineer?\" is a question we hear more and more from parents of students in Classes 9 to 12. And students ask a slightly different one: \"Will AI take the job I want?\"",
+            "Both questions deserve a calm, honest answer. AI is not one career. It is a set of skills that is quietly becoming part of almost every career, from medicine and law to design, journalism and cricket analytics. The good news for students is that the best preparation starts with things they already do at school."
+          ]
+        },
+        {
+          "title": "AI is a skill inside many jobs, not just one job",
+          "paragraphs": [
+            "Think about how a modern cricket team works. The players still bat and bowl, but analysts study ball-tracking data to plan field placements and spot a batter's weak zones. The analyst does not replace the captain. They help the captain make better decisions.",
+            "That is how AI is showing up in most workplaces. A doctor reads scans with AI help. A teacher uses AI to make practice questions. A shopkeeper uses it to predict which items will sell during Diwali. The people who do well are the ones who understand what the tool is good at, where it goes wrong, and how to check it."
+          ]
+        },
+        {
+          "title": "Three paths into AI careers",
+          "paragraphs": [
+            "It helps to think of AI careers in three broad groups.",
+            "**1. Building AI.** These are the people who create AI systems: machine learning engineers, data scientists and AI researchers. This path usually needs strong mathematics, programming and a computer science, data science or engineering degree.",
+            "**2. Using AI in another field.** This is the biggest group, and it is growing fastest. A biology student who uses AI to study plant diseases, a designer who uses AI tools for quick drafts, a commerce student who analyses sales data, a journalist who checks facts faster. Their main subject comes first, and AI makes them better at it.",
+            "**3. Guiding AI responsibly.** Someone has to decide how AI should be used fairly and safely. Product managers, AI policy and ethics specialists, lawyers working on technology, and teachers who teach AI literacy all belong here. Clear thinking, writing and good judgement matter as much as technical skill.",
+            "Students do not need to pick one path in Class 9. The early skills are the same for all three."
+          ]
+        },
+        {
+          "title": "What students in Classes 9–12 can do now",
+          "paragraphs": [
+            "**Take maths seriously, especially statistics and probability.** AI learns from patterns in data. Understanding averages, percentages, graphs and probability makes AI far less mysterious.",
+            "**Try a little coding.** Even simple Python or block-based coding teaches logical thinking. CBSE also offers Artificial Intelligence as an optional skill subject in Classes 9–10 and 11–12, so students can check whether their school offers it.",
+            "**Learn how AI actually works.** Not just how to use a chatbot, but why it can sound confident and still be wrong, why YouTube recommends the videos it does, and what \"training data\" means.",
+            "**Build one small project.** Train a simple image classifier with a free tool, or analyse your own cricket or exam-score data in a spreadsheet. A small, honest project teaches more than a certificate.",
+            "**Keep reading and writing.** Explaining an idea clearly, and asking good questions, is a core AI-era skill. It is also exactly what good prompts need."
+          ]
+        },
+        {
+          "title": "A note for parents",
+          "paragraphs": [
+            "Please don't let fear of AI drive career choices. Pushing every child towards one \"safe\" engineering seat misses the bigger picture: almost every field will need people who understand AI. Encourage your child's real interests, whether that is biology, art, business or sport, and help them add AI skills on top.",
+            "Watch out for courses that promise a guaranteed job or a big salary after a few weeks. Real AI understanding is built step by step."
+          ]
+        },
+        {
+          "title": "Where to start",
+          "paragraphs": [
+            "Our free self-paced course, [AI Basics for Classes 6–10](https://www.verlinlabs.com/free-course), explains how AI learns, why it makes mistakes and how to use it safely, with examples students instantly recognise. Older students will find it a quick, solid foundation too.",
+            "For schools that want career-ready AI literacy for whole classes, see our [AI workshops for schools](https://www.verlinlabs.com/schools). And if you want to see how a live class works, book a free demo session from the course page. Bring your questions, and your child."
+          ]
+        }
+      ],
+      "bodyMarkdown": "\"Should my child become an AI engineer?\" is a question we hear more and more from parents of students in Classes 9 to 12. And students ask a slightly different one: \"Will AI take the job I want?\"\n\nBoth questions deserve a calm, honest answer. AI is not one career. It is a set of skills that is quietly becoming part of almost every career, from medicine and law to design, journalism and cricket analytics. The good news for students is that the best preparation starts with things they already do at school.\n\n## AI is a skill inside many jobs, not just one job\n\nThink about how a modern cricket team works. The players still bat and bowl, but analysts study ball-tracking data to plan field placements and spot a batter's weak zones. The analyst does not replace the captain. They help the captain make better decisions.\n\nThat is how AI is showing up in most workplaces. A doctor reads scans with AI help. A teacher uses AI to make practice questions. A shopkeeper uses it to predict which items will sell during Diwali. The people who do well are the ones who understand what the tool is good at, where it goes wrong, and how to check it.\n\n![Diagram: three paths into AI careers for school students: building AI, using AI in another field, and guiding AI responsibly](/images/blog/manual/ai-careers-for-students-1797306011292-2b274a74.webp)\n\n## Three paths into AI careers\n\nIt helps to think of AI careers in three broad groups.\n\n**1. Building AI.** These are the people who create AI systems: machine learning engineers, data scientists and AI researchers. This path usually needs strong mathematics, programming and a computer science, data science or engineering degree.\n\n**2. Using AI in another field.** This is the biggest group, and it is growing fastest. A biology student who uses AI to study plant diseases, a designer who uses AI tools for quick drafts, a commerce student who analyses sales data, a journalist who checks facts faster. Their main subject comes first, and AI makes them better at it.\n\n**3. Guiding AI responsibly.** Someone has to decide how AI should be used fairly and safely. Product managers, AI policy and ethics specialists, lawyers working on technology, and teachers who teach AI literacy all belong here. Clear thinking, writing and good judgement matter as much as technical skill.\n\nStudents do not need to pick one path in Class 9. The early skills are the same for all three.\n\n## What students in Classes 9–12 can do now\n\n**Take maths seriously, especially statistics and probability.** AI learns from patterns in data. Understanding averages, percentages, graphs and probability makes AI far less mysterious.\n\n**Try a little coding.** Even simple Python or block-based coding teaches logical thinking. CBSE also offers Artificial Intelligence as an optional skill subject in Classes 9–10 and 11–12, so students can check whether their school offers it.\n\n**Learn how AI actually works.** Not just how to use a chatbot, but why it can sound confident and still be wrong, why YouTube recommends the videos it does, and what \"training data\" means.\n\n**Build one small project.** Train a simple image classifier with a free tool, or analyse your own cricket or exam-score data in a spreadsheet. A small, honest project teaches more than a certificate.\n\n**Keep reading and writing.** Explaining an idea clearly, and asking good questions, is a core AI-era skill. It is also exactly what good prompts need.\n\n## A note for parents\n\nPlease don't let fear of AI drive career choices. Pushing every child towards one \"safe\" engineering seat misses the bigger picture: almost every field will need people who understand AI. Encourage your child's real interests, whether that is biology, art, business or sport, and help them add AI skills on top.\n\nWatch out for courses that promise a guaranteed job or a big salary after a few weeks. Real AI understanding is built step by step.\n\n## Where to start\n\nOur free self-paced course, [AI Basics for Classes 6–10](https://www.verlinlabs.com/free-course), explains how AI learns, why it makes mistakes and how to use it safely, with examples students instantly recognise. Older students will find it a quick, solid foundation too.\n\nFor schools that want career-ready AI literacy for whole classes, see our [AI workshops for schools](https://www.verlinlabs.com/schools). And if you want to see how a live class works, book a free demo session from the course page. Bring your questions, and your child.",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-15T03:40:25.527Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-is-chatgpt-safe-for-students-1797219954587",
       "slug": "is-chatgpt-safe-for-students",
