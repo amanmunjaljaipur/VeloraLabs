@@ -717,7 +717,7 @@ export function BlockInspector({ block, onChange }: BlockInspectorProps) {
             onClick={() =>
               updateProp("items", [
                 ...current.props.items,
-                { src: "/images/workshop.jpg", alt: "Gallery image", caption: "" },
+                { src: "/images/students-image-sorter.jpg", alt: "Gallery image", caption: "" },
               ])
             }
           />

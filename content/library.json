@@ -435,7 +435,7 @@
     "audience": "students",
     "type": "Workshop",
     "featured": false,
-    "image": "/images/workshop.jpg",
+    "image": "/images/students-image-sorter.jpg",
     "author": "Verlin Labs",
     "publishedAt": "2026-05-25T09:05:00.000Z",
     "tags": [
@@ -515,7 +515,7 @@
     "audience": "all",
     "type": "Article",
     "featured": false,
-    "image": "/images/collaboration.jpg",
+    "image": "/images/online-class-welcome.jpg",
     "author": "Verlin Labs",
     "publishedAt": "2026-05-27T10:18:00.000Z",
     "tags": [
@@ -595,7 +595,7 @@
     "audience": "professionals",
     "type": "Guide",
     "featured": false,
-    "image": "/images/presentation.jpg",
+    "image": "/images/student-question-online-class.jpg",
     "author": "Verlin Labs",
     "publishedAt": "2026-05-29T11:31:00.000Z",
     "tags": [
@@ -864,7 +864,7 @@
     "audience": "engineers",
     "type": "Article",
     "featured": false,
-    "image": "/images/workshop.jpg",
+    "image": "/images/students-image-sorter.jpg",
     "author": "Verlin Labs",
     "publishedAt": "2026-06-06T05:23:00.000Z",
     "tags": [
@@ -1081,7 +1081,7 @@
     "audience": "all",
     "type": "Article",
     "featured": false,
-    "image": "/images/ai-learning.jpg",
+    "image": "/images/student-ai-ideas.jpg",
     "author": "Verlin Labs",
     "publishedAt": "2026-06-14T09:15:00.000Z",
     "tags": [

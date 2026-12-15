@@ -25,14 +25,14 @@ const JOURNEY = [
     id: "train" as const,
     title: "Train",
     blurb: "Voice + multi-angle face",
-    image: "/images/collaboration.jpg",
+    image: "/images/online-class-welcome.jpg",
     icon: Mic,
   },
   {
     id: "create" as const,
     title: "Create",
     blurb: "Script → voice → face",
-    image: "/images/presentation.jpg",
+    image: "/images/student-question-online-class.jpg",
     icon: Sparkles,
   },
   {

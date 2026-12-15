@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
 import type { AgendaItem } from "@/lib/content";
-import { sessionAgendaImageAlt, SITE_IMAGE_ALT } from "@/lib/image-alt";
+import { sessionAgendaImageAlt } from "@/lib/image-alt";
 import {
   Brain,
   Clock,
@@ -55,8 +55,8 @@ export function SessionAgenda({ agenda }: SessionAgendaProps) {
             <div className="relative mt-8 hidden overflow-hidden rounded-2xl border border-border shadow-lg lg:block">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/workshop.jpg"
-                  alt={SITE_IMAGE_ALT.freeSessionWorkshop}
+                  src="/images/students-image-sorter.jpg"
+                  alt="Two school students holding up cat and dog picture cards while a laptop sorts the pictures into groups"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 0vw, 40vw"
@@ -103,7 +103,7 @@ export function SessionAgenda({ agenda }: SessionAgendaProps) {
                             <div className="relative h-36 shrink-0 sm:h-auto sm:w-36 md:w-44">
                               <Image
                                 src={item.image}
-                                alt={sessionAgendaImageAlt(item.title)}
+                                alt={sessionAgendaImageAlt(item.title, item.image)}
                                 fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                                 sizes="(max-width: 640px) 100vw, 176px"

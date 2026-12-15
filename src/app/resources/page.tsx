@@ -19,8 +19,8 @@ export default function ResourcesPage() {
         breadcrumbs={breadcrumbs}
         title="Resources Hub"
         subtitle="Library, blog, mental models, downloads, and curated tools - everything in one place for clarity-first learners."
-        image="/images/mental-models.jpg"
-        imageAlt="Learning resources and mental models"
+        image="/images/student-mind-map.jpg"
+        imageAlt="School student connecting colourful idea cards into a mind map on a whiteboard"
       />
       <ResourcesHub />
       <ResourcesPageContent />

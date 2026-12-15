@@ -69,7 +69,7 @@ export const BLOG_SEQUENCES: BlogSequence[] = [
     defaultTags: ["Practice", "Workflows", "Productivity"],
     audience: "all",
     level: "Intermediate",
-    image: "/images/workshop.jpg",
+    image: "/images/students-image-sorter.jpg",
   },
 ];
 

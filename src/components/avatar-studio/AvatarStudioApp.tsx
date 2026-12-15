@@ -1103,7 +1103,7 @@ export function AvatarStudioApp({ userEmail }: { userEmail: string; userName: st
               )}
 
               {createStep === 2 && (
-                <StudioStepVisual step={2} title="Choose voice" image="/images/workshop.jpg">
+                <StudioStepVisual step={2} title="Choose voice" image="/images/students-image-sorter.jpg">
                     <div className="flex flex-col gap-5">
                       <FreeVoiceList
                         selectedIds={selectedVoiceIds}
@@ -1178,7 +1178,7 @@ export function AvatarStudioApp({ userEmail }: { userEmail: string; userName: st
               )}
 
               {createStep === 4 && (
-                <StudioStepVisual step={4} title="Review & generate" image="/images/presentation.jpg">
+                <StudioStepVisual step={4} title="Review & generate" image="/images/student-question-online-class.jpg">
                     <div className="flex flex-col gap-4">
                       <div className="grid gap-3 sm:grid-cols-[120px_1fr]">
                         <div className="relative mx-auto aspect-[3/4] w-28 overflow-hidden rounded-2xl border border-border shadow-md sm:mx-0 sm:w-full">
@@ -1259,7 +1259,7 @@ export function AvatarStudioApp({ userEmail }: { userEmail: string; userName: st
                         ) : null}
                       </div>
                     ) : (
-                      <StudioVisualTip image="/images/presentation.jpg" title="No active job yet">
+                      <StudioVisualTip image="/images/student-question-online-class.jpg" title="No active job yet">
                         <p>Generate from step 4, or open My videos.</p>
                       </StudioVisualTip>
                     )}
@@ -1318,7 +1318,7 @@ export function AvatarStudioApp({ userEmail }: { userEmail: string; userName: st
                   </Button>
                 </div>
                 {jobs.length === 0 ? (
-                  <StudioVisualTip image="/images/presentation.jpg" title="No videos yet">
+                  <StudioVisualTip image="/images/student-question-online-class.jpg" title="No videos yet">
                     <p className="mb-2">Create a free presenter video from a short script.</p>
                     <Button size="sm" onClick={() => switchTab("create")}>
                       <Sparkles className="size-4" /> Start create

@@ -21,7 +21,7 @@ export const metadata = createMetadata({
   description: FREE_COURSE.metaDescription,
   keywords: FREE_COURSE.keywords,
   path: FREE_COURSE_PATH,
-  image: "/images/audience-students-premium.jpg",
+  image: "/images/audience-students-hero-v3.jpg",
 });
 
 export default function FreeCoursePage() {
@@ -68,8 +68,8 @@ export default function FreeCoursePage() {
         eyebrow="Free course"
         title="Free AI Course for School Students: AI Basics for Classes 6–10"
         subtitle={FREE_COURSE.subtitle}
-        image="/images/audience-students-premium.jpg"
-        imageAlt="School students learning AI concepts together"
+        image="/images/audience-students-hero-v3.jpg"
+        imageAlt="Three Indian school students in uniform learning AI together on a laptop, surrounded by friendly AI icons"
         compact
       />
 

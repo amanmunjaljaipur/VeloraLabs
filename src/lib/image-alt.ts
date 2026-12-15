@@ -20,7 +20,21 @@ export function libraryCoverAlt(title: string, type?: string): string {
   return `${title} - Verlin Labs ${kind} cover image`;
 }
 
-export function sessionAgendaImageAlt(segmentTitle: string): string {
+const SESSION_AGENDA_IMAGE_ALT: Record<string, string> = {
+  "/images/online-class-welcome.jpg":
+    "School student waving hello to classmates on a video call during an online class welcome",
+  "/images/student-mind-map.jpg":
+    "School student connecting colourful idea cards into a mind map on a whiteboard",
+  "/images/student-ai-ideas.jpg":
+    "School student exploring AI ideas on a tablet, with friendly recommendation, chatbot and image recognition icons",
+  "/images/students-image-sorter.jpg":
+    "Two school students holding up cat and dog picture cards while a laptop sorts the pictures into groups",
+  "/images/student-question-online-class.jpg":
+    "School student raising a hand to ask a question in a live online class on a laptop",
+};
+
+export function sessionAgendaImageAlt(segmentTitle: string, image?: string): string {
+  if (image && SESSION_AGENDA_IMAGE_ALT[image]) return SESSION_AGENDA_IMAGE_ALT[image];
   return `${segmentTitle} - Verlin Labs free AI intro session segment`;
 }
 

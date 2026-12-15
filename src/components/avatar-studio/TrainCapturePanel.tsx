@@ -756,7 +756,7 @@ export function TrainCapturePanel({
         <div className="relative overflow-hidden rounded-3xl border border-border">
           <div className="relative h-36 w-full md:h-44">
             <Image
-              src="/images/collaboration.jpg"
+              src="/images/online-class-welcome.jpg"
               alt=""
               fill
               className="object-cover"
