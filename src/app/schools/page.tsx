@@ -7,15 +7,25 @@ import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
 import { SchoolsServiceJsonLd } from "@/components/seo/SchoolsServiceJsonLd";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { staticPageMetadata } from "@/lib/page-metadata";
-import { BookOpenCheck, CheckCircle2, MessageSquare, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  CheckCircle2,
+  MessageSquare,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 
 export const metadata = staticPageMetadata("schools", "/schools");
 
 /**
  * Content here is deliberately limited to what the public student program
- * (/courses/students) already says. Per-batch pricing, dates, school names and
- * board-alignment claims are intentionally NOT published until confirmed.
+ * (/courses/students) already says. Per-batch pricing, dates and school names are
+ * intentionally NOT published until confirmed. The CBSE CT&AI section below only
+ * quotes facts checked against cbseacademic.nic.in (Circular Acad-15/2026 dated
+ * 01.04.2026 and the CT&AI Curriculum for Classes 3-8, 2026-27) and claims no
+ * CBSE approval or endorsement.
  */
 const pillars = [
   {
@@ -47,6 +57,35 @@ const topics = [
   "A mini project and showcase, with a certificate and next-steps roadmap",
 ];
 
+const CBSE_CIRCULAR_URL =
+  "https://cbseacademic.nic.in/web_material/Circulars/2026/15_Circular_2026.pdf";
+const CBSE_CTAI_CURRICULUM_URL =
+  "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf";
+
+/** Verlin workshop module -> CBSE CT&AI (Classes 6-8) curricular goal it supports. */
+const cbseAlignment = [
+  {
+    module: "What AI really is - and what it is not",
+    cbse: "CG-3: foundational knowledge of AI, its types and domains (Class 6 starts with \"Introduction to AI & everyday examples\" and AI vs automation)",
+  },
+  {
+    module: "Mental models and step-by-step prompting",
+    cbse: "CG-1: computational thinking - breaking a problem into parts, spotting patterns and writing clear ordered steps",
+  },
+  {
+    module: "Using AI assistants responsibly for homework help and revision",
+    cbse: "C-5: knowledge of AI tools through projects and activities, and CG-5: using computers and apps for learning",
+  },
+  {
+    module: "When to trust - and not trust - AI answers; privacy basics",
+    cbse: "CG-4: AI ethics such as bias and fairness, plus online safety, privacy and digital footprints (Class 6-7 ethics topics)",
+  },
+  {
+    module: "Mini project and showcase",
+    cbse: "Interdisciplinary projects and project presentations, which CBSE lists for assessment from Class 6",
+  },
+];
+
 /** Plain-text answers: rendered on the page and reused verbatim in FAQPage JSON-LD. */
 const schoolFaqs = [
   {
@@ -67,7 +106,7 @@ const schoolFaqs = [
   {
     question: "How does this relate to the school curriculum?",
     answer:
-      "The workshop builds AI literacy alongside what students learn in school: what AI is and is not, how apps and the internet work, and using AI responsibly for homework help and revision. Workshop length and depth are agreed with each school to fit its classes and timetable.",
+      "The workshop builds AI literacy alongside what students learn in school: what AI is and is not, how apps and the internet work, and using AI responsibly for homework help and revision. For CBSE schools, our modules map to the goals of CBSE's Computational Thinking and AI (CT&AI) curriculum for Classes 6-8, introduced from session 2026-27 - a workshop can support that course but does not replace it. Workshop length and depth are agreed with each school to fit its classes and timetable.",
   },
   {
     question: "Do students get a certificate?",
@@ -172,6 +211,57 @@ export default function SchoolsPage() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div id="cbse-ct-ai">
+            <h2 className="text-2xl font-semibold text-foreground">
+              CBSE Computational Thinking &amp; AI alignment (Classes 6-8)
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              CBSE introduced a Computational Thinking (CT) and Artificial Intelligence (AI)
+              curriculum for Classes 3-8 from the 2026-27 session (Circular No. Acad-15/2026,
+              dated 1 April 2026). For Classes 6-8 it sets 100 hours a year: 40 hours of advanced
+              CT, 20 hours of introductory AI and 40 hours of interdisciplinary projects. Here is
+              how our workshop modules map to its curricular goals for Classes 6-8.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {cbseAlignment.map((row) => (
+                <li
+                  key={row.module}
+                  className="grid gap-2 rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm sm:grid-cols-[minmax(0,2fr)_auto_minmax(0,3fr)] sm:items-start sm:gap-4"
+                >
+                  <span className="font-medium text-foreground">{row.module}</span>
+                  <ArrowRight
+                    className="hidden h-4 w-4 shrink-0 text-accent-teal sm:mt-0.5 sm:block"
+                    aria-hidden="true"
+                  />
+                  <span className="text-text-secondary">{row.cbse}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-text-secondary">
+              A Verlin Labs workshop is a few sessions, so it supports - and does not replace -
+              the CT&amp;AI course your teachers deliver. Verlin Labs is independent and not
+              affiliated with or endorsed by CBSE. Sources:{" "}
+              <a
+                href={CBSE_CIRCULAR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-teal hover:underline"
+              >
+                CBSE Circular Acad-15/2026
+              </a>{" "}
+              and{" "}
+              <a
+                href={CBSE_CTAI_CURRICULUM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-teal hover:underline"
+              >
+                CT&amp;AI Curriculum for Classes 3-8 (2026-27)
+              </a>{" "}
+              on cbseacademic.nic.in.
+            </p>
           </div>
 
           <Card className="border-accent-teal/20 bg-accent-teal/5 p-8">
