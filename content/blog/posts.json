@@ -1,7 +1,117 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T03:40:25.813Z",
+  "updatedAt": "2026-12-16T03:40:31.446Z",
   "posts": [
+    {
+      "id": "manual-how-chatgpt-works-1797392431270",
+      "slug": "how-chatgpt-works",
+      "title": "How Does ChatGPT Work? A Simple Guide for Students",
+      "description": "How does ChatGPT actually work? A simple, jargon-free guide for Classes 6–12 students and parents: tokens, next-word guessing and why AI can be wrong.",
+      "summary": "How does ChatGPT actually work? A simple, jargon-free guide for Classes 6–12 students and parents: tokens, next-word guessing and why AI can be wrong.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/how-chatgpt-works-1797392397226-a2979553.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-16T03:40:31.270Z",
+      "updatedAt": "2026-12-16T03:40:31.270Z",
+      "tags": [
+        "how ChatGPT works",
+        "AI for students",
+        "AI literacy",
+        "Class 6-12",
+        "parents"
+      ],
+      "sections": [
+        {
+          "title": "How Does ChatGPT Work? A Simple Guide for Students",
+          "paragraphs": [
+            "\"How does ChatGPT know everything?\" Almost every student we meet asks this in the first five minutes of a class. And many parents quietly wonder the same thing when they see their child using it for homework.",
+            "Here is the honest answer: ChatGPT does not \"know\" things the way you know your best friend's birthday. It is a very powerful guessing machine. Once students understand how that guessing works, they use AI more wisely, and they stop trusting it blindly. That is the whole point of AI literacy.",
+            "Let's break it down in three simple ideas."
+          ]
+        },
+        {
+          "title": "Idea 1: AI reads in small pieces called tokens",
+          "paragraphs": [
+            "When you type a question, ChatGPT does not see words the way you do. It chops your sentence into small pieces called **tokens**. A token can be a full word like \"cricket\", part of a word like \"un\" + \"believ\" + \"able\", or even a comma.",
+            "Think of it like a box of LEGO bricks. You see a castle. The AI sees hundreds of individual bricks, and it works brick by brick.",
+            "This is also why AI sometimes struggles with things that look easy to us, like counting the letters in a long word. It never really \"saw\" the letters. It saw the bricks."
+          ]
+        },
+        {
+          "title": "Idea 2: It predicts the next piece, again and again",
+          "paragraphs": [
+            "You already know how this works, because your phone does it every day. When you type \"Happy birthday\" on WhatsApp, the keyboard suggests \"to you\" or a cake emoji. It has seen that pattern many, many times.",
+            "ChatGPT does the same thing at a much bigger scale. It was trained on a huge amount of text, and it learned which token usually comes next. When it answers you, it picks a likely next token, adds it, then picks the next one, and the next one, until the answer is complete.",
+            "So when ChatGPT writes a beautiful paragraph about the solar system, it is not opening a textbook. It is predicting, one piece at a time, what a good answer usually looks like."
+          ]
+        },
+        {
+          "title": "Idea 3: Sounding right is not the same as being right",
+          "paragraphs": [
+            "Here is the part every student and parent should remember. Because ChatGPT predicts what *sounds* likely, it can produce an answer that is fluent, confident and completely wrong. People call this a **hallucination**.",
+            "Imagine a classmate who has never read the chapter but has heard the teacher talk about it a lot. In a viva, they might speak very confidently and still mix up the dates. ChatGPT can be that classmate.",
+            "That is why we teach students a simple habit before they trust any AI answer:"
+          ],
+          "bullets": [
+            "**Source:** where could this fact come from? Can I find it in my textbook or a trusted website?",
+            "**Sense:** does it match what I already know? Does the maths actually add up?",
+            "**Second check:** ask a teacher, a parent, or check one more reliable source."
+          ]
+        },
+        {
+          "title": "What this means for homework and exams",
+          "paragraphs": [
+            "Understanding how ChatGPT works changes how students should use it:"
+          ],
+          "bullets": [
+            "1. **Use it to understand, not to copy.** Ask it to explain photosynthesis in simpler words, then write the answer yourself.",
+            "2. **Never use it as the final source for facts.** Dates, numbers, names and quotes must be checked.",
+            "3. **Practise asking clear questions.** A vague question gets a vague guess. \"Explain Newton's third law with a cricket example for a Class 8 student\" works far better than \"Newton law\".",
+            "4. **Keep personal details private.** Do not type your full name, school, address or phone number into any AI tool."
+          ]
+        },
+        {
+          "title": "A quick activity to try at home or in class",
+          "paragraphs": [
+            "Parents and teachers, try this ten-minute activity:",
+            "Students usually discover, on their own, that AI will happily invent an answer rather than say \"I don't know\". That one moment teaches more than a lecture."
+          ],
+          "bullets": [
+            "1. Ask ChatGPT a question your child already knows the answer to, such as a fact from this week's science chapter.",
+            "2. Then ask a tricky one, like \"Who won the 1987 inter-school cricket final in my city?\"",
+            "3. Compare the two answers together. Does the second one sound confident? Is there any way to check it?"
+          ]
+        },
+        {
+          "title": "Why this matters for schools",
+          "paragraphs": [
+            "AI tools are already in students' pockets. The question for schools is no longer whether students will use AI, but whether they will understand it. Short, hands-on lessons on tokens, prediction and checking answers help students become careful users instead of copy-paste users.",
+            "At Verlin Labs, we teach exactly this in live online classes for Classes 6–12, and we are preparing AI literacy workshops for schools, starting in Pune from February 2027. If you are a teacher or principal, see how a workshop could look on our [schools page](/schools)."
+          ]
+        },
+        {
+          "title": "Start learning, for free",
+          "paragraphs": [
+            "Want your child to understand AI properly, in simple language and with examples they recognise? Begin with our [free mini course](/free-course), or book a [free live session](/free-session) where students try these ideas hands-on with a trainer.",
+            "AI is a powerful guessing machine. The students who understand that will use it best."
+          ]
+        }
+      ],
+      "bodyMarkdown": "\"How does ChatGPT know everything?\" Almost every student we meet asks this in the first five minutes of a class. And many parents quietly wonder the same thing when they see their child using it for homework.\n\nHere is the honest answer: ChatGPT does not \"know\" things the way you know your best friend's birthday. It is a very powerful guessing machine. Once students understand how that guessing works, they use AI more wisely, and they stop trusting it blindly. That is the whole point of AI literacy.\n\nLet's break it down in three simple ideas.\n\n## Idea 1: AI reads in small pieces called tokens\n\nWhen you type a question, ChatGPT does not see words the way you do. It chops your sentence into small pieces called **tokens**. A token can be a full word like \"cricket\", part of a word like \"un\" + \"believ\" + \"able\", or even a comma.\n\nThink of it like a box of LEGO bricks. You see a castle. The AI sees hundreds of individual bricks, and it works brick by brick.\n\nThis is also why AI sometimes struggles with things that look easy to us, like counting the letters in a long word. It never really \"saw\" the letters. It saw the bricks.\n\n## Idea 2: It predicts the next piece, again and again\n\nYou already know how this works, because your phone does it every day. When you type \"Happy birthday\" on WhatsApp, the keyboard suggests \"to you\" or a cake emoji. It has seen that pattern many, many times.\n\nChatGPT does the same thing at a much bigger scale. It was trained on a huge amount of text, and it learned which token usually comes next. When it answers you, it picks a likely next token, adds it, then picks the next one, and the next one, until the answer is complete.\n\n![Diagram: a sentence split into tokens, with the AI predicting the next token one step at a time](/images/blog/manual/how-chatgpt-works-1797392414446-0b0716fb.webp)\n\nSo when ChatGPT writes a beautiful paragraph about the solar system, it is not opening a textbook. It is predicting, one piece at a time, what a good answer usually looks like.\n\n## Idea 3: Sounding right is not the same as being right\n\nHere is the part every student and parent should remember. Because ChatGPT predicts what *sounds* likely, it can produce an answer that is fluent, confident and completely wrong. People call this a **hallucination**.\n\nImagine a classmate who has never read the chapter but has heard the teacher talk about it a lot. In a viva, they might speak very confidently and still mix up the dates. ChatGPT can be that classmate.\n\nThat is why we teach students a simple habit before they trust any AI answer:\n\n- **Source:** where could this fact come from? Can I find it in my textbook or a trusted website?\n- **Sense:** does it match what I already know? Does the maths actually add up?\n- **Second check:** ask a teacher, a parent, or check one more reliable source.\n\n## What this means for homework and exams\n\nUnderstanding how ChatGPT works changes how students should use it:\n\n1. **Use it to understand, not to copy.** Ask it to explain photosynthesis in simpler words, then write the answer yourself.\n2. **Never use it as the final source for facts.** Dates, numbers, names and quotes must be checked.\n3. **Practise asking clear questions.** A vague question gets a vague guess. \"Explain Newton's third law with a cricket example for a Class 8 student\" works far better than \"Newton law\".\n4. **Keep personal details private.** Do not type your full name, school, address or phone number into any AI tool.\n\n## A quick activity to try at home or in class\n\nParents and teachers, try this ten-minute activity:\n\n1. Ask ChatGPT a question your child already knows the answer to, such as a fact from this week's science chapter.\n2. Then ask a tricky one, like \"Who won the 1987 inter-school cricket final in my city?\"\n3. Compare the two answers together. Does the second one sound confident? Is there any way to check it?\n\nStudents usually discover, on their own, that AI will happily invent an answer rather than say \"I don't know\". That one moment teaches more than a lecture.\n\n## Why this matters for schools\n\nAI tools are already in students' pockets. The question for schools is no longer whether students will use AI, but whether they will understand it. Short, hands-on lessons on tokens, prediction and checking answers help students become careful users instead of copy-paste users.\n\nAt Verlin Labs, we teach exactly this in live online classes for Classes 6–12, and we are preparing AI literacy workshops for schools, starting in Pune from February 2027. If you are a teacher or principal, see how a workshop could look on our [schools page](/schools).\n\n## Start learning, for free\n\nWant your child to understand AI properly, in simple language and with examples they recognise? Begin with our [free mini course](/free-course), or book a [free live session](/free-session) where students try these ideas hands-on with a trainer.\n\nAI is a powerful guessing machine. The students who understand that will use it best.\n",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-16T03:40:31.270Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-ai-careers-for-students-1797306025527",
       "slug": "ai-careers-for-students",
