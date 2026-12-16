@@ -15,7 +15,7 @@
 export const FREE_COURSE_VIDEO_URLS: Record<string, string> = {
   "what-is-ai": "https://www.youtube.com/watch?v=GTx7eL-7OOs",
   "how-machines-learn": "https://www.youtube.com/watch?v=QHxqhX4Cm1k",
-  "how-chatbots-predict-words": "",
+  "how-chatbots-predict-words": "https://www.youtube.com/watch?v=zO7mF-3Pspw",
   "prompting-is-clear-thinking": "",
   "when-ai-is-wrong": "",
   "using-ai-safely-and-honestly": "",
