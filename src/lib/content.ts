@@ -310,6 +310,7 @@ const RESOURCE_DOWNLOAD_FILES: Record<string, string> = {
   "free-session-workbook": "resource-free-session-workbook.md",
   "mental-models-cheat-sheet": "resource-mental-models-cheat-sheet.md",
   "ai-glossary": "resource-ai-glossary.md",
+  "ai-safety-checklist-for-parents": "resource-ai-safety-checklist-for-parents.md",
 };
 
 export function getResourceDownloadSlugs() {

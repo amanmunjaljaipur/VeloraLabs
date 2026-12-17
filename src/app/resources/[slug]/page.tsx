@@ -22,14 +22,19 @@ export async function generateMetadata({
   const resource = await getResourceDownload(slug);
   if (!resource) return { title: "Not Found" };
 
-  const title = (resource.frontmatter.title as string) || "Resource";
+  const fm = resource.frontmatter;
+  const title = fm.seoTitle || fm.title || "Resource";
   const description =
-    (resource.frontmatter.subtitle as string) || "Verlin Labs learner resource";
+    fm.description || fm.subtitle || "Verlin Labs learner resource";
+  const keywords = fm.keywords
+    ? fm.keywords.split(",").map((k) => k.trim()).filter(Boolean)
+    : undefined;
 
   return createMetadata({
     title,
     description,
     path: `/resources/${slug}`,
+    keywords,
   });
 }
 

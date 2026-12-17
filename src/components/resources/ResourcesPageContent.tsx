@@ -14,6 +14,7 @@ import {
   ExternalLink,
   FileText,
   Layers,
+  ShieldCheck,
   Wrench,
 } from "lucide-react";
 import Link from "next/link";
@@ -23,6 +24,7 @@ const DOWNLOAD_ICONS: Record<string, LucideIcon> = {
   "free-session-workbook": FileText,
   "mental-models-cheat-sheet": Layers,
   "ai-glossary": BookMarked,
+  "ai-safety-checklist-for-parents": ShieldCheck,
 };
 
 const RECOMMENDED_READING = [
