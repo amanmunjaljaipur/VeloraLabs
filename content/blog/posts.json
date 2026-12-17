@@ -1,7 +1,100 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T03:40:31.446Z",
+  "updatedAt": "2026-12-17T03:44:54.328Z",
   "posts": [
+    {
+      "id": "manual-how-youtube-recommendations-work-1797479094165",
+      "slug": "how-youtube-recommendations-work",
+      "title": "How YouTube Recommendations Work: AI Explained for Students",
+      "description": "How do YouTube recommendations work? A simple guide for Classes 6–12 students, parents and teachers, plus a 15-minute classroom activity.",
+      "summary": "How do YouTube recommendations work? A simple guide for Classes 6–12 students, parents and teachers, plus a 15-minute classroom activity.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/how-youtube-recommendations-work-1797479060342-a854963e.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-17T03:44:54.165Z",
+      "updatedAt": "2026-12-17T03:44:54.165Z",
+      "tags": [
+        "how YouTube recommendations work",
+        "AI for students",
+        "AI literacy",
+        "recommendation systems",
+        "teachers",
+        "Class 6-12"
+      ],
+      "sections": [
+        {
+          "title": "How YouTube Recommendations Work: AI Explained for Students",
+          "paragraphs": [
+            "You watch one cricket highlights video, and suddenly your whole YouTube home page is cricket. Watch two slime videos, and the slime never stops. So how do YouTube recommendations work? The short answer: an AI system is constantly guessing what you are most likely to watch and enjoy next, based on what you (and people like you) have done before. Once students understand this, they stop treating their feed as \"what is popular\" and start seeing it as \"what the AI thinks I want\". That small shift is a big part of AI literacy."
+          ]
+        },
+        {
+          "title": "How YouTube recommendations work, in three simple steps",
+          "paragraphs": [
+            "**1. It collects clues (signals).** YouTube has said publicly that its recommendations look at signals such as what you watch, how long you keep watching, what you like or skip, what you search for, the channels you subscribe to, when you tap \"Not interested\", and answers to short satisfaction surveys. Every tap is a clue.",
+            "**2. It turns videos and viewers into a \"taste map\".** Imagine a giant map where every video has a spot. Videos that similar people enjoy sit close together: cricket highlights near IPL analysis, slime near DIY crafts. Your watch history places you on that map too. In AI, these positions are called *embeddings*: a way of turning things into numbers so a computer can measure \"how close\" two things are.",
+            "**3. It ranks the nearby videos.** From the thousands of videos near you on the map, the system scores each one on how likely you are to click, watch and be satisfied, then shows the top ones on your home page and in \"Up next\".",
+            "That is the whole idea: **clues → taste map → ranking**. The same pattern powers Instagram Reels, Spotify playlists, Netflix rows and shopping-site suggestions."
+          ]
+        },
+        {
+          "title": "Why this matters for students",
+          "paragraphs": [
+            "This connects directly to how chatbots work. ChatGPT predicts the next word; YouTube predicts the next video. Both are guessing from patterns, which is why both can be useful and both can be wrong. (We explained the chatbot side in [How Does ChatGPT Work?](/blog/how-chatgpt-works).)"
+          ],
+          "bullets": [
+            "**Your feed is not the whole world.** It is a narrow slice chosen for you. Two classmates can open YouTube and see completely different \"truths\".",
+            "**Rabbit holes are a design result, not an accident.** If the system learns that you keep watching, it keeps serving similar videos, even late at night before an exam.",
+            "**You can steer it.** \"Not interested\", \"Don't recommend channel\", pausing or clearing watch history, and searching for what you actually want to learn all change the clues the AI gets."
+          ]
+        },
+        {
+          "title": "What parents can do this week",
+          "paragraphs": [
+            "For younger children, use the age-appropriate options YouTube offers for families, and keep screens in shared spaces. Our guide [Is ChatGPT Safe for Students?](/blog/is-chatgpt-safe-for-students) has simple house rules that work for any AI app."
+          ],
+          "bullets": [
+            "1. Sit with your child for five minutes and scroll their home page together. Ask: \"Why do you think YouTube showed you this?\"",
+            "2. Show them the \"Not interested\" and watch-history controls, and let them clean up one thing they do not want more of.",
+            "3. Agree on one learning search per day, so the feed also learns that your child likes to learn."
+          ]
+        },
+        {
+          "title": "A 15-minute classroom activity for teachers",
+          "paragraphs": [
+            "This works for Classes 6–9 and needs no devices:",
+            "Students have just built a recommendation system by hand: signals, embeddings and ranking, without a single line of code. If you are planning AI lessons, our [6-lesson starter plan for Class 8](/blog/how-to-teach-ai-class-8) shows where an activity like this fits."
+          ],
+          "bullets": [
+            "1. **Clue cards (5 min):** Give each group 6 cards: \"watched 3 cricket videos\", \"skipped a cooking video\", \"liked a science experiment\", and so on.",
+            "2. **Build the taste map (5 min):** On the board, groups place topic sticky notes so similar topics sit close together. Then they place a \"viewer\" based on their clue cards.",
+            "3. **Recommend (3 min):** Each group picks the 3 nearest videos for their viewer and explains why.",
+            "4. **Reflect (2 min):** \"What would change if the viewer clicked 'Not interested' on cricket?\""
+          ]
+        },
+        {
+          "title": "The big idea",
+          "paragraphs": [
+            "Recommendation AI is not magic and it is not neutral. It is a prediction machine trained on clues. Students who understand that become smarter users of every app on their phone, and that is exactly the kind of AI understanding that lasts.",
+            "**Want your child to learn AI this clearly?** Join a [free live AI session](/free-session) for Classes 6–12, or start with our [free mini course](/free-course). Schools can see how we run AI literacy workshops at [/schools](/schools)."
+          ]
+        }
+      ],
+      "bodyMarkdown": "You watch one cricket highlights video, and suddenly your whole YouTube home page is cricket. Watch two slime videos, and the slime never stops. So how do YouTube recommendations work? The short answer: an AI system is constantly guessing what you are most likely to watch and enjoy next, based on what you (and people like you) have done before. Once students understand this, they stop treating their feed as \"what is popular\" and start seeing it as \"what the AI thinks I want\". That small shift is a big part of AI literacy.\n\n## How YouTube recommendations work, in three simple steps\n\n**1. It collects clues (signals).** YouTube has said publicly that its recommendations look at signals such as what you watch, how long you keep watching, what you like or skip, what you search for, the channels you subscribe to, when you tap \"Not interested\", and answers to short satisfaction surveys. Every tap is a clue.\n\n**2. It turns videos and viewers into a \"taste map\".** Imagine a giant map where every video has a spot. Videos that similar people enjoy sit close together: cricket highlights near IPL analysis, slime near DIY crafts. Your watch history places you on that map too. In AI, these positions are called *embeddings*: a way of turning things into numbers so a computer can measure \"how close\" two things are.\n\n**3. It ranks the nearby videos.** From the thousands of videos near you on the map, the system scores each one on how likely you are to click, watch and be satisfied, then shows the top ones on your home page and in \"Up next\".\n\nThat is the whole idea: **clues → taste map → ranking**. The same pattern powers Instagram Reels, Spotify playlists, Netflix rows and shopping-site suggestions.\n\n![Diagram: clues like watch time and likes feed a taste map of similar videos, which are then ranked into Up next](/images/blog/manual/how-youtube-recommendations-work-1797479079894-85c9b74b.webp)\n\n## Why this matters for students\n\n- **Your feed is not the whole world.** It is a narrow slice chosen for you. Two classmates can open YouTube and see completely different \"truths\".\n- **Rabbit holes are a design result, not an accident.** If the system learns that you keep watching, it keeps serving similar videos, even late at night before an exam.\n- **You can steer it.** \"Not interested\", \"Don't recommend channel\", pausing or clearing watch history, and searching for what you actually want to learn all change the clues the AI gets.\n\nThis connects directly to how chatbots work. ChatGPT predicts the next word; YouTube predicts the next video. Both are guessing from patterns, which is why both can be useful and both can be wrong. (We explained the chatbot side in [How Does ChatGPT Work?](/blog/how-chatgpt-works).)\n\n## What parents can do this week\n\n1. Sit with your child for five minutes and scroll their home page together. Ask: \"Why do you think YouTube showed you this?\"\n2. Show them the \"Not interested\" and watch-history controls, and let them clean up one thing they do not want more of.\n3. Agree on one learning search per day, so the feed also learns that your child likes to learn.\n\nFor younger children, use the age-appropriate options YouTube offers for families, and keep screens in shared spaces. Our guide [Is ChatGPT Safe for Students?](/blog/is-chatgpt-safe-for-students) has simple house rules that work for any AI app.\n\n## A 15-minute classroom activity for teachers\n\nThis works for Classes 6–9 and needs no devices:\n\n1. **Clue cards (5 min):** Give each group 6 cards: \"watched 3 cricket videos\", \"skipped a cooking video\", \"liked a science experiment\", and so on.\n2. **Build the taste map (5 min):** On the board, groups place topic sticky notes so similar topics sit close together. Then they place a \"viewer\" based on their clue cards.\n3. **Recommend (3 min):** Each group picks the 3 nearest videos for their viewer and explains why.\n4. **Reflect (2 min):** \"What would change if the viewer clicked 'Not interested' on cricket?\"\n\nStudents have just built a recommendation system by hand: signals, embeddings and ranking, without a single line of code. If you are planning AI lessons, our [6-lesson starter plan for Class 8](/blog/how-to-teach-ai-class-8) shows where an activity like this fits.\n\n## The big idea\n\nRecommendation AI is not magic and it is not neutral. It is a prediction machine trained on clues. Students who understand that become smarter users of every app on their phone, and that is exactly the kind of AI understanding that lasts.\n\n**Want your child to learn AI this clearly?** Join a [free live AI session](/free-session) for Classes 6–12, or start with our [free mini course](/free-course). Schools can see how we run AI literacy workshops at [/schools](/schools).",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-17T03:44:54.165Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-how-chatgpt-works-1797392431270",
       "slug": "how-chatgpt-works",
