@@ -323,6 +323,13 @@ export default function SchoolsPage() {
               <Link href="/free-course" className="text-teal hover:underline">
                 free AI Basics course
               </Link>
+              {" · "}
+              <Link
+                href="/resources/ai-safety-checklist-for-parents"
+                className="text-teal hover:underline"
+              >
+                AI safety checklist for parents (printable)
+              </Link>
             </p>
           </div>
 
