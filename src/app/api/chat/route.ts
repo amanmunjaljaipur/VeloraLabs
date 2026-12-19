@@ -1,4 +1,6 @@
 import { assertAgentActive } from "@/lib/agents/controls";
+import { pickChatActions } from "@/lib/chat/actions";
+import { enforceSchoolsOnlyAnswer, isNonSchoolEntry } from "@/lib/chat/schools-only";
 import { getLlmPublicInfo, isLlmConfigured } from "@/lib/chat/llm-client";
 import { answerWithLlm } from "@/lib/chat/llm-answer";
 import { loadChatbotIndex } from "@/lib/chat/load-index";
@@ -29,8 +31,9 @@ function checkRateLimit(ip: string): boolean {
 /** Prefer trained index (with embeddings); fall back to live training entries */
 function getKnowledgeEntries(): Array<KnowledgeEntry & { embedding?: number[] }> {
   const index = loadChatbotIndex();
-  if (index?.entries?.length) return index.entries;
-  return getActiveKnowledgeEntries();
+  const all = index?.entries?.length ? index.entries : getActiveKnowledgeEntries();
+  // Schools-only: hide FAQ entries about retired college / PM / corporate tracks.
+  return all.filter((entry) => !isNonSchoolEntry(entry));
 }
 
 export async function GET() {
@@ -87,7 +90,16 @@ export async function POST(request: Request) {
     if (!response) {
       return NextResponse.json({ error: "Question not found." }, { status: 404 });
     }
-    return NextResponse.json(response);
+    const entry = entries.find((item) => item.id === entryId);
+    return NextResponse.json({
+      ...response,
+      answer: enforceSchoolsOnlyAnswer(response.answer, entry?.question),
+      actions: pickChatActions(
+        entry?.question ?? "",
+        entry?.category,
+        enforceSchoolsOnlyAnswer(response.answer, entry?.question)
+      ),
+    });
   }
 
   const message = body.message?.trim();
@@ -111,8 +123,15 @@ export async function POST(request: Request) {
     : [];
 
   const response = await answerWithLlm({ message, entries, history });
+  // Every reply ends with 1-2 next-step actions (book, free course, school workshop, paid course).
+  const actions =
+    response.actions && response.actions.length > 0
+      ? response.actions
+      : pickChatActions(message, undefined, enforceSchoolsOnlyAnswer(response.answer, message));
   return NextResponse.json({
     ...response,
+    answer: enforceSchoolsOnlyAnswer(response.answer, message),
+    actions: actions.slice(0, 2),
     llmEnabled: isLlmConfigured(),
   });
 }

@@ -1,7 +1,16 @@
 "use client";
 
+import {
+  BookSessionFlow,
+  ChatActionCards,
+  FreeCourseFlow,
+  PaidCourseFlow,
+  SchoolWorkshopFlow,
+} from "@/components/chat/ChatFlows";
 import { ChatMessageContent } from "@/components/chat/ChatMessageContent";
 import { useChatbot } from "@/components/chat/useChatbot";
+import { isChatFlowId } from "@/lib/chat/actions";
+import type { ChatAction } from "@/lib/chat/types";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Bot, ChevronRight, Loader2, MessageCircle, Send, X } from "lucide-react";
@@ -24,6 +33,9 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
     modelLabel,
     step,
     selectedCategory,
+    flow,
+    openFlow,
+    closeFlow,
     draft,
     setDraft,
     selectCategory,
@@ -39,6 +51,40 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
   const hidden = HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
 
   const activeCategory = menu?.categories.find((category) => category.name === selectedCategory);
+  const lastAssistantId = [...messages].reverse().find((m) => m.role === "assistant")?.id;
+
+  function renderActions(actions: ChatAction[] | undefined) {
+    if (!actions || actions.length === 0) return null;
+    return (
+      <div className="mt-2.5 flex flex-wrap gap-1.5" data-chat-reply-actions>
+        {actions.slice(0, 2).map((action) => {
+          const cls =
+            "inline-flex items-center rounded-lg bg-accent-teal px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-teal";
+          if (action.kind === "flow" && isChatFlowId(action.target)) {
+            const target = action.target;
+            return (
+              <button key={action.label} type="button" className={cls} onClick={() => openFlow(target)}>
+                {action.label}
+              </button>
+            );
+          }
+          if (action.target.startsWith("http")) {
+            return (
+              <a key={action.label} href={action.target} target="_blank" rel="noopener noreferrer" className={cls}>
+                {action.label}
+              </a>
+            );
+          }
+          return (
+            <Link key={action.label} href={action.target} className={cls} onClick={() => setOpen(false)}>
+              {action.label}
+            </Link>
+          );
+        })}
+      </div>
+    );
+  }
+
   const questionLookup = new Map(
     menu?.categories.flatMap((category) =>
       category.questions.map((question) => [question.question, question.id] as const)
@@ -49,7 +95,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
     if (open && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, open, loading, step]);
+  }, [messages, open, loading, step, flow]);
 
   if (hidden) return null;
 
@@ -92,7 +138,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                   <p className="text-[11px] text-text-secondary">
                     {llmEnabled
                       ? `Powered by ${modelLabel ?? "free AI"} · ask or browse`
-                      : "Browse FAQs or type a question"}
+                      : "Book, learn, or ask a question"}
                   </p>
                 </div>
               </div>
@@ -164,6 +210,16 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                           })}
                         </div>
                       )}
+                    {msg.role === "assistant" &&
+                      renderActions(
+                        msg.actions ??
+                          (msg.id === lastAssistantId && step !== "categories"
+                            ? [
+                                { label: "Book a Free Live Session", kind: "flow", target: "book" },
+                                { label: "Start Free Course", kind: "flow", target: "course" },
+                              ]
+                            : undefined)
+                      )}
                   </div>
                 </div>
               ))}
@@ -176,6 +232,17 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
             </div>
 
             <div className="border-t border-border bg-card/80 px-3 py-3">
+              {flow === "book" && <BookSessionFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
+              {flow === "course" && <FreeCourseFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
+              {flow === "school" && <SchoolWorkshopFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
+              {flow === "paid" && <PaidCourseFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
+
+              {!flow && step === "categories" && (
+                <div className="mb-3">
+                  <ChatActionCards onPick={openFlow} />
+                </div>
+              )}
+
               {menuError && (
                 <p className="mb-2 text-center text-xs text-text-secondary">
                   Could not load topics.{" "}
@@ -192,10 +259,10 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                 </div>
               )}
 
-              {menu && step === "categories" && (
+              {!flow && menu && step === "categories" && (
                 <div className="mb-3 space-y-2">
                   <p className="px-1 text-[11px] font-medium uppercase tracking-wide text-text-secondary">
-                    Choose a topic
+                    Or browse questions by topic
                   </p>
                   <div className="max-h-32 space-y-1 overflow-y-auto">
                     {menu.categories.map((category) => (
@@ -214,7 +281,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                 </div>
               )}
 
-              {menu && step === "questions" && activeCategory && (
+              {!flow && menu && step === "questions" && activeCategory && (
                 <div className="mb-3 space-y-2">
                   <button
                     type="button"
@@ -244,7 +311,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                 </div>
               )}
 
-              {menu && step === "answered" && (
+              {!flow && menu && step === "answered" && (
                 <div className="mb-3 flex flex-wrap gap-2">
                   <button
                     type="button"

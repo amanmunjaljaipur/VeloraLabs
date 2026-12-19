@@ -1,27 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChatMenu, ChatMessage, ChatResponse } from "@/lib/chat/types";
+import type { ChatAction, ChatFlowId, ChatMenu, ChatMessage, ChatResponse } from "@/lib/chat/types";
 
-const WELCOME_FAQ: ChatMessage = {
+const WELCOME: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I am the Verlin Labs assistant.\n\n**Choose a topic below**, pick a question, or **type your own question** for a clear answer.",
+    "Hi! I am the Verlin Labs assistant for **Classes 6-12 students, parents and schools**.\n\nPick what you would like to do below, or type a question.",
 };
 
-function welcomeLlm(label: string): ChatMessage {
-  return {
-    id: "welcome",
-    role: "assistant",
-    content: `Hi! I am the Verlin Labs assistant powered by **${label}** (free tier).\n\nAsk anything about our free session, courses, pricing, or teaching style - or browse topics below.`,
-  };
-}
+const DEFAULT_ACTIONS: ChatAction[] = [
+  { label: "Book a Free Live Session", kind: "flow", target: "book" },
+  { label: "Start Free Course", kind: "flow", target: "course" },
+];
 
 export type ChatStep = "categories" | "questions" | "answered" | "chat";
 
 export function useChatbot() {
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_FAQ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME]);
   const [loading, setLoading] = useState(false);
   const [menu, setMenu] = useState<ChatMenu | null>(null);
   const [menuError, setMenuError] = useState(false);
@@ -30,6 +27,7 @@ export function useChatbot() {
   const [step, setStep] = useState<ChatStep>("categories");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [flow, setFlow] = useState<ChatFlowId | null>(null);
   const idRef = useRef(1);
 
   useEffect(() => {
@@ -45,9 +43,7 @@ export function useChatbot() {
           setMenuError(false);
           const enabled = Boolean(data.llmEnabled);
           setLlmEnabled(enabled);
-          const label = data.modelLabel || data.model || "AI";
-          setModelLabel(enabled ? label : null);
-          setMessages([enabled ? welcomeLlm(label) : WELCOME_FAQ]);
+          setModelLabel(enabled ? data.modelLabel || data.model || "AI" : null);
         }
       } catch {
         if (!cancelled) setMenuError(true);
@@ -60,7 +56,11 @@ export function useChatbot() {
     };
   }, []);
 
+  const openFlow = useCallback((next: ChatFlowId) => setFlow(next), []);
+  const closeFlow = useCallback(() => setFlow(null), []);
+
   const selectCategory = useCallback((category: string) => {
+    setFlow(null);
     setSelectedCategory(category);
     setStep("questions");
     setMessages((prev) => [
@@ -73,7 +73,19 @@ export function useChatbot() {
       {
         id: `assistant-${idRef.current++}`,
         role: "assistant",
-        content: `Great - pick a question about **${category}**, or type your own:`,
+        content: `Pick a question about **${category}**, or type your own:`,
+      },
+    ]);
+  }, []);
+
+  const pushError = useCallback(() => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `error-${idRef.current++}`,
+        role: "assistant",
+        content: "Something went wrong. You can still book the free session or start the free course below.",
+        actions: DEFAULT_ACTIONS,
       },
     ]);
   }, []);
@@ -81,6 +93,7 @@ export function useChatbot() {
   const selectQuestion = useCallback(
     async (entryId: string, question: string) => {
       if (loading) return;
+      setFlow(null);
 
       setMessages((prev) => [
         ...prev,
@@ -112,30 +125,24 @@ export function useChatbot() {
             content: data.answer,
             links: data.links,
             suggestions: data.suggestions,
+            actions: data.actions && data.actions.length > 0 ? data.actions : DEFAULT_ACTIONS,
           },
         ]);
         setStep("answered");
       } catch {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `error-${idRef.current++}`,
-            role: "assistant",
-            content: "Something went wrong. Please try again or visit our FAQ page.",
-            links: [{ label: "FAQ", href: "/faq" }],
-          },
-        ]);
+        pushError();
       } finally {
         setLoading(false);
       }
     },
-    [loading]
+    [loading, pushError]
   );
 
   const sendMessage = useCallback(
     async (text?: string) => {
       const message = (text ?? draft).trim();
       if (!message || loading) return;
+      setFlow(null);
 
       setDraft("");
       setMessages((prev) => [
@@ -174,27 +181,21 @@ export function useChatbot() {
             content: data.answer,
             links: data.links,
             suggestions: data.suggestions,
+            actions: data.actions && data.actions.length > 0 ? data.actions : DEFAULT_ACTIONS,
           },
         ]);
         setStep("answered");
       } catch {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `error-${idRef.current++}`,
-            role: "assistant",
-            content: "Something went wrong. Please try again or visit our FAQ page.",
-            links: [{ label: "FAQ", href: "/faq" }],
-          },
-        ]);
+        pushError();
       } finally {
         setLoading(false);
       }
     },
-    [draft, loading, messages]
+    [draft, loading, messages, pushError]
   );
 
   const backToCategories = useCallback(() => {
+    setFlow(null);
     setStep("categories");
     setSelectedCategory(null);
     setMessages((prev) => [
@@ -202,13 +203,14 @@ export function useChatbot() {
       {
         id: `assistant-${idRef.current++}`,
         role: "assistant",
-        content: "No problem - **choose another topic** below, or type a question.",
+        content: "What would you like to do next? Pick an option below, browse topics, or type a question.",
       },
     ]);
   }, []);
 
   const showMoreQuestions = useCallback(() => {
     if (!selectedCategory) return;
+    setFlow(null);
     setStep("questions");
     setMessages((prev) => [
       ...prev,
@@ -221,13 +223,12 @@ export function useChatbot() {
   }, [selectedCategory]);
 
   const reset = useCallback(() => {
-    setMessages([
-      llmEnabled && modelLabel ? welcomeLlm(modelLabel) : WELCOME_FAQ,
-    ]);
+    setMessages([WELCOME]);
     setStep("categories");
     setSelectedCategory(null);
     setDraft("");
-  }, [llmEnabled, modelLabel]);
+    setFlow(null);
+  }, []);
 
   return {
     messages,
@@ -240,6 +241,9 @@ export function useChatbot() {
     selectedCategory,
     draft,
     setDraft,
+    flow,
+    openFlow,
+    closeFlow,
     selectCategory,
     selectQuestion,
     sendMessage,

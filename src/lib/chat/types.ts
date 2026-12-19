@@ -25,18 +25,30 @@ export interface ChatbotIndex {
   entries: Array<KnowledgeEntry & { embedding?: number[] }>;
 }
 
+/** Next-step button shown under a bot reply. */
+export interface ChatAction {
+  label: string;
+  /** "flow" opens an in-chat step (book | course | school | paid); "link" navigates to target. */
+  kind: "flow" | "link";
+  target: string;
+}
+
+export type ChatFlowId = "book" | "course" | "school" | "paid";
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   links?: ChatLink[];
   suggestions?: string[];
+  actions?: ChatAction[];
 }
 
 export interface ChatResponse {
   answer: string;
   links?: ChatLink[];
   suggestions?: string[];
+  actions?: ChatAction[];
   confidence: number;
   model?: string;
   provider?: string;
