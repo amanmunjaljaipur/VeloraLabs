@@ -17,10 +17,10 @@ export const FREE_COURSE_VIDEO_URLS: Record<string, string> = {
   "how-machines-learn": "https://www.youtube.com/watch?v=QHxqhX4Cm1k",
   "how-chatbots-predict-words": "https://www.youtube.com/watch?v=zO7mF-3Pspw",
   "prompting-is-clear-thinking": "https://www.youtube.com/watch?v=_mG9rhGkhwI",
-  "when-ai-is-wrong": "",
-  "using-ai-safely-and-honestly": "",
-  "vibe-coding-for-kids": "",
-  "study-smarter-with-ai": "",
+  "when-ai-is-wrong": "https://www.youtube.com/watch?v=FuX7pZqtlgM",
+  "using-ai-safely-and-honestly": "https://www.youtube.com/watch?v=rUZQcAUst_k",
+  "vibe-coding-for-kids": "https://www.youtube.com/watch?v=NTXbDsYuc-Y",
+  "study-smarter-with-ai": "https://www.youtube.com/watch?v=ruKLxycqb3E",
 };
 
 export const FREE_COURSE_SLUG = "free-course";
