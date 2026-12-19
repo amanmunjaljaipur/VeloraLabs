@@ -9,7 +9,7 @@
  * Vercel auto-deploys (about 2-3 minutes).
  *
  * Env (Vercel, Production):
- *   BLOG_GITHUB_TOKEN   fine-grained token, only this repo, "Contents: Read and write"
+ *   BLOG_GITHUB_TOKEN   fine-grained token (GITHUB_CONTENT_TOKEN or GITHUB_TOKEN also accepted), only this repo, "Contents: Read and write"
  *   BLOG_GITHUB_REPO    optional, default "amanmunjaljaipur/VeloraLabs"
  *   BLOG_GITHUB_BRANCH  optional, default "main"
  */
@@ -28,6 +28,7 @@ export function repoStorageToken(): string | null {
   const t =
     process.env.BLOG_GITHUB_TOKEN?.trim() ||
     process.env.GITHUB_CONTENT_TOKEN?.trim() ||
+    process.env.GITHUB_TOKEN?.trim() ||
     "";
   return t || null;
 }
