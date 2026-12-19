@@ -1,10 +1,11 @@
 import { SCHOOLS_ONLY } from "@/lib/tracks";
-import { getLibraryItems } from "@/lib/content";
+import { getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
 
 export function BlogCollectionJsonLd() {
-  const posts = getLibraryItems().filter((item) =>
-    ["Article", "Guide", "Workshop"].includes(item.type)
+  const posts = getLibraryItems().filter(
+    (item) =>
+      ["Article", "Guide", "Workshop"].includes(item.type) && !isLibraryItemHidden(item)
   );
 
   const jsonLd = {

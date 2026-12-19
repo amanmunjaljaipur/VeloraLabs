@@ -7,7 +7,7 @@ import { MentalModelJsonLd } from "@/components/seo/MentalModelJsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { getMentalModel, getMentalModels, getLibraryItems } from "@/lib/content";
+import { getMentalModel, getMentalModels, getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { createMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +47,9 @@ export default async function MentalModelDetailPage({
     (m) => m.slug !== model.slug && model.relatedModelSlugs.includes(m.slug)
   );
   const library = getLibraryItems();
-  const relatedLibrary = library.filter((item) => model.relatedSlugs.includes(item.slug));
+  const relatedLibrary = library.filter(
+    (item) => model.relatedSlugs.includes(item.slug) && !isLibraryItemHidden(item)
+  );
 
   const breadcrumbs = [
     { label: "Home", href: "/" },

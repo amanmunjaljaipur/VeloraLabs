@@ -2,8 +2,8 @@
   "terms": {
     "type": "terms",
     "title": "Terms of Service",
-    "version": 1,
-    "lastUpdated": "2026-07-03",
+    "version": 2,
+    "lastUpdated": "2026-12-19",
     "disclaimer": "This document is provided for operational use by Verlin Labs. It does not constitute legal advice. Have it reviewed by qualified counsel in your jurisdiction before relying on it for compliance purposes.",
     "sections": [
       {
@@ -14,7 +14,7 @@
       {
         "id": "services",
         "heading": "2. Our services",
-        "content": "Verlin Labs provides clarity-first learning for AI and technology, including free introductory sessions and paid programs for students, engineers, and product managers. Program structure, duration, pricing, and availability are described on our website and may change from time to time.\n\nEducational content is for learning purposes only. We do not guarantee employment, grades, certification by third parties, or specific business outcomes."
+        "content": "Verlin Labs provides clarity-first learning for AI and technology, including free introductory sessions, paid live programs for school students (Classes 6–12) and their parents or guardians, and AI workshops for schools. Program structure, duration, pricing, and availability are described on our website and may change from time to time.\n\nEducational content is for learning purposes only. We do not guarantee employment, grades, certification by third parties, or specific business outcomes."
       },
       {
         "id": "eligibility",
@@ -170,14 +170,14 @@
   "refund": {
     "type": "refund",
     "title": "Refund & Cancellation Policy",
-    "version": 1,
-    "lastUpdated": "2026-07-03",
+    "version": 2,
+    "lastUpdated": "2026-12-19",
     "disclaimer": "This document is provided for operational use by Verlin Labs. It does not constitute legal advice. Have it reviewed by qualified counsel in your jurisdiction before relying on it for compliance purposes.",
     "sections": [
       {
         "id": "overview",
         "heading": "1. Overview",
-        "content": "This Refund and Cancellation Policy explains how cancellations, rescheduling, and refunds work for Verlin Labs free sessions and paid learning programs (typically ₹2,999–₹25,000 depending on track and offer).\n\nBy enrolling in a paid program, you agree to this policy in addition to our Terms of Service. Nothing here limits rights you may have under applicable consumer protection law in India."
+        "content": "This Refund and Cancellation Policy explains how cancellations, rescheduling, and refunds work for Verlin Labs free sessions and paid learning programs for school students (Classes 6–12), currently ₹2,999, and school workshops.\n\nBy enrolling in a paid program, you agree to this policy in addition to our Terms of Service. Nothing here limits rights you may have under applicable consumer protection law in India."
       },
       {
         "id": "free-sessions",
@@ -202,7 +202,7 @@
       {
         "id": "rescheduling",
         "heading": "6. Rescheduling and cohort transfers",
-        "content": "If you need to defer participation:\n\n• One complimentary cohort transfer may be available if requested at least 7 days before your cohort start and subject to seat availability.\n• Additional transfers or late requests may incur an administrative fee or require re-enrollment at current list price.\n• Corporate and team workshops follow the schedule agreed in your statement of work or proposal."
+        "content": "If you need to defer participation:\n\n• One complimentary cohort transfer may be available if requested at least 7 days before your cohort start and subject to seat availability.\n• Additional transfers or late requests may incur an administrative fee or require re-enrollment at current list price.\n• School workshops follow the schedule agreed in writing with the school."
       },
       {
         "id": "no-show",
@@ -215,9 +215,9 @@
         "content": "Please contact us before initiating a payment dispute or chargeback. We will work in good faith to resolve legitimate concerns.\n\nUnfounded chargebacks after substantial program delivery may result in suspension of platform access and recovery of costs as permitted by law."
       },
       {
-        "id": "corporate",
-        "heading": "9. Corporate and team workshops",
-        "content": "Custom team programs are governed by the commercial terms in your proposal or invoice, including cancellation notice periods, rescheduling windows, and refund or credit terms for prepaid workshops.\n\nFor corporate inquiries, use our contact form (topic: Corporate / Team Program) or email contact@verlinlabs.com."
+        "id": "school-workshops",
+        "heading": "9. School workshops",
+        "content": "Workshops delivered for a school are governed by the terms agreed in writing with that school, including cancellation notice periods, rescheduling windows, and refund or credit terms for prepaid workshops.\n\nFor school workshop inquiries, use our contact form or email contact@verlinlabs.com."
       },
       {
         "id": "changes",

@@ -1,4 +1,4 @@
-import { getLibraryItems } from "@/lib/content";
+import { getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { getPublishedBlogPosts } from "@/lib/blog/store";
 import { SITE_ORIGIN } from "@/lib/seo";
 import type { MetadataRoute } from "next";
@@ -14,6 +14,7 @@ export async function getBlogPostSitemapEntries(): Promise<MetadataRoute.Sitemap
 
   for (const item of getLibraryItems()) {
     if (!["Article", "Guide", "Workshop"].includes(item.type)) continue;
+    if (isLibraryItemHidden(item)) continue;
     entries.set(item.slug, {
       url: `${SITE_ORIGIN}/blog/${item.slug}`,
       changeFrequency: "monthly",
@@ -23,6 +24,7 @@ export async function getBlogPostSitemapEntries(): Promise<MetadataRoute.Sitemap
 
   try {
     for (const post of await getPublishedBlogPosts()) {
+      if (isLibraryItemHidden({ audience: post.audience })) continue;
       const last = post.updatedAt ?? post.publishedAt;
       const date = last ? new Date(last) : undefined;
       entries.set(post.slug, {

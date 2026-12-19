@@ -66,7 +66,7 @@
       "Good teaching alternates between compressed insight (the punchline) and decompressed walkthrough (the steps).",
       "Jargon is often a compressed label for a larger idea - define the idea, not just the term.",
       "You know you have understood a topic when you can compress it yourself without losing accuracy.",
-      "Different audiences need different compression levels - executives need high compression, implementers need low compression."
+      "Different listeners need different compression levels - a one-line answer for a class quiz is very compressed, while step-by-step working in your notebook is much less compressed."
     ],
     "howToApply": [
       "When you hear a concise explanation, pause and ask: \"What experiences had to exist for that sentence to make sense?\"",
@@ -85,15 +85,15 @@
         "description": "Compresses retrieval systems, chunking strategies, embedding models, vector databases, prompt assembly, and freshness/update workflows. The recommendation is simple; the pipeline behind it is not."
       },
       {
-        "title": "Senior engineer's architecture sketch",
-        "description": "A five-box diagram on a napkin encodes years of failure modes, scaling lessons, and team constraints. Juniors see boxes; the expert sees incident reports and trade-off decisions."
+        "title": "A science teacher's quick diagram",
+        "description": "A five-box diagram on the board sums up years of teaching and of seeing where students get stuck. Younger students see boxes; the teacher sees the mistakes and choices behind each one."
       }
     ],
     "commonMistakes": [
       "Mistaking compression for oversimplification that is actually wrong.",
       "Staying only at the compressed layer and never doing the slow decompression work.",
       "Decompressing forever without re-compressing - you understand pieces but cannot communicate or decide.",
-      "Assuming everyone in the room shares the same compression dictionary (especially mixed student/professional audiences)."
+      "Assuming everyone in the room shares the same compression dictionary (for example, when a Class 6 student and a Class 12 student hear the same explanation)."
     ],
     "keyTakeaway": "Treat every elegant one-liner as a zip file - unzip it until you can rebuild it yourself, then zip it back up for others.",
     "relatedModelSlugs": [
@@ -168,7 +168,7 @@
     "description": "The Abstraction Ladder teaches you to move consciously between levels of detail: concrete implementation at the bottom, systems and workflows in the middle, outcomes and strategy at the top. Miscommunication usually means two people are on different rungs.",
     "difficulty": "Intermediate",
     "readTime": "8 min read",
-    "whyItMatters": "Engineers over-explain implementation to executives; leaders hand down strategy without operational clarity. Students memorise definitions without connecting them to real decisions. The Abstraction Ladder gives you language to climb up or down on purpose - essential for AI projects where technical choices have business consequences.",
+    "whyItMatters": "A student may explain every tiny step of a science experiment when the teacher only asked for the result, or give a one-word answer when the question needs the full working. Students also memorise definitions without connecting them to real examples. The Abstraction Ladder gives you language to move up or down on purpose - useful for school projects where small technical choices change the result.",
     "keyPrinciples": [
       "Bottom rung: code, equations, API parameters, dataset fields - necessary for building.",
       "Middle rung: architectures, data flows, team processes, model selection trade-offs - necessary for coordinating.",
@@ -193,8 +193,8 @@
         "description": "Top: why language models understand context better than older approaches. Middle: attention lets each word consider other words in the sentence. Bottom: matrix multiplication over query-key-value tensors."
       },
       {
-        "title": "Product roadmap debate",
-        "description": "Leadership stays on the top rung (market positioning); engineering on the middle (feasibility and dependencies). Conflict resolves when someone explicitly translates between rungs."
+        "title": "Group project disagreement",
+        "description": "One student talks about the big goal (\"our project should impress the judges\"); another is stuck on the middle rung (which materials and steps will actually work). The disagreement ends when someone connects the goal to the practical steps."
       }
     ],
     "commonMistakes": [
@@ -222,7 +222,7 @@
     "description": "The Constraint Box says every solution lives inside limits. Before optimising for performance or novelty, draw the box: what resources, timelines, legal boundaries, and quality bars are non-negotiable? Feasible design starts inside the box, not in an ideal world.",
     "difficulty": "Advanced",
     "readTime": "9 min read",
-    "whyItMatters": "AI projects fail when teams chase state-of-the-art models without asking whether they have the data, budget, latency budget, or governance structure to deploy them. The Constraint Box prevents fantasy architectures and forces honest scoping - the same discipline used in senior engineering and product leadership.",
+    "whyItMatters": "AI projects fail when teams chase state-of-the-art models without asking whether they have the data, budget, latency budget, or governance structure to deploy them. The Constraint Box prevents fantasy architectures and forces honest scoping - the same habit good students use when planning a project around the time, marks, and rules they are given.",
     "keyPrinciples": [
       "Constraints are not enemies of creativity - they define the playable space for good decisions.",
       "Hard constraints (law, security, SLA) differ from soft constraints (preference, convenience) - classify them explicitly.",

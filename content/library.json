@@ -535,7 +535,7 @@
       {
         "title": "A template that works across use cases",
         "paragraphs": [
-          "Use a consistent skeleton: Role (who the model should emulate), Context (background docs, constraints, audience), Task (the specific action), Format (bullets, JSON, word limit), and Criteria (how to judge a good answer). Example: \"You are a senior technical editor (role). Here is a draft blog section (context). Tighten prose for busy engineering leaders (task). Return three bullet points under 20 words each (format). Preserve factual claims; flag anything uncertain (criteria).\"",
+          "Use a consistent skeleton: Role (who the model should emulate), Context (background docs, constraints, audience), Task (the specific action), Format (bullets, JSON, word limit), and Criteria (how to judge a good answer). Example: \"You are a senior technical editor (role). Here is a draft blog section (context). Tighten prose for busy teachers (task). Return three bullet points under 20 words each (format). Preserve factual claims; flag anything uncertain (criteria).\"",
           "Templates make prompts testable. Swap one section at a time when iterating so you know what changed outcomes."
         ],
         "bullets": [

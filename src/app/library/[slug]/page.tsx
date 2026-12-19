@@ -9,7 +9,7 @@ import { getLibraryItem, getLibraryItems, isLibraryItemHidden } from "@/lib/cont
 import { trimMetaDescription } from "@/lib/meta-description";
 import { createMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export function generateStaticParams() {
   return getLibraryItems().map((item) => ({ slug: item.slug }));
@@ -44,10 +44,15 @@ export default async function LibraryDetailPage({
   const { slug } = await params;
   const item = getLibraryItem(slug);
   if (!item) notFound();
+  // Retired Engineers / PM tracks: keep the URL alive but send visitors to the schools-only library.
+  if (isLibraryItemHidden(item)) redirect("/library");
 
   const allItems = getLibraryItems();
   const related = allItems.filter(
-    (entry) => entry.slug !== item.slug && item.relatedSlugs.includes(entry.slug)
+    (entry) =>
+      entry.slug !== item.slug &&
+      item.relatedSlugs.includes(entry.slug) &&
+      !isLibraryItemHidden(entry)
   );
 
   const breadcrumbs = [

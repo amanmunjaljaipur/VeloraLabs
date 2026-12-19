@@ -49,7 +49,7 @@ export const MENTAL_MODELS_SEO_BLOCK: SeoRichBlock = {
   title: "Free AI mental models - frameworks for LLMs, transformers, and complex tech",
   paragraphs: [
     "Mental models are reusable frameworks that turn overwhelming AI topics into structured understanding. Verlin Labs publishes free, in-depth guides covering how large language models work, transformer pipelines, attention mechanisms, embeddings, RAG architectures, evaluation habits, and product decision-making with AI tools.",
-    "Each guide includes an overview, key principles, step-by-step application, real-world examples, common mistakes, and a concise takeaway - written for students, engineers, and PMs who prefer clarity over jargon. Use these articles to prepare for our live programs, interview discussions, or internal team enablement.",
+    "Each guide includes an overview, key principles, step-by-step application, real-world examples, common mistakes, and a concise takeaway - written for school students (Classes 6–12), parents, and teachers who prefer clarity over jargon. Use these articles to prepare for our live sessions, school projects, or classroom discussions.",
     "New models are added as the field evolves. Bookmark this hub or subscribe to our newsletter for weekly mental model updates relevant to learners in India and globally.",
   ],
   links: [
