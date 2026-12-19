@@ -20,10 +20,10 @@ Use this workbook during your free Verlin Labs session. Bring a notebook or open
 
 - What is one idea you want to explain to a friend after today?
 - What would you like to go deeper on in a full course?
-- Which track fits you best right now: students, engineers, or professionals?
+- What would you like to build or explore with AI next?
 
 ## After the session
 
-- [Book another free session](/free-session) if you want a different track preview
-- [Browse courses](/courses) to compare full programs
+- [Book another free session](/free-session) to try it with a friend or sibling
+- [Browse courses](/courses) to see the full school student program
 - [Subscribe to the newsletter](/newsletter) for weekly clarity-first insights

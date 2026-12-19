@@ -63,10 +63,11 @@ export const BRAND_MEDIA: Record<BrandMediaKey, BrandMediaAsset> = {
   },
   /** Improved from session 21 - large CHOOSE YOUR TRACK labels */
   /** New poster art for the 2025 emerald/gold revamp - matches the current palette */
+  // Schools-only: the old "Choose your track" poster/video showed the retired
+  // Engineers and Product Managers tracks and was cropped by the 4:3 header frame.
   courses: {
-    image: "/images/brand-courses-tracks.jpg",
-    video: "/videos/courses.mp4",
-    alt: "Choose your track - Students, Engineers, Product Managers",
+    image: "/images/audience-students-hero-v3.jpg",
+    alt: "School students in Classes 6-12 learning AI together with friendly robots",
   },
   /** Switched from video to a static illustration - 2025 revamp */
   library: {

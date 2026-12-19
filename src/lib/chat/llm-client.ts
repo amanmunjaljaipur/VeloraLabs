@@ -8,6 +8,14 @@
  * Paid providers (Z.ai / GLM / OpenAI / Anthropic) are intentionally not used.
  */
 
+/**
+ * Groq retired llama-3.3-70b-versatile for the site's free key (404 model_not_found),
+ * which made the assistant silently fall back to canned FAQ answers. Use the free
+ * gpt-oss model first and try the others if a model is unavailable.
+ */
+export const DEFAULT_GROQ_CHAT_MODEL = "openai/gpt-oss-120b";
+const GROQ_CHAT_FALLBACK_MODELS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
+
 export interface ChatCompletionMessage {
   role: "system" | "user" | "assistant";
   content: string;
@@ -46,7 +54,7 @@ export function getLlmConfig(): LlmConfig | null {
           /\/$/,
           ""
         ),
-        model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL?.trim() || DEFAULT_GROQ_CHAT_MODEL,
         label: "Verlin Assistant",
       }
     : null;
@@ -92,6 +100,55 @@ export function getLlmPublicInfo(): {
   };
 }
 
+async function requestCompletion(
+  config: LlmConfig,
+  model: string,
+  input: {
+    messages: ChatCompletionMessage[];
+    temperature?: number;
+    maxTokens?: number;
+    timeoutMs?: number;
+  }
+): Promise<{ ok: true; content: string } | { ok: false; status: number; body: string }> {
+  const res = await fetch(`${config.baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: input.messages,
+      temperature: input.temperature ?? 0.35,
+      max_tokens: input.maxTokens ?? 1024,
+    }),
+    signal: AbortSignal.timeout(input.timeoutMs ?? 25_000),
+  });
+
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    return { ok: false, status: res.status, body };
+  }
+
+  const payload = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string | null } }>;
+  };
+
+  const content = payload.choices?.[0]?.message?.content?.trim();
+  if (!content) {
+    return { ok: false, status: 502, body: "empty response" };
+  }
+  return { ok: true, content };
+}
+
+function isModelUnavailable(status: number, body: string): boolean {
+  return (
+    status === 404 ||
+    /model_not_found|does not exist|decommissioned|deprecated/i.test(body) ||
+    (status === 400 && /model/i.test(body))
+  );
+}
+
 export async function createChatCompletion(input: {
   messages: ChatCompletionMessage[];
   temperature?: number;
@@ -103,39 +160,22 @@ export async function createChatCompletion(input: {
     throw new Error("No free LLM configured. Set GROQ_API_KEY (recommended) or GEMINI_API_KEY.");
   }
 
-  const res = await fetch(`${config.baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${config.apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: config.model,
-      messages: input.messages,
-      temperature: input.temperature ?? 0.35,
-      max_tokens: input.maxTokens ?? 1024,
-    }),
-    signal: AbortSignal.timeout(input.timeoutMs ?? 25_000),
-  });
+  const models =
+    config.provider === "groq"
+      ? [config.model, DEFAULT_GROQ_CHAT_MODEL, ...GROQ_CHAT_FALLBACK_MODELS].filter(
+          (m, i, arr) => arr.indexOf(m) === i
+        )
+      : [config.model];
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`${config.provider} API ${res.status}: ${body.slice(0, 240)}`);
+  let lastError = "";
+  for (const model of models) {
+    const result = await requestCompletion(config, model, input);
+    if (result.ok) {
+      return { content: result.content, provider: config.provider, model, label: config.label };
+    }
+    lastError = `${config.provider} API ${result.status} (${model}): ${result.body.slice(0, 240)}`;
+    if (!isModelUnavailable(result.status, result.body)) break;
+    console.warn("[chat] model unavailable, trying next free model:", lastError);
   }
-
-  const payload = (await res.json()) as {
-    choices?: Array<{ message?: { content?: string | null } }>;
-  };
-
-  const content = payload.choices?.[0]?.message?.content?.trim();
-  if (!content) {
-    throw new Error(`${config.provider} returned an empty response`);
-  }
-
-  return {
-    content,
-    provider: config.provider,
-    model: config.model,
-    label: config.label,
-  };
+  throw new Error(lastError || `${config.provider} request failed`);
 }
