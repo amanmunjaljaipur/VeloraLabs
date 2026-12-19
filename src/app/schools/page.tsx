@@ -96,7 +96,7 @@ const schoolFaqs = [
   {
     question: "Are these online live classes or in-school workshops?",
     answer:
-      "Both. Students can already join our live online AI Explorers program (8 days, ₹2,999). In-school workshops start in February 2027, with schools in Pune first, and we are taking enquiries from schools across India now.",
+      "Both. Students can already join our live online AI Explorers program (8 days, ₹2,999). In-school workshops start in February 2027, with schools in Pune first, and we are taking enquiries from schools in Pune, Ahmedabad, Jaipur and across India now.",
   },
   {
     question: "How do you keep students safe and protect their privacy?",
@@ -292,6 +292,32 @@ export default function SchoolsPage() {
             </div>
           </Card>
 
+
+          <div id="cities">
+            <h2 className="text-2xl font-semibold text-foreground">
+              AI classes in Pune, Ahmedabad and Jaipur
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+              Parents of Classes 6-12 students can read our city guides, try the free AI Basics
+              course, or book a free live online session (weekday mornings, 7-10 AM IST). Schools in
+              these cities can enquire about in-school AI literacy workshops from February 2027.
+              Parents: see our <Link href="/for-parents" className="text-teal hover:underline">guide for parents</Link>.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/ai-classes-pune">
+                <Button variant="secondary">AI classes in Pune</Button>
+              </Link>
+              <Link href="/ai-classes-ahmedabad">
+                <Button variant="secondary">AI classes in Ahmedabad</Button>
+              </Link>
+              <Link href="/ai-classes-jaipur">
+                <Button variant="secondary">AI classes in Jaipur</Button>
+              </Link>
+              <Link href="/for-parents">
+                <Button variant="secondary">For Parents</Button>
+              </Link>
+            </div>
+          </div>
 
           <div id="faq">
             <h2 className="text-2xl font-semibold text-foreground">

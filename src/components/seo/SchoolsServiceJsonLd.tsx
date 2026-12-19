@@ -25,6 +25,10 @@ export function SchoolsServiceJsonLd() {
     areaServed: [
       { "@type": "City", name: "Pune" },
       { "@type": "State", name: "Maharashtra" },
+      { "@type": "City", name: "Ahmedabad" },
+      { "@type": "State", name: "Gujarat" },
+      { "@type": "City", name: "Jaipur" },
+      { "@type": "State", name: "Rajasthan" },
       { "@type": "Country", name: "India" },
     ],
     audience: [

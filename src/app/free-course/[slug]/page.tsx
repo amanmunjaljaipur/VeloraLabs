@@ -2,6 +2,10 @@ import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { FreeCourseCta } from "@/components/free-course/FreeCourseCta";
 import { LessonVideo } from "@/components/free-course/LessonVideo";
+import {
+  FREE_COURSE_ENGLISH_PLAYLIST,
+  FREE_COURSE_HINDI_PLAYLIST,
+} from "@/lib/free-course/playlists";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -37,6 +41,8 @@ export async function generateMetadata({
   if (!lesson) return {};
   return createMetadata({
     title: lesson.metaTitle,
+    // T1 CTR fix: keep the study-smarter title within ~60 chars (no brand suffix).
+    absoluteTitle: lesson.slug === "study-smarter-with-ai",
     description: lesson.metaDescription,
     keywords: [...lesson.keywords, ...FREE_COURSE.keywords.slice(0, 2)],
     path: getLessonPath(lesson.slug),
@@ -102,6 +108,16 @@ export default async function FreeCourseLessonPage({
           </div>
 
           <LessonVideo youtubeId={youtubeId} title={lesson.title} />
+
+          <p className="-mt-8 flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-secondary">
+            <span>Full course on YouTube:</span>
+            <a href={FREE_COURSE_ENGLISH_PLAYLIST} target="_blank" rel="noopener noreferrer" className="text-teal hover:underline">
+              English playlist
+            </a>
+            <a href={FREE_COURSE_HINDI_PLAYLIST} target="_blank" rel="noopener noreferrer" className="text-teal hover:underline">
+              Hindi playlist
+            </a>
+          </p>
 
           <Card className="p-6">
             <h2 className="text-lg font-semibold text-foreground">By the end of this lesson you can</h2>

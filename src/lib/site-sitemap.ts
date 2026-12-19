@@ -248,6 +248,54 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/ai-classes-pune",
+    lastModified: "2026-12-19",
+    label: "AI Classes in Pune",
+    title: "AI Classes in Pune for Class 6–12 Students",
+    description:
+      "Live online AI classes for Pune school students in Classes 6–12, for parents - free course, free live demo, school workshops from Feb 2027.",
+    section: "programs",
+    inFooter: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    href: "/ai-classes-ahmedabad",
+    lastModified: "2026-12-19",
+    label: "AI Classes in Ahmedabad",
+    title: "AI Classes in Ahmedabad for Class 6–12 Students",
+    description:
+      "Live online AI classes for Ahmedabad school students in Classes 6–12, for parents - free course in Hindi and English, free live demo.",
+    section: "programs",
+    inFooter: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    href: "/ai-classes-jaipur",
+    lastModified: "2026-12-19",
+    label: "AI Classes in Jaipur",
+    title: "AI Classes in Jaipur for Class 6–12 Students",
+    description:
+      "Live online AI classes for Jaipur school students in Classes 6–12, for parents - free course in Hindi and English, free live demo.",
+    section: "programs",
+    inFooter: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    href: "/for-parents",
+    lastModified: "2026-12-19",
+    label: "For Parents",
+    title: "AI for Your Child: A Parent's Guide",
+    description:
+      "A parent's guide to AI for Classes 6–12: safety, homework honesty, school readiness, fees and a free live demo session.",
+    section: "learn",
+    inFooter: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/free-course",
     lastModified: "2026-12-13",
     label: "Free AI Course",
@@ -738,6 +786,9 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/programs",
     "/courses",
     "/schools",
+    "/ai-classes-pune",
+    "/ai-classes-ahmedabad",
+    "/ai-classes-jaipur",
     "/ai-for-students",
     "/ai-for-engineers",
     "/ai-for-pms",
@@ -748,6 +799,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
   ];
   const learnOrder = [
     "/free-course",
+    "/for-parents",
     "/library",
     "/blog",
     "/mental-models",
