@@ -47,7 +47,7 @@ export function getLlmConfig(): LlmConfig | null {
           ""
         ),
         model: process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
-        label: "Llama 3.3 70B (Groq free)",
+        label: "Verlin Assistant",
       }
     : null;
 
@@ -60,7 +60,7 @@ export function getLlmConfig(): LlmConfig | null {
           "https://generativelanguage.googleapis.com/v1beta/openai"
         ).replace(/\/$/, ""),
         model: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
-        label: "Gemini Flash (Google free)",
+        label: "Verlin Assistant",
       }
     : null;
 

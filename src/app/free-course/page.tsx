@@ -12,6 +12,13 @@ import {
   FREE_COURSE_PATH,
   getLessonPath,
 } from "@/lib/free-course/data";
+import {
+  CITY_PAGE_LINKS,
+  FREE_COURSE_ENGLISH_PLAYLIST,
+  FREE_COURSE_HINDI_PLAYLIST,
+  FREE_COURSE_LESSON_1_VIDEO_ID,
+} from "@/lib/free-course/playlists";
+import { LazyYouTube } from "@/components/free-course/LazyYouTube";
 import { createMetadata, SITE_ORIGIN } from "@/lib/seo";
 import { ArrowRight, BookOpenCheck, CheckCircle2, Clock, ListChecks } from "lucide-react";
 import Link from "next/link";
@@ -93,6 +100,46 @@ export default function FreeCoursePage() {
             </div>
           </div>
 
+          <div>
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="text-2xl font-semibold text-foreground">Watch the free course on YouTube</h2>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                Parents: this free course is a simple way to see how we teach before booking a live
+                session. All lessons are available in English, and there is also a Hindi playlist.
+                Live sessions can be in English or Hindi/Hinglish.
+              </p>
+            </div>
+            <div className="mt-6 grid items-start gap-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+              <LazyYouTube youtubeId={FREE_COURSE_LESSON_1_VIDEO_ID} title="Lesson 1: What Is AI? (Free AI Basics Course)" />
+              <div className="grid gap-4">
+                <Card className="p-5">
+                  <h3 className="font-semibold text-foreground">English playlist</h3>
+                  <p className="mt-1 text-sm text-text-secondary">All 8 lessons, in English.</p>
+                  <a
+                    href={FREE_COURSE_ENGLISH_PLAYLIST}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex text-sm font-medium text-teal hover:underline"
+                  >
+                    Watch the complete English playlist →
+                  </a>
+                </Card>
+                <Card className="p-5">
+                  <h3 className="font-semibold text-foreground">Hindi playlist · हिन्दी में भी</h3>
+                  <p className="mt-1 text-sm text-text-secondary">Also in Hindi, for families who prefer Hindi.</p>
+                  <a
+                    href={FREE_COURSE_HINDI_PLAYLIST}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex text-sm font-medium text-teal hover:underline"
+                  >
+                    Watch the Hindi playlist →
+                  </a>
+                </Card>
+              </div>
+            </div>
+          </div>
+
           <div className="grid gap-5 sm:grid-cols-3">
             {[
               { icon: Clock, title: "Short lessons", detail: FREE_COURSE.lessonMinutes },
@@ -166,6 +213,18 @@ export default function FreeCoursePage() {
           </div>
 
           <FreeCourseCta />
+
+          <p className="text-center text-sm text-text-secondary">
+            AI classes for families in{" "}
+            {CITY_PAGE_LINKS.map((c, i) => (
+              <span key={c.href}>
+                {i > 0 && " · "}
+                <Link href={c.href} className="text-teal hover:underline">{c.city}</Link>
+              </span>
+            ))}
+            {" · "}
+            <Link href="/for-parents" className="text-teal hover:underline">For Parents</Link>
+          </p>
 
           <div>
             <h2 className="text-2xl font-semibold text-foreground">Frequently asked questions</h2>

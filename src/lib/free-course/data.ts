@@ -78,7 +78,7 @@ export interface FreeCourseLesson {
 
 export const FREE_COURSE = {
   title: "AI Basics for Classes 6–10",
-  metaTitle: "Free AI Course for School Students in India (Classes 6–10)",
+  metaTitle: "Free AI Course for Students in English & Hindi (Classes 6–10)",
   metaDescription:
     "A free AI course for school students in India: 8 short lessons on how AI works, ChatGPT, prompting, fact-checking, safe use, a first vibe-coding project and studying smarter - with activities and quick checks.",
   keywords: [
@@ -1087,9 +1087,9 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
     number: 8,
     title: "Study Smarter with AI (Without Cheating)",
     shortTitle: "Study smarter with AI",
-    metaTitle: "How Students Can Use AI to Study Smarter - Without Cheating",
+    metaTitle: "Study Smarter with AI: Free Lesson for Class 6–12 Students",
     metaDescription:
-      "Use AI as a personal tutor, not an answer machine: quizzes, step-by-step explanations, hints and self-tests for school students. Free lesson for Classes 6–10.",
+      "Study smarter with AI, without cheating: use AI as a tutor for quizzes, step-by-step explanations and self-tests. Free lesson for Classes 6–12 students.",
     keywords: [
       "how to use AI to study for students",
       "AI tutor for school students India",

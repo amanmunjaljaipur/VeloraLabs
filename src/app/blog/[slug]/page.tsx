@@ -13,6 +13,15 @@ import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * CTR titles (reach backlog T1): these posts rank with impressions but few clicks.
+ * Used as the exact <title>; the visible H1 stays the post title.
+ */
+const SERP_TITLE_OVERRIDES: Record<string, string> = {
+  "ai-projects-for-students": "AI Projects for Students: 6 Easy Ideas for Classes 6–12",
+  "is-chatgpt-safe-for-students": "Is ChatGPT Safe for Students? A Parent's Guide",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -22,7 +31,8 @@ export async function generateMetadata({
   const scheduled = await getBlogPostBySlug(slug);
   if (scheduled?.status === "published") {
     return createMetadata({
-      title: `${scheduled.title} - Blog`,
+      title: SERP_TITLE_OVERRIDES[slug] ?? `${scheduled.title} - Blog`,
+      absoluteTitle: Boolean(SERP_TITLE_OVERRIDES[slug]),
       description: trimMetaDescription(scheduled.description),
       keywords: [...scheduled.tags, "Verlin Labs blog"],
       path: `/blog/${slug}`,
@@ -33,7 +43,8 @@ export async function generateMetadata({
   const item = getLibraryItem(slug);
   if (!item) return { title: "Not Found" };
   return createMetadata({
-    title: `${item.title} - Blog`,
+    title: SERP_TITLE_OVERRIDES[slug] ?? `${item.title} - Blog`,
+    absoluteTitle: Boolean(SERP_TITLE_OVERRIDES[slug]),
     description: trimMetaDescription(item.description),
     keywords: [...item.tags, "Verlin Labs blog"],
     path: `/blog/${slug}`,

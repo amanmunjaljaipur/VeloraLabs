@@ -178,7 +178,7 @@ const BASE_PAGE_SEO = {
     ],
   },
   schools: {
-    title: "AI Workshops for Schools (Classes 6-12) in India",
+    title: "School AI Workshops: Pune, Ahmedabad & Jaipur",
     description:
       "Live, safety-first AI workshops for school students in Classes 6-12 from Verlin Labs - mental models, supervised tool use, and a showcase. Enquire for your school.",
     keywords: [

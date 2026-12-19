@@ -30,7 +30,6 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
     menu,
     menuError,
     llmEnabled,
-    modelLabel,
     step,
     selectedCategory,
     flow,
@@ -136,9 +135,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                 <div>
                   <p className="text-sm font-semibold text-foreground">Verlin Assistant</p>
                   <p className="text-[11px] text-text-secondary">
-                    {llmEnabled
-                      ? `Powered by ${modelLabel ?? "free AI"} · ask or browse`
-                      : "Book, learn, or ask a question"}
+                    Book a session, explore courses, or ask anything
                   </p>
                 </div>
               </div>
