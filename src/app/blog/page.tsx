@@ -6,7 +6,7 @@ import {
   blogPostToLibraryItem,
   getPublishedBlogPosts,
 } from "@/lib/blog/store";
-import { getLibraryItems } from "@/lib/content";
+import { getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { formatContentDateTime } from "@/lib/utils";
 import Link from "next/link";
@@ -30,7 +30,10 @@ export default async function BlogPage() {
     bySlug.set(post.slug, { ...post, href: `/blog/${post.slug}` });
   }
 
-  const posts = Array.from(bySlug.values()).sort((a, b) =>
+  const posts = Array.from(bySlug.values())
+    // Schools-only: retired Engineers / PM posts are not sent to the public blog at all.
+    .filter((post) => !isLibraryItemHidden(post))
+    .sort((a, b) =>
     (b.updatedAt ?? b.publishedAt).localeCompare(a.updatedAt ?? a.publishedAt)
   );
 

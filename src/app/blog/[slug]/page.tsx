@@ -5,11 +5,11 @@ import { LibraryArticle } from "@/components/sections/LibraryArticle";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { Button } from "@/components/ui/Button";
 import { blogPostToLibraryItem, getBlogPostBySlug } from "@/lib/blog/store";
-import { getLibraryItem } from "@/lib/content";
+import { getLibraryItem, isLibraryItemHidden } from "@/lib/content";
 import { trimMetaDescription } from "@/lib/meta-description";
 import { createMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +70,9 @@ export default async function BlogArticlePage({
     : getLibraryItem(slug);
 
   if (!item) notFound();
+  // Retired Engineers / PM posts stay reachable by URL but redirect to the schools-only blog.
+  const audience = scheduled ? scheduled.audience : item.audience;
+  if (isLibraryItemHidden({ audience })) redirect("/blog");
 
   const breadcrumbs = [
     { label: "Home", href: "/" },

@@ -744,7 +744,7 @@
     {
       "id": "manual-mentalmodelforai-restored",
       "slug": "mentalmodelforai",
-      "title": "What Is a Mental Model for AI? A Simple Guide for Students, Engineers and PMs",
+      "title": "What Is a Mental Model for AI? A Simple Guide for Students and Parents",
       "description": "A mental model for AI is a simple picture of how AI tools work, so you know when to trust them. Here are four models, from map vs territory to RAG, with a two-minute check you can use today.",
       "summary": "A mental model for AI is a simple picture of how AI tools work, so you know when to trust them. Here are four models, from map vs territory to RAG, with a two-minute check you can use today.",
       "duration": "5 min",
@@ -764,7 +764,7 @@
       ],
       "sections": [
         {
-          "title": "What Is a Mental Model for AI? A Simple Guide for Students, Engineers and PMs",
+          "title": "What Is a Mental Model for AI? A Simple Guide for Students and Parents",
           "paragraphs": [
             "New AI tools launch every week. If you try to learn each one, you will always be behind. A better approach is to learn a few **mental models for AI**: simple pictures of how these systems work that stay useful no matter which tool you open next.",
             "This guide explains what a mental model for AI is, gives you four models we teach at Verlin Labs, and ends with a two-minute habit you can start today."
@@ -784,8 +784,8 @@
           ],
           "bullets": [
             "A **school student** who understands why chatbots can sound confident and still be wrong will write better projects, and won't copy a made-up fact into an assignment.",
-            "A **college engineer** who understands how retrieval works can design a better chatbot for a placement project than someone who only followed a tutorial.",
-            "A **product manager** who understands where AI is unreliable can write clearer requirements and set realistic expectations with stakeholders."
+            "A **parent** who understands how retrieval works can help their child check whether an AI answer came from a real source.",
+            "A **teacher** who understands where AI is unreliable can set clear rules for using AI in class and in homework."
           ]
         },
         {
@@ -831,12 +831,12 @@
         {
           "title": "How Verlin Labs teaches this",
           "paragraphs": [
-            "At Verlin Labs, every track starts with mental models before tools. Live online classes are taught by founder Aman Munjal, with tracks for [school students](/ai-for-students), [college engineers](/ai-for-engineers) and [product managers](/ai-for-pms).",
+            "At Verlin Labs, every class starts with mental models before tools. Live online classes for school students (Classes 6–12) are taught by founder Aman Munjal, and schools can also book [AI workshops](/schools).",
             "Want to see how it works first? Join a [free 2-hour session](/free-session) and try these models on real examples."
           ]
         }
       ],
-      "bodyMarkdown": "New AI tools launch every week. If you try to learn each one, you will always be behind. A better approach is to learn a few **mental models for AI**: simple pictures of how these systems work that stay useful no matter which tool you open next.\n\nThis guide explains what a mental model for AI is, gives you four models we teach at Verlin Labs, and ends with a two-minute habit you can start today.\n\n## What is a mental model?\n\nA mental model is a simplified explanation of how something works. You don't need to know how an engine is built to drive safely, but you do need a model: press the brake and the car slows down, wet roads mean longer stopping distances.\n\nA **mental model for AI** works the same way. It doesn't require maths or code. It gives you a picture good enough to predict when an AI tool will help, when it will fail, and how to check its work.\n\n## Why mental models beat tool tutorials\n\nTool tutorials expire. The buttons move, the model gets renamed, the pricing changes. Mental models last because they describe how the technology behaves underneath.\n\n- A **school student** who understands why chatbots can sound confident and still be wrong will write better projects, and won't copy a made-up fact into an assignment.\n- A **college engineer** who understands how retrieval works can design a better chatbot for a placement project than someone who only followed a tutorial.\n- A **product manager** who understands where AI is unreliable can write clearer requirements and set realistic expectations with stakeholders.\n\n## Four mental models for AI\n\n### 1. The map is not the territory\n\nAn AI answer is a map: a compressed summary of patterns in its training data. It is not the world itself. The map can be out of date, drawn for a different place, or simply wrong in a corner nobody checked.\n\n**How to use it:** before trusting an answer, ask \"where and when would this be true?\" Rules, prices, syllabi and software versions change. A fluent answer may describe last year's version.\n\n### 2. AI predicts, it doesn't look things up\n\nA language model generates text by predicting what is likely to come next. That's why it writes so smoothly, and also why it can produce a confident sentence that has no source behind it. This is often called a hallucination.\n\n**How to use it:** treat any specific fact, name, number or citation from a chatbot as a claim to verify, not as a result.\n\n### 3. RAG in one line: give the model the right page first\n\nRetrieval-augmented generation (RAG) means the system first finds relevant documents, then asks the model to answer using them. Think of it as an open-book exam instead of answering from memory.\n\n**How to use it:** when accuracy matters, give the AI the source yourself. Paste the circular, the documentation or the policy, and ask it to answer only from that text and quote the lines it used.\n\n### 4. The information pipeline: garbage in, garbage out\n\nEvery AI result passes through a pipeline: your question, the context you give, the model, and your review. A weak link anywhere weakens the output. A vague prompt with no context will get a generic answer however good the model is.\n\n**How to use it:** improve the step you control. Say who the answer is for, what format you want, and what to avoid.\n\n## A two-minute check you can use today\n\nWhenever an AI answer matters, run these three steps:\n\n1. **Locate it.** Ask where and when the answer would be true.\n2. **Source it.** Find one primary source, such as official documents, a textbook or the actual code. No source means the answer is still a draft.\n3. **Test it small.** Run the code snippet, try the prompt on an example you already know, or ask a teacher, senior or teammate to check one claim.\n\nIt sounds simple, and it is. That's the point. Habits like this transfer from one tool to the next.\n\n## How Verlin Labs teaches this\n\nAt Verlin Labs, every track starts with mental models before tools. Live online classes are taught by founder Aman Munjal, with tracks for [school students](/ai-for-students), [college engineers](/ai-for-engineers) and [product managers](/ai-for-pms).\n\nWant to see how it works first? Join a [free 2-hour session](/free-session) and try these models on real examples.\n",
+      "bodyMarkdown": "New AI tools launch every week. If you try to learn each one, you will always be behind. A better approach is to learn a few **mental models for AI**: simple pictures of how these systems work that stay useful no matter which tool you open next.\n\nThis guide explains what a mental model for AI is, gives you four models we teach at Verlin Labs, and ends with a two-minute habit you can start today.\n\n## What is a mental model?\n\nA mental model is a simplified explanation of how something works. You don't need to know how an engine is built to drive safely, but you do need a model: press the brake and the car slows down, wet roads mean longer stopping distances.\n\nA **mental model for AI** works the same way. It doesn't require maths or code. It gives you a picture good enough to predict when an AI tool will help, when it will fail, and how to check its work.\n\n## Why mental models beat tool tutorials\n\nTool tutorials expire. The buttons move, the model gets renamed, the pricing changes. Mental models last because they describe how the technology behaves underneath.\n\n- A **school student** who understands why chatbots can sound confident and still be wrong will write better projects, and won't copy a made-up fact into an assignment.\n- A **parent** who understands how retrieval works can help their child check whether an AI answer came from a real source.\n- A **teacher** who understands where AI is unreliable can set clear rules for using AI in class and in homework.\n\n## Four mental models for AI\n\n### 1. The map is not the territory\n\nAn AI answer is a map: a compressed summary of patterns in its training data. It is not the world itself. The map can be out of date, drawn for a different place, or simply wrong in a corner nobody checked.\n\n**How to use it:** before trusting an answer, ask \"where and when would this be true?\" Rules, prices, syllabi and software versions change. A fluent answer may describe last year's version.\n\n### 2. AI predicts, it doesn't look things up\n\nA language model generates text by predicting what is likely to come next. That's why it writes so smoothly, and also why it can produce a confident sentence that has no source behind it. This is often called a hallucination.\n\n**How to use it:** treat any specific fact, name, number or citation from a chatbot as a claim to verify, not as a result.\n\n### 3. RAG in one line: give the model the right page first\n\nRetrieval-augmented generation (RAG) means the system first finds relevant documents, then asks the model to answer using them. Think of it as an open-book exam instead of answering from memory.\n\n**How to use it:** when accuracy matters, give the AI the source yourself. Paste the circular, the documentation or the policy, and ask it to answer only from that text and quote the lines it used.\n\n### 4. The information pipeline: garbage in, garbage out\n\nEvery AI result passes through a pipeline: your question, the context you give, the model, and your review. A weak link anywhere weakens the output. A vague prompt with no context will get a generic answer however good the model is.\n\n**How to use it:** improve the step you control. Say who the answer is for, what format you want, and what to avoid.\n\n## A two-minute check you can use today\n\nWhenever an AI answer matters, run these three steps:\n\n1. **Locate it.** Ask where and when the answer would be true.\n2. **Source it.** Find one primary source, such as official documents, a textbook or the actual code. No source means the answer is still a draft.\n3. **Test it small.** Run the code snippet, try the prompt on an example you already know, or ask a teacher, senior or teammate to check one claim.\n\nIt sounds simple, and it is. That's the point. Habits like this transfer from one tool to the next.\n\n## How Verlin Labs teaches this\n\nAt Verlin Labs, every class starts with mental models before tools. Live online classes for school students (Classes 6–12) are taught by founder Aman Munjal, and schools can also book [AI workshops](/schools).\n\nWant to see how it works first? Join a [free 2-hour session](/free-session) and try these models on real examples.\n",
       "keyTakeaway": "",
       "relatedSlugs": [],
       "status": "published",
@@ -1077,7 +1077,7 @@
       "slug": "mental-models-a-clarity-first-guide",
       "title": "Mental Models: a clarity-first guide",
       "description": "A practical Verlin Labs guide on mental models — clarity-first AI learning without the hype.",
-      "summary": "Learn mental models with a simple structure you can reuse in school, engineering, or product work.",
+      "summary": "Learn mental models with a simple structure you can reuse in schoolwork, projects, and everyday life.",
       "duration": "5 min",
       "level": "Beginner",
       "audience": "all",
@@ -1097,18 +1097,18 @@
           "title": "Why this matters",
           "paragraphs": [
             "Mental Models is one of the ideas we return to often at Verlin Labs. Without a clear mental model, AI tools feel magical one day and frustrating the next.",
-            "This article keeps the explanation practical — so students, engineers, and product managers can apply it the same day."
+            "This article keeps the explanation practical — so school students, parents, and teachers can apply it the same day."
           ]
         },
         {
           "title": "The core idea",
           "paragraphs": [
-            "Write about one practical mental model for understanding or using AI (e.",
+            "A mental model is a simple picture in your head of how something works. For example, think of a chatbot as a very well-read friend who guesses the next word, not as a search engine that looks up facts. Once you hold that picture, AI stops feeling like magic.",
             "When you can name the pattern, you can choose better prompts, better tools, and better evaluation criteria."
           ],
           "bullets": [
             "Name the concept in plain language before using jargon.",
-            "Connect it to a real task you already do (homework, code review, PRD).",
+            "Connect it to a real task you already do (homework, a school project, a presentation).",
             "Define what success looks like — then check the AI output against that bar."
           ]
         },

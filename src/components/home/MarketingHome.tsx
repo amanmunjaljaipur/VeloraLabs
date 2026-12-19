@@ -189,11 +189,11 @@ export function MarketingHome() {
               subtitle="Eight short lessons with activities on how AI works, free to read any time. A good first step before the live session."
             />
           </div>
-          <p className="text-center">
+          <div className="text-center">
             <ButtonLink href="/free-course" variant="cta" size="lg">
               Start the free course
             </ButtonLink>
-          </p>
+          </div>
         </SectionShell>
       )}
 

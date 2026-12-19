@@ -316,7 +316,7 @@ const BASE_PAGE_SEO = {
   terms: {
     title: "Terms of Service - Verlin Labs Programs",
     description:
-      "Verlin Labs terms of service for website use, free AI sessions, and paid training programs for students, engineers, and product managers in India.",
+      "Verlin Labs terms of service for website use, free AI sessions, and paid AI programs for school students (Classes 6–12), parents and guardians, and school workshops in India.",
     keywords: ["Verlin Labs terms", "AI course terms India"],
   },
   privacy: {

@@ -21,7 +21,7 @@ We may require you to affirmatively accept updated terms before continuing to us
   section(
     "services",
     "2. Our services",
-    `Verlin Labs provides clarity-first learning for AI and technology, including free introductory sessions and paid programs for students, engineers, and product managers. Program structure, duration, pricing, and availability are described on our website and may change from time to time.
+    `Verlin Labs provides clarity-first learning for AI and technology, including free introductory sessions, paid live programs for school students (Classes 6–12) and their parents or guardians, and AI workshops for schools. Program structure, duration, pricing, and availability are described on our website and may change from time to time.
 
 Educational content is for learning purposes only. We do not guarantee employment, grades, certification by third parties, or specific business outcomes.`
   ),
@@ -226,7 +226,7 @@ const REFUND_SECTIONS: LegalSection[] = [
   section(
     "overview",
     "1. Overview",
-    `This Refund and Cancellation Policy explains how cancellations, rescheduling, and refunds work for Verlin Labs free sessions and paid learning programs (typically ₹2,999–₹25,000 depending on track and offer).
+    `This Refund and Cancellation Policy explains how cancellations, rescheduling, and refunds work for Verlin Labs free sessions and paid learning programs for school students (Classes 6–12), currently ₹2,999, and school workshops.
 
 By enrolling in a paid program, you agree to this policy in addition to our Terms of Service. Nothing here limits rights you may have under applicable consumer protection law in India.`
   ),
@@ -273,7 +273,7 @@ To request cancellation, email ${CONTACT} with your name, enrollment email, prog
 
 • One complimentary cohort transfer may be available if requested at least 7 days before your cohort start and subject to seat availability.
 • Additional transfers or late requests may incur an administrative fee or require re-enrollment at current list price.
-• Corporate and team workshops follow the schedule agreed in your statement of work or proposal.`
+• School workshops follow the schedule agreed in writing with the school.`
   ),
   section(
     "no-show",
@@ -290,11 +290,11 @@ Recorded replays (where offered) are a courtesy for enrolled learners and do not
 Unfounded chargebacks after substantial program delivery may result in suspension of platform access and recovery of costs as permitted by law.`
   ),
   section(
-    "corporate",
-    "9. Corporate and team workshops",
-    `Custom team programs are governed by the commercial terms in your proposal or invoice, including cancellation notice periods, rescheduling windows, and refund or credit terms for prepaid workshops.
+    "school-workshops",
+    "9. School workshops",
+    `Workshops delivered for a school are governed by the terms agreed in writing with that school, including cancellation notice periods, rescheduling windows, and refund or credit terms for prepaid workshops.
 
-For corporate inquiries, use our contact form (topic: Corporate / Team Program) or email ${CONTACT}.`
+For school workshop inquiries, use our contact form or email ${CONTACT}.`
   ),
   section(
     "changes",

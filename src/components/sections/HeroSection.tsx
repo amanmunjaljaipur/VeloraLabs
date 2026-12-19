@@ -122,7 +122,7 @@ export function HeroSection({ hero = HOME_HERO }: HeroSectionProps) {
             scrim="none"
             sharpText
             className="absolute inset-0 h-full min-h-0 w-full"
-            sizes="(min-width: 1024px) 50vw, 0px"
+            sizes="(min-width: 1024px) 50vw, 100vw"
           />
           {/* Thin blend only - do not haze video type */}
           <div
