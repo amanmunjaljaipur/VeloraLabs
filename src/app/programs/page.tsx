@@ -71,9 +71,8 @@ export default function ProgramsPage() {
             ? "Every path starts with clarity - from a free introductory session to the student course and workshops for schools."
             : "Every path starts with clarity - from a free introductory session to full learning tracks and team workshops."
         }
-        image="/images/hq-programs.jpg"
-        imageAlt="Programs path from free session to demo day"
-        video="/videos/programs.mp4"
+        image="/images/audience-students-hero-v3.jpg"
+        imageAlt="School students in Classes 6-12 learning AI together with friendly robots"
         compact
       />
 
@@ -92,8 +91,8 @@ export default function ProgramsPage() {
                   Free 2-hour introductory session
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                  Experience how we teach - live, structured, and tailored to your background.
-                  No payment required. The best way to decide which program fits you.
+                  Experience how we teach - live, structured, and pitched at your child's class.
+                  No payment required. The easiest way to see if Verlin Labs is right for your child.
                 </p>
               </div>
               <Link href="/free-session" className="shrink-0">

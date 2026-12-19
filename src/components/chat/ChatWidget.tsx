@@ -149,7 +149,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
               </button>
             </header>
 
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
+            <div ref={scrollRef} className={cn("min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3", flow && "hidden")}>
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -228,7 +228,15 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
               )}
             </div>
 
-            <div className="border-t border-border bg-card/80 px-3 py-3">
+            <div
+              className={cn(
+                "border-t border-border bg-card/80 px-3 py-3",
+                // Action flows (booking, school workshop) are taller than the panel on
+                // phones/tablets: let this section shrink and scroll so every field and
+                // the submit button stay reachable.
+                flow && "min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              )}
+            >
               {flow === "book" && <BookSessionFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
               {flow === "course" && <FreeCourseFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
               {flow === "school" && <SchoolWorkshopFlow onBack={closeFlow} onNavigate={() => setOpen(false)} />}
@@ -332,6 +340,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                 </div>
               )}
 
+              {!flow && (
               <form
                 className="flex items-center gap-2"
                 onSubmit={(e) => {
@@ -359,6 +368,7 @@ export function ChatWidget({ autoOpen = false }: { autoOpen?: boolean }) {
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </button>
               </form>
+              )}
             </div>
 
             <div className="flex items-center justify-between border-t border-border/60 px-4 py-1.5">

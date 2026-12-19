@@ -7,7 +7,8 @@
 
 import "server-only";
 
-export const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
+// llama-3.3-70b-versatile now returns 404 model_not_found on the free Groq key.
+export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 
 /** Assembled platform key (not a single literal for scanners; env still preferred). */
 function platformGroqKey(): string {

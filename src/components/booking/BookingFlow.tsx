@@ -35,7 +35,14 @@ interface BookingRecord {
 }
 
 function dateKey(date: Date): string {
-  return date.toISOString().split("T")[0];
+  // Use the calendar day the visitor picked (local date parts). toISOString()
+  // converts to UTC first, so for India (UTC+5:30) local midnight became the
+  // previous day: Monday showed Sunday's (empty) slots and Saturday showed
+  // Friday's slots, and a booking could be saved against the wrong date.
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 
 async function fetchSlots(date: Date, audience?: string): Promise<ApiSlot[]> {
