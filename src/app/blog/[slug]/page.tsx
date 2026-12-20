@@ -1,5 +1,6 @@
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { BlogRelatedAndCta } from "@/components/sections/BlogRelatedAndCta";
 import { CourseTrackLinks } from "@/components/sections/CourseTrackLinks";
 import { LibraryArticle } from "@/components/sections/LibraryArticle";
 import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
@@ -88,6 +89,7 @@ export default async function BlogArticlePage({
         <Breadcrumbs items={breadcrumbs} />
       </div>
       <LibraryArticle item={item} basePath="/blog" />
+      <BlogRelatedAndCta item={item} />
       <CourseTrackLinks className="section-y border-t border-border bg-muted/15" />
       <section className="py-12 text-center">
         <Link href="/blog">
