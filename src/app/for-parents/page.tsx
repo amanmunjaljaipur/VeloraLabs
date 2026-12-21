@@ -30,7 +30,7 @@ export const metadata = createMetadata({
     "AI course for Class 6 to 12",
   ],
   path: PATH,
-  image: "/images/audience-students-hero-v3.jpg",
+  generatedOgImage: true,
   absoluteTitle: true,
 });
 

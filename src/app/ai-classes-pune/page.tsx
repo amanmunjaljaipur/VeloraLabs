@@ -9,7 +9,7 @@ export const metadata = createMetadata({
   description: data.metaDescription,
   keywords: data.keywords,
   path: `/${data.slug}`,
-  image: "/images/audience-students-hero-v3.jpg",
+  generatedOgImage: true,
   absoluteTitle: true,
 });
 

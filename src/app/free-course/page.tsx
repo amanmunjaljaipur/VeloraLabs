@@ -28,7 +28,7 @@ export const metadata = createMetadata({
   description: FREE_COURSE.metaDescription,
   keywords: FREE_COURSE.keywords,
   path: FREE_COURSE_PATH,
-  image: "/images/audience-students-hero-v3.jpg",
+  generatedOgImage: true,
 });
 
 export default function FreeCoursePage() {

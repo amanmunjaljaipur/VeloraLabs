@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-export const metadata = staticPageMetadata("schools", "/schools");
+export const metadata = staticPageMetadata("schools", "/schools", undefined, true);
 
 /**
  * Content here is deliberately limited to what the public student program

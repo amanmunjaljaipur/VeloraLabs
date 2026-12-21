@@ -22,7 +22,7 @@ import {
 } from "@/lib/free-session-howto";
 import { staticPageMetadata } from "@/lib/page-metadata";
 
-export const metadata = staticPageMetadata("freeSession", "/free-session");
+export const metadata = staticPageMetadata("freeSession", "/free-session", undefined, true);
 
 export default function FreeSessionPage() {
   const freeSession = getFreeSession();

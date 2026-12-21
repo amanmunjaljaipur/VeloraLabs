@@ -626,7 +626,8 @@ export function courseTrackMetadata(slug: AudienceSlug, image: string) {
 export function staticPageMetadata(
   key: keyof typeof PAGE_SEO,
   path: string,
-  image?: string
+  image?: string,
+  generatedOgImage = false
 ) {
   const seo = PAGE_SEO[key];
   return createMetadata({
@@ -635,6 +636,7 @@ export function staticPageMetadata(
     keywords: seo.keywords,
     path,
     image,
+    generatedOgImage,
     noIndex: isKeyHidden(key),
   });
 }
