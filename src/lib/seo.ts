@@ -18,7 +18,13 @@ export function createMetadata({
   noIndex = false,
   type = "website",
   absoluteTitle = false,
+  generatedOgImage = false,
 }: {
+  /**
+   * T9: when true, omit openGraph.images / twitter.images so the route's
+   * file-based opengraph-image.tsx is used by Next.js instead.
+   */
+  generatedOgImage?: boolean;
   title: string;
   description: string;
   path?: string;
@@ -53,20 +59,24 @@ export function createMetadata({
       url: canonicalPath,
       siteName: SITE_NAME,
       locale: "en_IN",
-      images: [
+      ...(generatedOgImage
+        ? {}
+        : {
+            images: [
         {
           url: image,
           width: 1200,
           height: 630,
           alt: `${title} - ${SITE_NAME}`,
-        },
-      ],
+            },
+          ],
+          }),
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description: metaDescription,
-      images: [image],
+      ...(generatedOgImage ? {} : { images: [image] }),
     },
   };
 }
