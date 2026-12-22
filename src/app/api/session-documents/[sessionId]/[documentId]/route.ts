@@ -1,3 +1,4 @@
+import { isSessionMediaWriteBlockedError } from "@/lib/session-media";
 import { auth } from "@/auth";
 import {
   getSessionDocuments,
@@ -38,13 +39,16 @@ export async function PUT(
 
   try {
     const parsed = updateSchema.parse(await req.json());
-    const document = updateSessionDocument(sessionId, documentId, parsed, session.user.email ?? "admin");
+    const document = await updateSessionDocument(sessionId, documentId, parsed, session.user.email ?? "admin");
     if (!document) {
       return NextResponse.json({ error: "Document not found" }, { status: 404 });
     }
 
     return NextResponse.json({ success: true, document, documents: getSessionDocuments(sessionId) });
   } catch (error) {
+    if (isSessionMediaWriteBlockedError(error)) {
+      return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid document update" }, { status: 400 });
     }
@@ -67,7 +71,15 @@ export async function DELETE(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const removed = removeSessionDocument(sessionId, documentId);
+  let removed: boolean;
+  try {
+    removed = await removeSessionDocument(sessionId, documentId);
+  } catch (error) {
+    if (isSessionMediaWriteBlockedError(error)) {
+      return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+    }
+    throw error;
+  }
   if (!removed) {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }

@@ -1,3 +1,5 @@
+import { prepareSessionMedia } from "@/lib/session-media";
+import { isSessionMediaWriteBlockedError } from "@/lib/session-media";
 import { auth } from "@/auth";
 import {
   getSessionMeta,
@@ -36,6 +38,7 @@ export async function GET(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  await prepareSessionMedia();
   const video = getSessionVideo(sessionId);
   const isAdmin = isAdminRole(session.user.role);
 
@@ -90,7 +93,7 @@ export async function PUT(
       );
     }
 
-    const video = setSessionVideo(
+    const video = await setSessionVideo(
       sessionId,
       parsed.data.youtubeUrl,
       session.user.email ?? "admin"
@@ -119,6 +122,10 @@ export async function PUT(
       }
     }
 
+    if (isSessionMediaWriteBlockedError(error)) {
+      return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+    }
+
     return NextResponse.json(
       { error: "Could not save video link. Please try again." },
       { status: 500 }
@@ -141,7 +148,15 @@ export async function DELETE(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const removed = removeSessionVideo(sessionId);
+  let removed: boolean;
+  try {
+    removed = await removeSessionVideo(sessionId);
+  } catch (error) {
+    if (isSessionMediaWriteBlockedError(error)) {
+      return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+    }
+    throw error;
+  }
   if (!removed) {
     return NextResponse.json({ error: "Video not found" }, { status: 404 });
   }

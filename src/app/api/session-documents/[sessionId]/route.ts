@@ -1,3 +1,5 @@
+import { prepareSessionMedia } from "@/lib/session-media";
+import { isSessionMediaWriteBlockedError } from "@/lib/session-media";
 import { auth } from "@/auth";
 import {
   addSessionDocument,
@@ -41,6 +43,7 @@ export async function GET(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  await prepareSessionMedia();
   const documents = getSessionDocuments(sessionId, { learnersOnly: !isAdmin });
 
   return NextResponse.json({
@@ -67,7 +70,7 @@ export async function POST(
 
   try {
     const parsed = createSchema.parse(await req.json());
-    const document = addSessionDocument(
+    const document = await addSessionDocument(
       sessionId,
       {
         title: parsed.title,
@@ -82,6 +85,9 @@ export async function POST(
 
     return NextResponse.json({ success: true, document, documents: getSessionDocuments(sessionId) });
   } catch (error) {
+    if (isSessionMediaWriteBlockedError(error)) {
+      return NextResponse.json({ error: (error as Error).message }, { status: 503 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: "Title and document URL are required" }, { status: 400 });
     }

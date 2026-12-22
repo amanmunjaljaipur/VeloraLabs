@@ -1,3 +1,4 @@
+import { prepareSessionMedia } from "@/lib/session-media";
 import { auth } from "@/auth";
 import { AudienceCoursePage } from "@/components/sections/AudienceCoursePage";
 import { getCourseProgress } from "@/lib/course-progress";
@@ -29,6 +30,7 @@ export default async function MyCoursePage() {
     redirect("/courses");
   }
 
+  await prepareSessionMedia();
   const audience = getEnrolledLearnerAudience(session.user.email, session.user.role);
   if (!audience) {
     redirect("/courses");
