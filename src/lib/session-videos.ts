@@ -1,4 +1,9 @@
-import { readJsonFile, writeJsonFile } from "@/lib/data-store";
+import { readJsonFile } from "@/lib/data-store";
+import {
+  SESSION_VIDEOS_FILE,
+  prepareSessionMediaForWrite,
+  writeSessionMediaFile,
+} from "@/lib/session-media";
 import {
   getAllCourseTracks,
   getCourseTrack,
@@ -25,14 +30,14 @@ export interface SessionMeta {
 
 type SessionVideosConfig = Record<string, SessionVideoRecord>;
 
-const VIDEOS_FILE = "session-videos.json";
+const VIDEOS_FILE = SESSION_VIDEOS_FILE;
 
 function readVideosFile(): SessionVideosConfig {
   return readJsonFile<SessionVideosConfig>(VIDEOS_FILE, "{}");
 }
 
-function writeVideosFile(videos: SessionVideosConfig): void {
-  writeJsonFile(VIDEOS_FILE, videos, "{}");
+async function writeVideosFile(videos: SessionVideosConfig): Promise<void> {
+  await writeSessionMediaFile(VIDEOS_FILE, videos);
 }
 
 export function buildSessionId(audience: AudienceSlug, day: number): string {
@@ -97,11 +102,12 @@ export function getAllSessionVideos(): SessionVideosConfig {
   return readVideosFile();
 }
 
-export function setSessionVideo(
+export async function setSessionVideo(
   sessionId: string,
   youtubeUrl: string,
   updatedBy: string
-): SessionVideoRecord {
+): Promise<SessionVideoRecord> {
+  await prepareSessionMediaForWrite(VIDEOS_FILE);
   const youtubeId = extractYouTubeId(youtubeUrl);
   if (!youtubeId) {
     throw new Error("Invalid YouTube URL");
@@ -115,15 +121,16 @@ export function setSessionVideo(
     updatedBy,
   };
   videos[sessionId] = record;
-  writeVideosFile(videos);
+  await writeVideosFile(videos);
   return record;
 }
 
-export function removeSessionVideo(sessionId: string): boolean {
+export async function removeSessionVideo(sessionId: string): Promise<boolean> {
+  await prepareSessionMediaForWrite(VIDEOS_FILE);
   const videos = readVideosFile();
   if (!(sessionId in videos)) return false;
   delete videos[sessionId];
-  writeVideosFile(videos);
+  await writeVideosFile(videos);
   return true;
 }
 

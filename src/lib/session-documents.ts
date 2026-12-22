@@ -1,4 +1,9 @@
-import { readJsonFile, writeJsonFile } from "@/lib/data-store";
+import { readJsonFile } from "@/lib/data-store";
+import {
+  SESSION_DOCUMENTS_FILE,
+  prepareSessionMediaForWrite,
+  writeSessionMediaFile,
+} from "@/lib/session-media";
 import {
   buildGoogleDriveLearnerUrl,
   inferDocumentType,
@@ -22,7 +27,7 @@ export interface SessionDocumentRecord {
 
 type SessionDocumentsConfig = Record<string, SessionDocumentRecord[]>;
 
-const DOCUMENTS_FILE = "session-documents.json";
+const DOCUMENTS_FILE = SESSION_DOCUMENTS_FILE;
 
 interface LegacySessionDocumentRecord {
   title: string;
@@ -84,8 +89,8 @@ function readDocumentsFile(): SessionDocumentsConfig {
   return normalizeDocumentsConfig(raw);
 }
 
-function writeDocumentsFile(documents: SessionDocumentsConfig): void {
-  writeJsonFile(DOCUMENTS_FILE, documents, "{}");
+async function writeDocumentsFile(documents: SessionDocumentsConfig): Promise<void> {
+  await writeSessionMediaFile(DOCUMENTS_FILE, documents);
 }
 
 export function getSessionDocuments(
@@ -112,7 +117,7 @@ export function countSessionDocuments(sessionId: string): number {
   return getSessionDocuments(sessionId).length;
 }
 
-export function addSessionDocument(
+export async function addSessionDocument(
   sessionId: string,
   input: {
     title: string;
@@ -123,7 +128,8 @@ export function addSessionDocument(
     visibleToLearners?: boolean;
   },
   updatedBy: string
-): SessionDocumentRecord {
+): Promise<SessionDocumentRecord> {
+  await prepareSessionMediaForWrite(DOCUMENTS_FILE);
   const documents = readDocumentsFile();
   const adminUrl = input.adminUrl.trim();
   const learnerUrl = (input.learnerUrl?.trim() || buildGoogleDriveLearnerUrl(adminUrl)).trim();
@@ -143,11 +149,11 @@ export function addSessionDocument(
 
   const existing = documents[sessionId] ?? [];
   documents[sessionId] = [record, ...existing];
-  writeDocumentsFile(documents);
+  await writeDocumentsFile(documents);
   return record;
 }
 
-export function updateSessionDocument(
+export async function updateSessionDocument(
   sessionId: string,
   documentId: string,
   patch: Partial<
@@ -157,7 +163,8 @@ export function updateSessionDocument(
     >
   >,
   updatedBy: string
-): SessionDocumentRecord | null {
+): Promise<SessionDocumentRecord | null> {
+  await prepareSessionMediaForWrite(DOCUMENTS_FILE);
   const documents = readDocumentsFile();
   const records = documents[sessionId];
   if (!records) return null;
@@ -183,11 +190,12 @@ export function updateSessionDocument(
 
   records[index] = next;
   documents[sessionId] = records;
-  writeDocumentsFile(documents);
+  await writeDocumentsFile(documents);
   return next;
 }
 
-export function removeSessionDocument(sessionId: string, documentId: string): boolean {
+export async function removeSessionDocument(sessionId: string, documentId: string): Promise<boolean> {
+  await prepareSessionMediaForWrite(DOCUMENTS_FILE);
   const documents = readDocumentsFile();
   const records = documents[sessionId];
   if (!records) return false;
@@ -201,6 +209,6 @@ export function removeSessionDocument(sessionId: string, documentId: string): bo
     documents[sessionId] = next;
   }
 
-  writeDocumentsFile(documents);
+  await writeDocumentsFile(documents);
   return true;
 }

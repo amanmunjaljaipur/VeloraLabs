@@ -1,3 +1,4 @@
+import { prepareSessionMedia } from "@/lib/session-media";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { AudienceCoursePage } from "@/components/sections/AudienceCoursePage";
 import { CourseJsonLd } from "@/components/seo/CourseJsonLd";
@@ -31,6 +32,7 @@ export default async function CourseTrackPage({
   const audience = getAudience(slug);
   if (!audience) notFound();
 
+  await prepareSessionMedia();
   const course = getCourseTrack(slug as AudienceSlug);
   const breadcrumbs = [
     { label: "Home", href: "/" },

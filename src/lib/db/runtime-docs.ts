@@ -96,3 +96,31 @@ export async function deleteRuntimeDoc(filename: string): Promise<boolean> {
     return false;
   }
 }
+
+export type RuntimeDocRead =
+  | { status: "found"; content: string }
+  | { status: "missing" }
+  | { status: "error"; error: unknown };
+
+/**
+ * Like getRuntimeDoc, but tells a missing row apart from a failed read, so
+ * callers that merge with git content never mistake an outage for "no saved copy".
+ */
+export async function readRuntimeDoc(filename: string): Promise<RuntimeDocRead> {
+  if (!isDatabaseConfigured()) return { status: "missing" };
+  try {
+    await ensureRuntimeSchema();
+    const client = getSql();
+    if (!client) return { status: "error", error: new Error("No database client") };
+    const rows = await client`
+      SELECT content FROM runtime_docs WHERE filename = ${filename} LIMIT 1
+    `;
+    const row = rows[0] as { content?: string } | undefined;
+    return typeof row?.content === "string"
+      ? { status: "found", content: row.content }
+      : { status: "missing" };
+  } catch (error) {
+    console.error(`[db/runtime-docs] read failed for ${filename}:`, error);
+    return { status: "error", error };
+  }
+}

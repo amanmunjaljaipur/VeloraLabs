@@ -1,3 +1,4 @@
+import { prepareSessionMedia } from "@/lib/session-media";
 import { auth } from "@/auth";
 import { SessionDocumentsLearner } from "@/components/sessions/SessionDocumentsLearner";
 import { SessionResourcesAdmin } from "@/components/sessions/SessionResourcesAdmin";
@@ -46,6 +47,7 @@ export default async function SessionPage({
   const meta = getSessionMeta(sessionId);
   if (!meta) notFound();
 
+  await prepareSessionMedia();
   const authSession = await auth();
   const video = getSessionVideo(sessionId);
   const isAdmin = authSession?.user ? isAdminRole(authSession.user.role) : false;

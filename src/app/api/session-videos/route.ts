@@ -1,3 +1,4 @@
+import { prepareSessionMedia } from "@/lib/session-media";
 import { auth } from "@/auth";
 import { getAllCourseTracks, type AudienceSlug } from "@/lib/content";
 import { getAllSessionDocuments } from "@/lib/session-documents";
@@ -11,6 +12,7 @@ export async function GET() {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  await prepareSessionMedia();
   const videos = getAllSessionVideos();
   const documents = getAllSessionDocuments();
   const tracks = getAllCourseTracks();

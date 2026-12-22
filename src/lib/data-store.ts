@@ -2,7 +2,12 @@ import { get, list, put } from "@vercel/blob";
 import { after } from "next/server";
 import fs from "fs";
 import path from "path";
-import { getRuntimeDoc, putRuntimeDoc, putRuntimeDocIfMissing } from "@/lib/db/runtime-docs";
+import {
+  getRuntimeDoc,
+  putRuntimeDoc,
+  putRuntimeDocIfMissing,
+  readRuntimeDoc,
+} from "@/lib/db/runtime-docs";
 import {
   isDatabaseConfigured,
   resolveDurableBackend,
@@ -264,8 +269,19 @@ async function readBlobContent(pathname: string): Promise<string | null> {
   return new TextDecoder().decode(merged);
 }
 
+/**
+ * Session videos/documents are edited by admins but also committed to git
+ * (paid-course day uploads). On Vercel they start from the git copy instead of
+ * "{}", and src/lib/session-media.ts merges any durable copy on top.
+ */
+export const GIT_FALLBACK_RUNTIME_FILES = new Set([
+  "session-videos.json",
+  "session-documents.json",
+]);
+
 function shouldSeedFromGit(filename: string): boolean {
   if (!isVercelRuntime()) return true;
+  if (GIT_FALLBACK_RUNTIME_FILES.has(filename)) return true;
   return !RUNTIME_DATA_FILES.has(filename);
 }
 
@@ -575,4 +591,59 @@ export function writeTextFile(filename: string, content: string, defaultContent 
   if (isVercelRuntime() || isDatabaseConfigured()) {
     void persistDurableJson(filename, content, false);
   }
+}
+export type DurableJsonSnapshot =
+  | { status: "found"; content: string }
+  | { status: "missing" }
+  | { status: "no-backend" }
+  | { status: "error"; error: unknown };
+
+/**
+ * Read the durable copy of a JSON file without touching the local /tmp copy.
+ * Unlike hydrateFileFromDurable, a failed read is reported as "error" instead
+ * of looking like "missing". Postgres first; Blob only when Postgres is not
+ * configured (same policy as hydration).
+ */
+export async function readDurableJsonSnapshot(filename: string): Promise<DurableJsonSnapshot> {
+  if (!isVercelRuntime()) return { status: "no-backend" };
+
+  if (isDatabaseConfigured()) {
+    const result = await readRuntimeDoc(filename);
+    if (result.status === "found") return result;
+    if (result.status === "error") return result;
+    if (!(isBlobEnabled() && process.env.BLOB_MIGRATE_FROM === "1")) {
+      return { status: "missing" };
+    }
+  } else if (!isBlobEnabled()) {
+    return { status: "no-backend" };
+  }
+
+  try {
+    const content = await readBlobContent(blobKey(filename));
+    return content ? { status: "found", content } : { status: "missing" };
+  } catch (error) {
+    const message = error instanceof Error ? error.name + " " + error.message : String(error);
+    if (/not.?found/i.test(message)) return { status: "missing" };
+    return { status: "error", error };
+  }
+}
+
+/** Overwrite the local runtime copy of a file (used by the session media merge). */
+export function writeRuntimeFileRaw(filename: string, content: string): void {
+  ensureRuntimeDir();
+  fs.writeFileSync(getRuntimePath(filename), content, "utf8");
+}
+
+/** Read the git-tracked content/ copy of a file, or null when absent. */
+export function readGitContentFile(filename: string): string | null {
+  const seedPath = path.join(CONTENT_DIR, filename);
+  try {
+    return fs.existsSync(seedPath) ? fs.readFileSync(seedPath, "utf8") : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isVercelRuntimeEnv(): boolean {
+  return isVercelRuntime();
 }
