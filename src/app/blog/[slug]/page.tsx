@@ -37,7 +37,8 @@ export async function generateMetadata({
       description: trimMetaDescription(scheduled.description),
       keywords: [...scheduled.tags, "Verlin Labs blog"],
       path: `/blog/${slug}`,
-      image: scheduled.image,
+      // T10: use the per-post opengraph-image.tsx title card instead of the cover image.
+      generatedOgImage: true,
       type: "article",
     });
   }
@@ -49,7 +50,8 @@ export async function generateMetadata({
     description: trimMetaDescription(item.description),
     keywords: [...item.tags, "Verlin Labs blog"],
     path: `/blog/${slug}`,
-    image: item.image,
+    // T10: use the per-post opengraph-image.tsx title card instead of the cover image.
+    generatedOgImage: true,
     type: "article",
   });
 }
