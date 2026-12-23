@@ -1,5 +1,6 @@
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { BlogBottomExtras, BlogTopExtras, ProjectsLessonLink, PROJECTS_SPLIT_HEADING } from "@/components/sections/BlogSeoExtras";
 import { BlogRelatedAndCta } from "@/components/sections/BlogRelatedAndCta";
 import { CourseTrackLinks } from "@/components/sections/CourseTrackLinks";
 import { LibraryArticle } from "@/components/sections/LibraryArticle";
@@ -90,7 +91,19 @@ export default async function BlogArticlePage({
       <div className="container-verlin border-b border-border/80 bg-hero-mesh py-4">
         <Breadcrumbs items={breadcrumbs} />
       </div>
-      <LibraryArticle item={item} basePath="/blog" />
+      <LibraryArticle
+        item={item}
+        basePath="/blog"
+        afterSummary={<BlogTopExtras slug={slug} />}
+        afterBody={
+          <BlogBottomExtras
+            slug={slug}
+            bodyText={`${item.bodyMarkdown ?? ""} ${JSON.stringify(item.sections ?? [])}`}
+          />
+        }
+        splitBeforeHeading={slug === "ai-projects-for-students" ? PROJECTS_SPLIT_HEADING : undefined}
+        splitInsert={slug === "ai-projects-for-students" ? <ProjectsLessonLink /> : undefined}
+      />
       <BlogRelatedAndCta item={item} />
       <CourseTrackLinks className="section-y border-t border-border bg-muted/15" />
       <section className="py-12 text-center">

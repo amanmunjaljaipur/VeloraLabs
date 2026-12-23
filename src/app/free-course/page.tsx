@@ -22,6 +22,7 @@ import { LazyYouTube } from "@/components/free-course/LazyYouTube";
 import { createMetadata, SITE_ORIGIN } from "@/lib/seo";
 import { ArrowRight, BookOpenCheck, CheckCircle2, Clock, ListChecks } from "lucide-react";
 import Link from "next/link";
+import { RecentParentGuides } from "@/components/sections/RecentParentGuides";
 
 export const metadata = createMetadata({
   title: FREE_COURSE.metaTitle,
@@ -225,6 +226,8 @@ export default function FreeCoursePage() {
             {" · "}
             <Link href="/for-parents" className="text-teal hover:underline">For Parents</Link>
           </p>
+
+          <RecentParentGuides marker="t30-free-course" heading="Guides for parents and students" />
 
           <div>
             <h2 className="text-2xl font-semibold text-foreground">Frequently asked questions</h2>

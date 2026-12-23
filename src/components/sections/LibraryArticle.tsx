@@ -59,9 +59,31 @@ interface LibraryArticleProps {
    * Must match the live page URL exactly, or share links (LinkedIn, X, etc.)
    * will point to a 404 and break link previews. */
   basePath?: "/library" | "/blog";
+  /** VL-40: optional block rendered right after the summary (near the top of the post). */
+  afterSummary?: ReactNode;
+  /** VL-40: optional block rendered after the article body. */
+  afterBody?: ReactNode;
+  /**
+   * VL-40: when set and the Markdown body contains this heading line, the body is split
+   * there and `splitInsert` is rendered between the two parts.
+   */
+  splitBeforeHeading?: string;
+  splitInsert?: ReactNode;
 }
 
-export function LibraryArticle({ item, basePath = "/library" }: LibraryArticleProps) {
+export function LibraryArticle({
+  item,
+  basePath = "/library",
+  afterSummary,
+  afterBody,
+  splitBeforeHeading,
+  splitInsert,
+}: LibraryArticleProps) {
+  const markdown = item.bodyMarkdown?.trim() ?? "";
+  const splitIndex =
+    splitBeforeHeading && markdown
+      ? markdown.search(new RegExp(`^${splitBeforeHeading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "m"))
+      : -1;
   const shareUrl = `${basePath}/${item.slug}`;
   return (
     <article>
@@ -105,6 +127,8 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
 
         <p className="mt-6 text-lg leading-relaxed text-text-secondary">{item.summary}</p>
 
+        {afterSummary}
+
         <ShareButtons url={shareUrl} title={item.title} className="mt-6" />
 
         <AuthorByline />
@@ -121,10 +145,19 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
           ))}
         </div>
 
-        {item.bodyMarkdown?.trim() ? (
+        {markdown ? (
+          splitIndex > 0 ? (
+            <div className="mt-12">
+              <BlogMarkdown markdown={markdown.slice(0, splitIndex)} />
+              {splitInsert}
+              <BlogMarkdown markdown={markdown.slice(splitIndex)} />
+            </div>
+          ) : (
           <div className="mt-12">
-            <BlogMarkdown markdown={item.bodyMarkdown} />
+            <BlogMarkdown markdown={markdown} />
+            {splitInsert}
           </div>
+          )
         ) : (
         <div className="mt-12 space-y-12">
           {item.sections.map((section) => (
@@ -197,6 +230,8 @@ export function LibraryArticle({ item, basePath = "/library" }: LibraryArticlePr
           ))}
         </div>
         )}
+
+        {afterBody}
 
         {item.keyTakeaway?.trim() ? (
         <Card className="mt-12 border-teal/30 bg-gradient-to-br from-teal/10 to-transparent">

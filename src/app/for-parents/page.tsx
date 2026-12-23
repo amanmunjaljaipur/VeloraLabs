@@ -14,6 +14,7 @@ import {
 import { createMetadata, SITE_ORIGIN } from "@/lib/seo";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { RecentParentGuides } from "@/components/sections/RecentParentGuides";
 
 const PATH = "/for-parents";
 const linkClass = "text-teal hover:underline";
@@ -226,6 +227,8 @@ export default function ForParentsPage() {
               </p>
             </Card>
           </div>
+
+          <RecentParentGuides marker="t30-for-parents" />
 
           <div>
             <h2 className="text-2xl font-semibold text-foreground">AI classes near you</h2>
