@@ -296,6 +296,17 @@ export default function SchoolsPage() {
             </p>
           </div>
 
+          <div data-vl40="t11-t12-school-links" className="grid gap-4 sm:grid-cols-2">
+            <Link href="/schools/cbse-ct-ai-mapping" className="rounded-xl border border-border p-5 hover:border-accent-teal">
+              <span className="font-semibold text-foreground">For teachers: CBSE CT&amp;AI Classes 6–8 mapping</span>
+              <span className="mt-1 block text-sm text-text-secondary">A free, printable one-page mapping of workshop modules to CBSE CT&amp;AI goals.</span>
+            </Link>
+            <Link href="/schools/workshop-outline" className="rounded-xl border border-border p-5 hover:border-accent-teal">
+              <span className="font-semibold text-foreground">For principals: AI workshop outline</span>
+              <span className="mt-1 block text-sm text-text-secondary">A free, printable one-page outline of workshop modules and formats.</span>
+            </Link>
+          </div>
+
           <Card className="border-accent-teal/20 bg-accent-teal/5 p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">

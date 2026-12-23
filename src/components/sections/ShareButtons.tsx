@@ -156,15 +156,18 @@ export function ShareButtons({ url, title, className }: ShareButtonsProps) {
         >
           <XIcon className="h-4 w-4" />
         </button>
-        <button
-          type="button"
-          onClick={() => openPopup(links.whatsapp)}
+        {/* T17: a real link so WhatsApp sharing works without JavaScript popups and on phones. */}
+        <a
+          href={links.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Share on WhatsApp"
           title="Share on WhatsApp"
+          data-share="whatsapp"
           className={ICON_BTN}
         >
           <WhatsAppIcon className="h-4 w-4" />
-        </button>
+        </a>
         <button
           type="button"
           onClick={() => void copyLink("Link copied - paste it into your Instagram bio or story")}

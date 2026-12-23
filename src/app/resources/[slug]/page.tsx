@@ -117,6 +117,11 @@ export default async function ResourceDownloadPage({
             </Button>
           </Link>
         </div>
+        {isChecklist ? (
+          <div data-vl40="t17-checklist-share-top" className="mt-5 flex justify-center print:hidden">
+            <ShareButtons url={`/resources/${CHECKLIST_SLUG}`} title={title} className="items-center" />
+          </div>
+        ) : null}
       </PageHeader>
       {isChecklist ? (
         <p
