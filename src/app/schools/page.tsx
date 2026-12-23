@@ -307,6 +307,14 @@ export default function SchoolsPage() {
             </Link>
           </div>
 
+          <p data-vl41="schools-safeguarding" className="text-sm text-text-secondary">
+            Student safety and privacy: read how we handle{" "}
+            <Link href="/safeguarding" className="text-teal hover:underline">
+              safeguarding and children&apos;s data
+            </Link>
+            .
+          </p>
+
           <Card className="border-accent-teal/20 bg-accent-teal/5 p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">

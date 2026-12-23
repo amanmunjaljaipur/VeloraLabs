@@ -15,6 +15,7 @@ import { createMetadata, SITE_ORIGIN } from "@/lib/seo";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { RecentParentGuides } from "@/components/sections/RecentParentGuides";
+import { WeeklyParentProgressUpdates } from "@/components/sections/WeeklyParentProgressUpdates";
 
 const PATH = "/for-parents";
 const linkClass = "text-teal hover:underline";
@@ -226,6 +227,26 @@ export default function ForParentsPage() {
                 to go through with your child at home.
               </p>
             </Card>
+          </div>
+
+          <WeeklyParentProgressUpdates />
+
+          <div data-vl41="parent-resources">
+            <h2 className="text-2xl font-semibold text-foreground">More guides for parents</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <Link href="/for-parents/how-to-choose-an-ai-class" className="rounded-xl border border-border p-5 hover:border-accent-teal">
+                <span className="font-semibold text-foreground">How to choose an AI class for your child</span>
+                <span className="mt-1 block text-sm text-text-secondary">
+                  A simple checklist to compare any AI class: age fit, live or recorded, safety, projects and trying a free session first.
+                </span>
+              </Link>
+              <Link href="/safeguarding" className="rounded-xl border border-border p-5 hover:border-accent-teal">
+                <span className="font-semibold text-foreground">Safeguarding and children&apos;s data</span>
+                <span className="mt-1 block text-sm text-text-secondary">
+                  How we keep students safe in live online classes and look after their personal information.
+                </span>
+              </Link>
+            </div>
           </div>
 
           <RecentParentGuides marker="t30-for-parents" />
