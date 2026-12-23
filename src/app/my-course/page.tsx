@@ -1,3 +1,4 @@
+import { ParentEmailForm } from "@/components/parent-updates/ParentEmailForm";
 import { prepareSessionMedia } from "@/lib/session-media";
 import { auth } from "@/auth";
 import { AudienceCoursePage } from "@/components/sections/AudienceCoursePage";
@@ -54,6 +55,7 @@ export default async function MyCoursePage() {
   );
 
   return (
+    <>
     <AudienceCoursePage
       slug={audience}
       course={course}
@@ -63,5 +65,7 @@ export default async function MyCoursePage() {
       accessibleDays={accessibleDays}
       variant="my-course"
     />
+    {audience === "students" && <ParentEmailForm />}
+    </>
   );
 }

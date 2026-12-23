@@ -42,7 +42,7 @@ export function WeeklyParentProgressUpdates({ className = "" }: { className?: st
           </h2>
           <p className="mt-3 leading-relaxed text-text-secondary">
             While your child is in the 8-day live online AI Explorers course, parents receive a short
-            progress update each week. It helps you follow what your child is learning and gives you an
+            progress update each week, sent by email on Sunday evening. It helps you follow what your child is learning and gives you an
             easy way to talk about it at home. Questions about an update can always go to{" "}
             <a href="mailto:contact@verlinlabs.com" className="text-teal hover:underline">
               contact@verlinlabs.com
