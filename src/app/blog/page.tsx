@@ -10,6 +10,8 @@ import { getLibraryItems, isLibraryItemHidden } from "@/lib/content";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { formatContentDateTime } from "@/lib/utils";
 import Link from "next/link";
+import { RecentParentGuides } from "@/components/sections/RecentParentGuides";
+import { Button } from "@/components/ui/Button";
 
 export const dynamic = "force-dynamic";
 
@@ -73,6 +75,28 @@ export default async function BlogPage() {
       </div>
 
       <BlogClient posts={posts} />
+
+      {/* T30: prominent crawlable link to the free course hub + links to recent posts. */}
+      <div className="container-verlin pb-12 md:pb-16">
+        <div
+          data-vl40="t30-blog-free-course"
+          className="mb-8 flex flex-col gap-4 rounded-2xl border border-accent-teal/30 bg-accent-teal/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div>
+            <p className="text-lg font-semibold text-foreground">New to AI? Start with our free course</p>
+            <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+              Eight short lessons for Classes 6–12 students, in English and Hindi, with activities and quick checks.
+              Parents are welcome to learn along.
+            </p>
+          </div>
+          <Link href="/free-course" className="w-full shrink-0 sm:w-auto">
+            <Button variant="cta" size="lg" className="w-full sm:w-auto">
+              Explore the Free AI Basics Course
+            </Button>
+          </Link>
+        </div>
+        <RecentParentGuides marker="t30-blog" />
+      </div>
     </>
   );
 }
