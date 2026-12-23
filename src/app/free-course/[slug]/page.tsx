@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { buildFaqPageJsonLd } from "@/lib/faq-schema";
 import {
   FREE_COURSE,
   FREE_COURSE_LESSONS,
@@ -18,14 +19,39 @@ import {
   getFreeCourseLesson,
   getLessonPath,
   getLessonYouTubeId,
+  FREE_SESSION_BOOKING_HREF,
 } from "@/lib/free-course/data";
 import { createMetadata, SITE_ORIGIN } from "@/lib/seo";
-import { ArrowLeft, ArrowRight, Lightbulb, Pencil } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lightbulb, Pencil, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const dynamicParams = false;
+
+/** T28: parent-facing FAQ for the study-smarter lesson only. Shown on the page and as FAQPage JSON-LD. */
+const STUDY_SMARTER_FAQ = [
+  {
+    question: "Can students use AI to study without cheating?",
+    answer:
+      "Yes. It depends on how the AI is used. Asking AI to quiz you, explain a topic step by step or give a hint, and then doing the work yourself, is studying. Copying an AI-written answer and handing it in as your own is cheating. Always follow your school's rules on AI first.",
+  },
+  {
+    question: "Is AI safe for homework?",
+    answer:
+      "AI can be a helpful homework partner when students follow a few habits: never share personal details such as full name, school, phone number or address; check facts against the textbook or class notes; and keep a parent or teacher involved, especially for younger students. Our parent guide and safety checklist explain this in more detail.",
+  },
+  {
+    question: "How can my child use AI to revise for exams?",
+    answer:
+      "Ask the AI to quiz them one question at a time, explain tricky ideas in simple words, or give hints instead of answers. Afterwards, they close the screen and try a similar question on their own. If they can explain the topic to a parent or sibling, they have really understood it.",
+  },
+  {
+    question: "How can parents help their child study with AI?",
+    answer:
+      "Sit with your child for a short session now and then, ask what the AI told them, and ask them to explain it back in their own words. Agree on simple rules together, such as using AI to learn and not to copy. A free live session with a Verlin Labs trainer is a good way to see these habits in action.",
+  },
+];
 
 export function generateStaticParams() {
   return FREE_COURSE_LESSONS.map((lesson) => ({ slug: lesson.slug }));
@@ -118,6 +144,37 @@ export default async function FreeCourseLessonPage({
               Hindi playlist
             </a>
           </p>
+
+          {lesson.slug === "study-smarter-with-ai" ? (
+            <aside
+              aria-labelledby="parent-tip-heading"
+              data-t28="parent-tip"
+              className="rounded-xl border border-accent-teal/30 bg-accent-teal/5 p-5 sm:p-6"
+            >
+              <div className="flex items-center gap-2 text-accent-teal">
+                <Users className="h-5 w-5" aria-hidden />
+                <h2 id="parent-tip-heading" className="text-sm font-semibold uppercase tracking-wider">
+                  Parent tip
+                </h2>
+              </div>
+              <p className="mt-2 leading-relaxed text-foreground">
+                Worried your child might use AI to copy homework? This lesson shows students how to use AI as a
+                tutor: to quiz themselves, get simple explanations and take hints, while doing the thinking
+                themselves. In our free 2-hour live session, a trainer shows these habits step by step, and
+                parents are welcome to see how it works.
+              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href={FREE_SESSION_BOOKING_HREF} data-t28="parent-tip-cta" className="w-full sm:w-auto">
+                  <Button size="lg" variant="cta" className="w-full sm:w-auto">
+                    Book the free 2-hour session
+                  </Button>
+                </Link>
+                <Link href={FREE_COURSE_PATH} className="text-sm font-medium text-teal hover:underline">
+                  See all 8 free AI lessons
+                </Link>
+              </div>
+            </aside>
+          ) : null}
 
           <Card className="p-6">
             <h2 className="text-lg font-semibold text-foreground">By the end of this lesson you can</h2>
@@ -230,6 +287,41 @@ export default async function FreeCourseLessonPage({
               ))}
             </div>
           </div>
+
+          {lesson.slug === "study-smarter-with-ai" ? (
+            <div data-t28="faq">
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(buildFaqPageJsonLd(STUDY_SMARTER_FAQ, path, SITE_ORIGIN)),
+                }}
+              />
+              <h2 className="text-2xl font-semibold text-foreground">Questions parents and students ask</h2>
+              <div className="mt-5 space-y-4">
+                {STUDY_SMARTER_FAQ.map((item) => (
+                  <div key={item.question} className="rounded-xl border border-border bg-muted/20 px-5 py-4">
+                    <h3 className="font-medium text-foreground">{item.question}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">{item.answer}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 rounded-xl border border-border p-5">
+                <p className="text-sm font-semibold text-foreground">More for parents</p>
+                <ul className="mt-2 space-y-1.5 text-sm">
+                  <li>
+                    <Link href="/blog/is-chatgpt-safe-for-students" className="text-teal hover:underline">
+                      Is ChatGPT safe for students? A parent&apos;s guide
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/resources/ai-safety-checklist-for-parents" className="text-teal hover:underline">
+                      AI safety checklist for parents
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          ) : null}
 
           <nav aria-label="Lesson navigation" className="flex flex-col gap-3 sm:flex-row sm:justify-between">
             {previous ? (
