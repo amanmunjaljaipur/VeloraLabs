@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { ShareButtons } from "@/components/sections/ShareButtons";
 import { buildFaqPageJsonLd } from "@/lib/faq-schema";
 import {
   FREE_COURSE,
@@ -127,6 +128,10 @@ export default async function FreeCourseLessonPage({
 
       <section className="section-y">
         <div className="container-verlin !max-w-3xl space-y-12">
+          <div data-vl40="t17-lesson-share-top" className="print:hidden">
+            <ShareButtons url={path} title={`Lesson ${lesson.number}: ${lesson.title} | Verlin Labs Free AI Course`} />
+          </div>
+
           <div className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
             <Badge variant="outline">{lesson.minutes} min read</Badge>
             <Badge variant="outline">{lesson.activity.minutes} min activity</Badge>
@@ -322,6 +327,15 @@ export default async function FreeCourseLessonPage({
               </div>
             </div>
           ) : null}
+
+          <div data-vl40="t17-lesson-share-bottom" className="border-t border-border pt-8 print:hidden">
+            <p className="text-sm text-text-secondary">Found this lesson useful? Share it with parents or students.</p>
+            <ShareButtons
+              url={path}
+              title={`Lesson ${lesson.number}: ${lesson.title} | Verlin Labs Free AI Course`}
+              className="mt-3"
+            />
+          </div>
 
           <nav aria-label="Lesson navigation" className="flex flex-col gap-3 sm:flex-row sm:justify-between">
             {previous ? (
