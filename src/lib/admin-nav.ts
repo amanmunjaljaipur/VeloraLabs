@@ -90,6 +90,12 @@ export const ADMIN_MENU_LINKS: AdminNavLink[] = [
     group: "Bookings & People",
   },
   {
+    label: "Parent Updates",
+    href: "/admin/parent-updates",
+    description: "Parent emails, weekly progress update previews, test send and log",
+    group: "Bookings & People",
+  },
+  {
     label: "Session Videos",
     href: "/admin/sessions",
     description: "Manage recordings and learner comments",

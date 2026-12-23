@@ -32,6 +32,8 @@ export const BLOB_PREFIX = "verlin-labs/data/";
 export const RUNTIME_DATA_FILES = new Set([
   "video-progress.json",
   "course-progress.json",
+  /** Parent emails for weekly parent progress updates + send log - personal data, never git-seeded */
+  "parent-weekly-updates.json",
   "session-documents.json",
   "session-videos.json",
   "video-comments.json",
