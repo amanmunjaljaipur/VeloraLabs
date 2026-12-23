@@ -316,6 +316,16 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/for-parents/how-to-choose-an-ai-class",
+    lastModified: "2026-12-23",
+    label: "How to Choose an AI Class",
+    title: "How to Choose an AI Class for Your Child",
+    description: "A neutral checklist for parents of Classes 6-12 students choosing an AI class.",
+    section: "learn",
+    priority: 0.7,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/free-course",
     lastModified: "2026-12-13",
     label: "Free AI Course",
@@ -509,6 +519,17 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Privacy Policy",
     title: "Privacy Policy",
     description: "How Verlin Labs collects, uses, and protects your personal information.",
+    section: "legal",
+    inFooter: true,
+    priority: 0.3,
+    changeFrequency: "yearly",
+  },
+  {
+    href: "/safeguarding",
+    lastModified: "2026-12-23",
+    label: "Safeguarding",
+    title: "Safeguarding and Children's Data",
+    description: "How Verlin Labs keeps students safe and handles children's personal data.",
     section: "legal",
     inFooter: true,
     priority: 0.3,
@@ -828,7 +849,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/newsletter/archive",
   ];
   const companyOrder = ["/about", "/testimonials", "/faq", "/contact"];
-  const legalOrder = ["/terms", "/privacy", "/refund-policy", "/sitemap"];
+  const legalOrder = ["/terms", "/privacy", "/safeguarding", "/refund-policy", "/sitemap"];
 
   const orderBySection: Record<SitemapSectionId, string[]> = {
     programs: programsOrder,
@@ -865,7 +886,7 @@ export function buildSitemapSections(): SitemapSection[] {
           : id === "company"
             ? ["/about", "/testimonials", "/faq", "/contact"]
             : id === "legal"
-              ? ["/terms", "/privacy", "/refund-policy"]
+              ? ["/terms", "/privacy", "/safeguarding", "/refund-policy"]
               : [];
 
     const pageMap = new Map(sectionPages.map((page) => [page.href, page]));

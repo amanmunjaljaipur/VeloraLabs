@@ -14,6 +14,7 @@ import {
   StudentCourseParentGuide,
   STUDENT_COURSE_PARENT_FAQS,
 } from "@/components/sections/StudentCourseParentGuide";
+import { WeeklyParentProgressUpdates } from "@/components/sections/WeeklyParentProgressUpdates";
 import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
 
 const audienceImages: Record<AudienceSlug, string> = {
@@ -158,6 +159,11 @@ export function AudienceCoursePage({
         <>
           <FaqPageJsonLd items={STUDENT_COURSE_PARENT_FAQS} path="/courses/students" />
           <StudentCourseParentGuide />
+          <div className="border-t border-border/80 py-14 md:py-20">
+            <div className="mx-auto max-w-7xl px-4 md:px-8">
+              <WeeklyParentProgressUpdates />
+            </div>
+          </div>
         </>
       )}
 
