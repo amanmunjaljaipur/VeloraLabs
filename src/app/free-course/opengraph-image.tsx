@@ -8,6 +8,6 @@ export default function Image() {
   return renderOgCard({
     eyebrow: "Free course",
     headline: "Free AI Course for School Students",
-    subtitle: "8 short lessons on AI basics, safe use and studying smarter · Classes 6–10 · English & Hindi",
+    subtitle: "8 short lessons on AI basics, safe use and studying smarter · Classes 6–12 · English & Hindi",
   });
 }

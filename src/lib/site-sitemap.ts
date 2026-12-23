@@ -299,7 +299,7 @@ const STATIC_PAGES: SitemapPage[] = [
     href: "/free-course",
     lastModified: "2026-12-13",
     label: "Free AI Course",
-    title: "Free AI Course for School Students (Classes 6-10)",
+    title: "Free AI Course for School Students (Classes 6-12)",
     description:
       "Eight short, free lessons on how AI works - mental models, activities and quick checks for school students in India.",
     section: "learn",

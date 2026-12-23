@@ -10,6 +10,11 @@ import { buildSessionId, getAllSessionVideos } from "@/lib/session-videos";
 import { CheckCircle2 } from "lucide-react";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import Link from "next/link";
+import {
+  StudentCourseParentGuide,
+  STUDENT_COURSE_PARENT_FAQS,
+} from "@/components/sections/StudentCourseParentGuide";
+import { FaqPageJsonLd } from "@/components/seo/FaqPageJsonLd";
 
 const audienceImages: Record<AudienceSlug, string> = {
   students: "/images/audience-students-illustration-v2.jpg",
@@ -148,6 +153,13 @@ export function AudienceCoursePage({
           />
         </div>
       </section>
+
+      {slug === "students" && !isEnrolled && !isMyCourse && (
+        <>
+          <FaqPageJsonLd items={STUDENT_COURSE_PARENT_FAQS} path="/courses/students" />
+          <StudentCourseParentGuide />
+        </>
+      )}
 
       {!isEnrolled && (
         <section id="enroll" className="py-16 md:py-24 bg-muted/30 scroll-mt-20">

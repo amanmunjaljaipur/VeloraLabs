@@ -46,7 +46,7 @@ export default function FreeCoursePage() {
     url: `${SITE_ORIGIN}${FREE_COURSE_PATH}`,
     inLanguage: "en-IN",
     isAccessibleForFree: true,
-    educationalLevel: "Classes 6-10",
+    educationalLevel: "Classes 6-12",
     provider: {
       "@type": "EducationalOrganization",
       name: "Verlin Labs",
@@ -73,7 +73,7 @@ export default function FreeCoursePage() {
       <PageHeader
         breadcrumbs={breadcrumbs}
         eyebrow="Free course"
-        title="Free AI Course for School Students: AI Basics for Classes 6–10"
+        title="Free AI Course for School Students: AI Basics for Classes 6–12"
         subtitle={FREE_COURSE.subtitle}
         image="/images/audience-students-hero-v3.jpg"
         imageAlt="Three Indian school students in uniform learning AI together on a laptop, surrounded by friendly AI icons"

@@ -1,6 +1,7 @@
 import { EnrolledLearnerRedirect } from "@/components/free-session/EnrolledLearnerRedirect";
 import { FreeSessionBenefits } from "@/components/sections/FreeSessionBenefits";
 import { FreeSessionHero } from "@/components/sections/FreeSessionHero";
+import { FreeSessionParentBox } from "@/components/sections/FreeSessionParentBox";
 import { SessionAgenda } from "@/components/sections/SessionAgenda";
 import { AudienceCard } from "@/components/sections/AudienceCard";
 import { TestimonialCard } from "@/components/sections/TestimonialCard";
@@ -67,6 +68,8 @@ export default function FreeSessionPage() {
       <div id="book">
         <FreeSessionBooking />
       </div>
+
+      <FreeSessionParentBox />
 
       <FreeSessionBenefits benefits={freeSession.benefits} />
 
