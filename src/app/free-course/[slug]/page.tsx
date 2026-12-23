@@ -105,7 +105,7 @@ export default async function FreeCourseLessonPage({
     inLanguage: "en-IN",
     isAccessibleForFree: true,
     learningResourceType: "Lesson",
-    educationalLevel: "Classes 6-10",
+    educationalLevel: "Classes 6-12",
     teaches: lesson.objectives,
     timeRequired: `PT${lesson.minutes + lesson.activity.minutes}M`,
     position: lesson.number,

@@ -1,5 +1,5 @@
 /**
- * FREE COURSE DATA - the single place to edit the "AI Basics for Classes 6-10" mini course.
+ * FREE COURSE DATA - the single place to edit the "AI Basics for Classes 6-12" mini course.
  *
  * 1. To add a YouTube video to a lesson: paste its URL into FREE_COURSE_VIDEO_URLS below
  *    (any youtube.com/watch, youtu.be, /shorts or /embed link works). Leave "" to show
@@ -77,14 +77,14 @@ export interface FreeCourseLesson {
 }
 
 export const FREE_COURSE = {
-  title: "AI Basics for Classes 6–10",
-  metaTitle: "Free AI Course for Students in English & Hindi (Classes 6–10)",
+  title: "AI Basics for Classes 6–12",
+  metaTitle: "Free AI Course for Students in English & Hindi (Classes 6–12)",
   metaDescription:
     "A free AI course for school students in India: 8 short lessons on how AI works, ChatGPT, prompting, fact-checking, safe use, a first vibe-coding project and studying smarter - with activities and quick checks.",
   keywords: [
     "free AI course for school students India",
     "AI classes for kids online",
-    "AI for Class 6 to 10",
+    "AI for Class 6 to 12",
     "learn AI for kids free",
     "AI basics for students",
     "how does ChatGPT work for kids",
@@ -93,7 +93,7 @@ export const FREE_COURSE = {
   ],
   subtitle:
     "Eight short, plain-language lessons that explain how AI really works - with simple mental models, a hands-on activity in every lesson, and no coding knowledge needed.",
-  audience: "Students in Classes 6–10 (about ages 11–16), parents and teachers",
+  audience: "Students in Classes 6–12, parents and teachers",
   lessonMinutes: "5–7 minute read per lesson, plus a 10–15 minute activity",
   faqs: [
     {
@@ -104,7 +104,7 @@ export const FREE_COURSE = {
     {
       question: "Which classes is it for?",
       answer:
-        "It is written for students in Classes 6–10, roughly ages 11–16. Younger students can follow along with a parent or teacher, and older students can use it as a clear starting point before going deeper.",
+        "It is written for students in Classes 6–12. Younger students can follow along with a parent or teacher, and students in Classes 11–12 can use it as a clear starting point too.",
     },
     {
       question: "Do students need to know coding or maths?",
@@ -135,7 +135,7 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
     number: 1,
     title: "What AI Really Is: A Pattern-Finding Machine",
     shortTitle: "What AI really is",
-    metaTitle: "What Is AI? A Simple Explanation for Class 6–10 Students",
+    metaTitle: "What Is AI? A Simple Explanation for Class 6–12 Students",
     metaDescription:
       "What is AI, really? A plain-language lesson for school students: AI is a pattern-finding machine, not a thinking brain. Free activity and quick-check questions.",
     keywords: [
@@ -802,7 +802,7 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
     shortTitle: "Safe and honest AI use",
     metaTitle: "AI Safety for Students: Using AI Honestly for School Work",
     metaDescription:
-      "How can school students use AI safely and honestly? Privacy rules, a Think-Ask-Check-Tell habit, and a mini project to finish the free course. Free for Classes 6–10.",
+      "How can school students use AI safely and honestly? Privacy rules, a Think-Ask-Check-Tell habit, and a mini project to finish the free course. Free for Classes 6–12.",
     keywords: [
       "AI safety for school students",
       "using ChatGPT for homework honestly",
@@ -944,7 +944,7 @@ export const FREE_COURSE_LESSONS: FreeCourseLesson[] = [
     shortTitle: "Your first vibe-coding project",
     metaTitle: "Vibe Coding for Kids: Build a Mini App with Plain-English Prompts",
     metaDescription:
-      "What is vibe coding? School students learn to describe a small app in plain English, test it and improve it - no code to memorise. Free lesson for Classes 6–10.",
+      "What is vibe coding? School students learn to describe a small app in plain English, test it and improve it - no code to memorise. Free lesson for Classes 6–12.",
     keywords: [
       "vibe coding for kids",
       "build an app with AI for students",

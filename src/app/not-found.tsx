@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const links = [
   { href: "/schools", label: "AI for schools", detail: "Workshops and programs for Classes 6-12." },
   { href: "/ai-for-students", label: "AI for students", detail: "How students learn AI with Verlin Labs." },
-  { href: "/free-course", label: "Free AI basics course", detail: "Short lessons for Classes 6-10." },
+  { href: "/free-course", label: "Free AI basics course", detail: "Short lessons for Classes 6-12." },
   { href: "/blog", label: "Blog", detail: "Practical articles about learning AI." },
 ];
 

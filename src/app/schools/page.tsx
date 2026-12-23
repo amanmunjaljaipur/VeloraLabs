@@ -195,6 +195,38 @@ export default function SchoolsPage() {
           </div>
 
           <div>
+            <h2 className="text-2xl font-semibold text-foreground">How a school can get started</h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              Three simple steps, with no commitment until your school decides.
+            </p>
+            <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[
+                {
+                  title: "See the teaching first",
+                  detail:
+                    "Share our free AI Basics course with students and parents, or join a free 2-hour live intro session to see how we teach.",
+                },
+                {
+                  title: "Tell us about your school",
+                  detail:
+                    "Send the classes, the number of students and what you would like students to learn. We reply with format options, usually within 24-48 hours on weekdays.",
+                },
+                {
+                  title: "Plan the workshop together",
+                  detail:
+                    "Workshop length and depth are agreed with your school to fit its classes and timetable. Teachers are welcome to join the sessions and the mini project showcase.",
+                },
+              ].map((step, i) => (
+                <li key={step.title} className="rounded-xl border border-border bg-muted/30 p-5">
+                  <p className="text-sm font-semibold text-accent-teal">Step {i + 1}</p>
+                  <h3 className="mt-1 font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-text-secondary">{step.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
             <h2 className="text-2xl font-semibold text-foreground">What students cover</h2>
             <p className="mt-2 text-sm text-text-secondary">
               Based on our public 8-day AI Explorers program for Classes 6-12. Workshop length
@@ -362,7 +394,7 @@ export default function SchoolsPage() {
           <p className="text-center text-sm text-text-secondary">
             Want students to try it first? Share our{" "}
             <Link href="/free-course" className="text-teal hover:underline">
-              free AI Basics course for Classes 6-10
+              free AI Basics course for Classes 6-12
             </Link>
             , eight short lessons with activities. Or prefer to experience the teaching live? Students and parents can join a{" "}
             <Link href="/free-session" className="text-teal hover:underline">

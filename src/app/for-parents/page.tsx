@@ -77,7 +77,7 @@ const faqs = [
   {
     question: "What age is Verlin Labs for?",
     answer:
-      "School students in Classes 6–12, from CBSE, ICSE and State Board schools, and their parents. The free AI Basics course is written for Classes 6–10 and is a good start for older students too.",
+      "School students in Classes 6–12, from CBSE, ICSE and State Board schools, and their parents. The free AI Basics course is written for Classes 6–12.",
   },
   {
     question: "Does my child need coding experience?",
