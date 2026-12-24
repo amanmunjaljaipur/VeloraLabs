@@ -29,15 +29,52 @@ function listConfiguredProviders(): ProviderSpec[] {
     process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim() ||
     process.env.GOOGLE_AI_API_KEY?.trim();
   if (geminiKey) {
-    providers.push({
-      name: "gemini",
-      apiKey: geminiKey,
-      baseUrl: (
-        process.env.GEMINI_BASE_URL?.trim() ||
-        "https://generativelanguage.googleapis.com/v1beta/openai"
-      ).replace(/\/$/, ""),
-      model: process.env.GEMINI_STUDIO_MODEL?.trim() || process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
-    });
+    const geminiBase = (
+      process.env.GEMINI_BASE_URL?.trim() ||
+      "https://generativelanguage.googleapis.com/v1beta/openai"
+    ).replace(/\/$/, "");
+    const geminiModels = Array.from(
+      new Set(
+        [
+          process.env.GEMINI_STUDIO_MODEL?.trim(),
+          "gemini-2.5-flash",
+          "gemini-3.8-flash",
+          "gemini-2.5-pro",
+        ].filter((m): m is string => Boolean(m))
+      )
+    );
+    for (const model of geminiModels) {
+      providers.push({
+        name: "gemini",
+        apiKey: geminiKey,
+        baseUrl: geminiBase,
+        model,
+      });
+    }
+  }
+
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  if (groqKey) {
+    const groqBase = (
+      process.env.GROQ_BASE_URL?.trim() || "https://api.groq.com/openai/v1"
+    ).replace(/\/$/, "");
+    const groqModels = Array.from(
+      new Set(
+        [
+          process.env.GROQ_STUDIO_MODEL?.trim(),
+          "openai/gpt-oss-120b",
+          "llama-3.1-8b-instant",
+        ].filter((m): m is string => Boolean(m))
+      )
+    );
+    for (const model of groqModels) {
+      providers.push({
+        name: "groq",
+        apiKey: groqKey,
+        baseUrl: groqBase,
+        model,
+      });
+    }
   }
 
   const xaiKey = process.env.XAI_API_KEY?.trim();
@@ -47,16 +84,6 @@ function listConfiguredProviders(): ProviderSpec[] {
       apiKey: xaiKey,
       baseUrl: (process.env.XAI_BASE_URL?.trim() || "https://api.x.ai/v1").replace(/\/$/, ""),
       model: process.env.XAI_STUDIO_MODEL?.trim() || process.env.XAI_MODEL?.trim() || "grok-3-mini",
-    });
-  }
-
-  const groqKey = process.env.GROQ_API_KEY?.trim();
-  if (groqKey) {
-    providers.push({
-      name: "groq",
-      apiKey: groqKey,
-      baseUrl: (process.env.GROQ_BASE_URL?.trim() || "https://api.groq.com/openai/v1").replace(/\/$/, ""),
-      model: process.env.GROQ_STUDIO_MODEL?.trim() || process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile",
     });
   }
 
