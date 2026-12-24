@@ -92,15 +92,29 @@ export function KidStudioClient({
   const [savedProjects, setSavedProjects] = useState<KidStudioProjectSummary[]>([]);
   const [loadingProjects, setLoadingProjects] = useState<boolean>(false);
 
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  // Signature of the chat content last seen; null until the first effect run.
+  const lastChatSignatureRef = useRef<string | null>(null);
 
   const activeLevelObj = useMemo(
     () => STUDIO_LEVELS.find((l) => l.id === selectedLevel) ?? STUDIO_LEVELS[0],
     [selectedLevel]
   );
 
+  // Keep the latest chat message in view by scrolling only the chat panel's own
+  // scroll container. Never call scrollIntoView here: it scrolls the whole page
+  // and made /kid-studio jump down on load. Skip the initial mount so the page
+  // always opens at the top; only scroll after new messages or while building.
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const signature = `${messages.length}:${messages[messages.length - 1]?.id ?? ""}:${isGenerating ? 1 : 0}`;
+    if (lastChatSignatureRef.current === null || lastChatSignatureRef.current === signature) {
+      lastChatSignatureRef.current = signature;
+      return;
+    }
+    lastChatSignatureRef.current = signature;
+    const container = chatScrollRef.current;
+    if (!container) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
   }, [messages, isGenerating]);
 
   async function refreshSavedProjects() {
@@ -705,7 +719,7 @@ export function KidStudioClient({
             )}
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div ref={chatScrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -758,7 +772,6 @@ export function KidStudioClient({
                 <span>Building your app step by step...</span>
               </div>
             )}
-            <div ref={chatEndRef} />
           </div>
 
           <form
