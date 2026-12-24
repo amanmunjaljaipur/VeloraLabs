@@ -6,7 +6,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/api/", "/my-course", "/sessions/"],
+      disallow: [
+        "/admin/",
+        "/api/",
+        "/my-course",
+        "/sessions/",
+        "/kid-studio",
+        "/kid-studio/",
+        "/kid-studio/p/",
+      ],
     },
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
