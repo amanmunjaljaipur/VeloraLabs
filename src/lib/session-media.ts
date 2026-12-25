@@ -14,9 +14,11 @@ import {
  *     (paid-course day uploads are committed there).
  *  2. The durable copy (Postgres, or Blob when no database) written by admin edits.
  *
- * The durable copy wins for any session it contains; sessions that exist only in
- * git are kept. So an empty durable copy ("{}") never hides the committed days,
- * and a session that exists only in the durable copy is never dropped.
+ * Per session id, the newer entry wins, compared by updatedAt: the durable copy
+ * wins when it is newer than or as new as the git entry, and the git entry wins
+ * when it was committed later than the saved copy. Sessions that exist only in
+ * git or only in the durable copy are kept, so an empty durable copy ("{}")
+ * never hides the committed days.
  *
  * Call prepareSessionMedia() before any read, and prepareSessionMediaForWrite()
  * before any admin change. Writes persist the merged result and are refused when
@@ -60,6 +62,37 @@ function parseObject(raw: string | null): JsonObject | null {
   }
 }
 
+function entryUpdatedAt(value: unknown): number {
+  const times: number[] = [];
+  const push = (item: unknown) => {
+    if (item && typeof item === "object" && !Array.isArray(item)) {
+      const raw = (item as { updatedAt?: unknown }).updatedAt;
+      const t = typeof raw === "string" ? Date.parse(raw) : NaN;
+      if (Number.isFinite(t)) times.push(t);
+    }
+  };
+  if (Array.isArray(value)) value.forEach(push);
+  else push(value);
+  return times.length ? Math.max(...times) : 0;
+}
+
+/**
+ * Merge git and durable session media per session id.
+ * Durable wins ties and wins when its updatedAt is newer (admin edits stay).
+ * A git entry committed with a newer updatedAt replaces an older saved copy of
+ * that same session only. Other sessions are untouched.
+ */
+export function mergeNewestPerSession(git: JsonObject, durable: JsonObject): JsonObject {
+  const merged: JsonObject = { ...git, ...durable };
+  for (const [sessionId, gitValue] of Object.entries(git)) {
+    if (!(sessionId in durable)) continue;
+    if (entryUpdatedAt(gitValue) > entryUpdatedAt(durable[sessionId])) {
+      merged[sessionId] = gitValue;
+    }
+  }
+  return merged;
+}
+
 function readGitObject(filename: string): JsonObject {
   return parseObject(readGitContentFile(filename)) ?? {};
 }
@@ -88,7 +121,10 @@ async function refreshFile(filename: string): Promise<void> {
       return;
     }
     state.durableUnreadable = false;
-    writeRuntimeFileRaw(filename, `${JSON.stringify({ ...git, ...durable }, null, 2)}\n`);
+    writeRuntimeFileRaw(
+      filename,
+      `${JSON.stringify(mergeNewestPerSession(git, durable), null, 2)}\n`
+    );
     return;
   }
 

@@ -8,12 +8,14 @@ import { FileText, Plus, Sparkles, Video } from "lucide-react";
 import { useState } from "react";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { SessionDocumentEmbed } from "./SessionDocumentEmbed";
+import { SessionDriveVideo } from "./SessionDriveVideo";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 interface SessionResourcesAdminProps {
   sessionId: string;
   initialVideoUrl: string;
   videoId?: string;
+  driveFileId?: string;
   initialDocuments: SessionDocumentRecord[];
   title: string;
 }
@@ -58,6 +60,7 @@ export function SessionResourcesAdmin({
   sessionId,
   initialVideoUrl,
   videoId,
+  driveFileId,
   initialDocuments,
   title,
 }: SessionResourcesAdminProps) {
@@ -261,7 +264,7 @@ export function SessionResourcesAdmin({
           <Button type="submit" loading={savingVideo}>
             Save video link
           </Button>
-          {currentVideoId && (
+          {(currentVideoId || driveFileId) && (
             <Button type="button" variant="secondary" loading={removingVideo} onClick={handleRemoveVideo}>
               Remove video
             </Button>
@@ -269,12 +272,17 @@ export function SessionResourcesAdmin({
         </div>
       </form>
 
-      {currentVideoId && (
+      {currentVideoId ? (
         <div>
           <p className="mb-3 text-sm font-medium text-text-secondary">Video preview</p>
           <YouTubeEmbed videoId={currentVideoId} title={title} />
         </div>
-      )}
+      ) : driveFileId ? (
+        <div>
+          <p className="mb-3 text-sm font-medium text-text-secondary">Video preview (Google Drive)</p>
+          <SessionDriveVideo driveFileId={driveFileId} title={title} />
+        </div>
+      ) : null}
 
       <div className="rounded-2xl border border-border bg-muted/40 p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">

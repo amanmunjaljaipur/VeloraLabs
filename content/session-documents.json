@@ -24,5 +24,83 @@
       "updatedAt": "2026-12-22T09:48:35.889Z",
       "updatedBy": "contact@verlinlabs.com"
     }
+  ],
+  "students-day-3": [
+    {
+      "id": "77384de7-9a32-4eb1-821d-cdfc29aa3c60",
+      "title": "Verlin_Labs_Paid_Course_Day3_ChatGPT_and_AI_Assistants_Safely",
+      "adminUrl": "https://drive.google.com/file/d/1Sy_m5wqjRHgvYZZ6wES_YyLEQkcDbdfs/view",
+      "learnerUrl": "https://drive.google.com/file/d/1Sy_m5wqjRHgvYZZ6wES_YyLEQkcDbdfs/view",
+      "type": "pdf",
+      "summary": "Day 3 slide deck: ChatGPT & AI Assistants - Safely. How to use AI assistants responsibly for homework help, curiosity, and creativity, with clear do's and don'ts.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "students-day-4": [
+    {
+      "id": "4ca28efa-55f8-47ec-b272-3143516f1252",
+      "title": "Verlin_Labs_Paid_Course_Day4_Mental_Models_for_Learning_Tech",
+      "adminUrl": "https://drive.google.com/file/d/12t-pUGImpvOL3uUYf6OFE6shYcF9-WTX/view",
+      "learnerUrl": "https://drive.google.com/file/d/12t-pUGImpvOL3uUYf6OFE6shYcF9-WTX/view",
+      "type": "pdf",
+      "summary": "Day 4 slide deck: Mental Models for Learning Tech. Clarity-first frameworks so any new technology feels understandable instead of overwhelming.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "students-day-5": [
+    {
+      "id": "5c039479-2175-4a0c-a91e-a94d94b3b985",
+      "title": "Verlin_Labs_Paid_Course_Day5_Prompting_Like_a_Pro_Beginner",
+      "adminUrl": "https://drive.google.com/file/d/1JzWADQ1Z7xKi-zkS4x5mrejGwzkg0RKD/view",
+      "learnerUrl": "https://drive.google.com/file/d/1JzWADQ1Z7xKi-zkS4x5mrejGwzkg0RKD/view",
+      "type": "pdf",
+      "summary": "Day 5 slide deck: Prompting Like a Pro (Beginner). Practice writing prompts that get helpful, accurate responses for school projects and curiosity.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "students-day-6": [
+    {
+      "id": "3e6f55b7-caf7-4dea-9406-15d10452e398",
+      "title": "Verlin_Labs_Paid_Course_Day6_Fun_with_AI_Tools",
+      "adminUrl": "https://drive.google.com/file/d/1ftdrBi-q0V2A68G0sx3OpGYopOImzTZ3/view",
+      "learnerUrl": "https://drive.google.com/file/d/1ftdrBi-q0V2A68G0sx3OpGYopOImzTZ3/view",
+      "type": "pdf",
+      "summary": "Day 6 slide deck: Fun with AI Tools. Age-appropriate AI tools for learning, creativity, and problem-solving in a guided hands-on session.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "students-day-7": [
+    {
+      "id": "8ac161a7-f5b8-45e4-a902-5c09bae1d57c",
+      "title": "Verlin_Labs_Paid_Course_Day7_Mini_Project_Solve_a_Real_Problem",
+      "adminUrl": "https://drive.google.com/file/d/1fVOKAePb8EadPGw2cL0j4dCew67OY7PY/view",
+      "learnerUrl": "https://drive.google.com/file/d/1fVOKAePb8EadPGw2cL0j4dCew67OY7PY/view",
+      "type": "pdf",
+      "summary": "Day 7 slide deck: Mini Project - Solve a Real Problem. Pick a problem you care about and use AI and mental models to explore solutions.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "students-day-8": [
+    {
+      "id": "92dee2a2-ee24-4011-85d5-ba1ef0ee16d1",
+      "title": "Verlin_Labs_Paid_Course_Day8_Showcase_and_Next_Steps",
+      "adminUrl": "https://drive.google.com/file/d/1lS0j049o_MutqTlt-2Q2Yd4qq10D118Q/view",
+      "learnerUrl": "https://drive.google.com/file/d/1lS0j049o_MutqTlt-2Q2Yd4qq10D118Q/view",
+      "type": "pdf",
+      "summary": "Day 8 slide deck: Showcase & Next Steps. Present your project, celebrate what you have learned, and see next steps for continuing your tech journey.",
+      "visibleToLearners": true,
+      "updatedAt": "2026-12-25T14:29:21.974Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
   ]
 }
