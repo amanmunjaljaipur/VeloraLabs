@@ -240,6 +240,12 @@ export default function ForParentsPage() {
                   A simple checklist to compare any AI class: age fit, live or recorded, safety, projects and trying a free session first.
                 </span>
               </Link>
+              <Link href="/resources/ai-house-rules-for-parents" data-t33="for-parents-link" className="rounded-xl border border-border p-5 hover:border-accent-teal">
+                <span className="font-semibold text-foreground">5 AI house rules for parents</span>
+                <span className="mt-1 block text-sm text-text-secondary">
+                  A short, mobile-friendly list of AI house rules for Classes 6–12, with a ready message you can forward to other parents on WhatsApp.
+                </span>
+              </Link>
               <Link href="/safeguarding" className="rounded-xl border border-border p-5 hover:border-accent-teal">
                 <span className="font-semibold text-foreground">Safeguarding and children&apos;s data</span>
                 <span className="mt-1 block text-sm text-text-secondary">
