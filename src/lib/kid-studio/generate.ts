@@ -37,9 +37,9 @@ function listConfiguredProviders(): ProviderSpec[] {
       new Set(
         [
           process.env.GEMINI_STUDIO_MODEL?.trim(),
-          "gemini-2.5-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-3.6-flash",
           "gemini-3.8-flash",
-          "gemini-2.5-pro",
         ].filter((m): m is string => Boolean(m))
       )
     );
@@ -63,7 +63,8 @@ function listConfiguredProviders(): ProviderSpec[] {
         [
           process.env.GROQ_STUDIO_MODEL?.trim(),
           "openai/gpt-oss-120b",
-          "llama-3.1-8b-instant",
+          "openai/gpt-oss-20b",
+          "qwen/qwen3.8-27b",
         ].filter((m): m is string => Boolean(m))
       )
     );
