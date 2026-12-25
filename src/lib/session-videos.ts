@@ -13,8 +13,12 @@ import {
 import { extractYouTubeId } from "@/lib/youtube";
 
 export interface SessionVideoRecord {
-  youtubeUrl: string;
-  youtubeId: string;
+  /** YouTube fields are absent when the lesson video is hosted on Google Drive. */
+  youtubeUrl?: string;
+  youtubeId?: string;
+  /** Google Drive file id, played with https://drive.google.com/file/d/<id>/preview */
+  driveFileId?: string;
+  driveUrl?: string;
   updatedAt: string;
   updatedBy: string;
 }

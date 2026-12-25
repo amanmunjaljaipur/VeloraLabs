@@ -1,6 +1,7 @@
 import { prepareSessionMedia } from "@/lib/session-media";
 import { auth } from "@/auth";
 import { SessionDocumentsLearner } from "@/components/sessions/SessionDocumentsLearner";
+import { SessionDriveVideo } from "@/components/sessions/SessionDriveVideo";
 import { SessionResourcesAdmin } from "@/components/sessions/SessionResourcesAdmin";
 import { SessionVideoComments } from "@/components/sessions/SessionVideoComments";
 import { SessionVideoPlayer } from "@/components/sessions/SessionVideoPlayer";
@@ -99,6 +100,7 @@ export default async function SessionPage({
             sessionId={sessionId}
             initialVideoUrl={video?.youtubeUrl ?? ""}
             videoId={video?.youtubeId}
+            driveFileId={video?.driveFileId}
             initialDocuments={adminDocuments}
             title={meta.title}
           />
@@ -126,15 +128,19 @@ export default async function SessionPage({
                 <Video className="h-5 w-5 text-teal" />
                 <h2 className="text-lg font-semibold text-foreground">Training video</h2>
               </div>
-              <SessionVideoPlayer
-                sessionId={sessionId}
-                videoId={video.youtubeId}
-                title={meta.title}
-                initialWatchedSeconds={videoProgress?.watchedSeconds}
-                initialDurationSeconds={videoProgress?.durationSeconds}
-                initialPercent={videoProgress?.percent}
-                reviewMode={reviewMode}
-              />
+              {video.driveFileId ? (
+                <SessionDriveVideo driveFileId={video.driveFileId} title={meta.title} />
+              ) : video.youtubeId ? (
+                <SessionVideoPlayer
+                  sessionId={sessionId}
+                  videoId={video.youtubeId}
+                  title={meta.title}
+                  initialWatchedSeconds={videoProgress?.watchedSeconds}
+                  initialDurationSeconds={videoProgress?.durationSeconds}
+                  initialPercent={videoProgress?.percent}
+                  reviewMode={reviewMode}
+                />
+              ) : null}
             </div>
             <SessionVideoComments sessionId={sessionId} />
           </div>
