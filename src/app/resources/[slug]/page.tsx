@@ -132,6 +132,18 @@ export default async function ResourceDownloadPage({
           choose <span className="font-medium text-foreground">Save as PDF</span>, or print it.
         </p>
       ) : null}
+      {isChecklist ? (
+        <p
+          data-t33="checklist-whatsapp-link"
+          className="mx-auto -mt-2 mb-6 max-w-3xl px-4 text-center text-sm text-text-secondary print:hidden md:px-8"
+        >
+          Want to share these rules with other parents? Open our{" "}
+          <Link href="/resources/ai-house-rules-for-parents" className="font-medium text-teal hover:underline">
+            5 AI house rules for parents
+          </Link>
+          , a short page made to forward on WhatsApp.
+        </p>
+      ) : null}
       <section className="pb-16 md:pb-24 print:pb-8">
         <div
           className="prose-verlin resource-prose mx-auto max-w-3xl px-4 md:px-8"

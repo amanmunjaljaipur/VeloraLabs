@@ -326,6 +326,17 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/resources/ai-house-rules-for-parents",
+    lastModified: "2026-12-25",
+    label: "5 AI House Rules for Parents",
+    title: "5 AI House Rules for Parents: Share on WhatsApp",
+    description:
+      "Five simple AI house rules for parents of Classes 6-12 students, on one page you can forward on WhatsApp.",
+    section: "learn",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/free-course",
     lastModified: "2026-12-13",
     label: "Free AI Course",
