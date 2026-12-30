@@ -1,7 +1,113 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:42:36.125Z",
+  "updatedAt": "2026-12-30T03:47:35.922Z",
   "posts": [
+    {
+      "id": "manual-free-ai-lessons-for-kids-this-week-1798602455713",
+      "slug": "free-ai-lessons-for-kids-this-week",
+      "title": "Free AI Lessons Your Child Can Do This Week: A New Year Plan for Parents",
+      "description": "A simple 5-day plan of free AI lessons for Classes 6–12 over the New Year break: safe, honest, hands-on, and easy for parents to guide.",
+      "summary": "A simple 5-day plan of free AI lessons for Classes 6–12 over the New Year break: safe, honest, hands-on, and easy for parents to guide.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/free-ai-lessons-for-kids-this-week-1798602419785-13c3e7a0.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-30T03:47:35.713Z",
+      "updatedAt": "2026-12-30T03:47:35.713Z",
+      "tags": [],
+      "sections": [
+        {
+          "title": "Free AI Lessons Your Child Can Do This Week: A New Year Plan for Parents",
+          "paragraphs": [
+            "The New Year week is quiet for most families. School is shut, tuition is paused, and screens fill the gap. If your child is in Classes 6–12, this is a good week to turn some of that screen time into learning how AI actually works and how to use it honestly for school.",
+            "You don't need to buy anything to start. Below is a simple 5-day plan built on our **free 8-lesson AI course** at [/free-course](/free-course). Each day takes about 20–30 minutes. Parents in Pune, Ahmedabad and Jaipur can follow it at home with no special setup: a laptop or phone and a notebook are enough."
+          ]
+        },
+        {
+          "title": "Before you start: two house rules",
+          "paragraphs": [
+            "Sit with your child for five minutes and agree on two rules for the week:",
+            "For the full list, see our [AI house rules for parents](/resources/ai-house-rules-for-parents) and the printable [AI safety checklist for parents](/resources/ai-safety-checklist-for-parents)."
+          ],
+          "bullets": [
+            "1. **No personal details in any AI chat.** No full name, school name, phone number, address or photos.",
+            "2. **AI explains, your child writes.** AI can explain a concept or make practice questions. The final homework answer is always your child's own."
+          ]
+        },
+        {
+          "title": "Day 1: What AI really is",
+          "paragraphs": [
+            "Start with [Lesson 1: What AI Really Is](/free-course/what-is-ai). It explains AI as a pattern-finding machine, using examples your child already knows, like YouTube recommendations and phone autocorrect.",
+            "**Parent question for dinner:** \"Why does YouTube keep showing you cricket videos?\" If your child can explain it with the word \"patterns\", Day 1 worked."
+          ]
+        },
+        {
+          "title": "Day 2: How machines learn and how chatbots answer",
+          "paragraphs": [
+            "Watch [Lesson 2: How Machines Learn](/free-course/how-machines-learn) and [Lesson 3: How Chatbots Predict Words](/free-course/how-chatbots-predict-words). Together they answer the big question many students never ask: ChatGPT is not \"looking up\" the answer, it is predicting likely next words.",
+            "**Why this matters for school:** once a student understands prediction, they stop treating every AI answer as a fact."
+          ]
+        },
+        {
+          "title": "Day 3: When AI is wrong",
+          "paragraphs": [
+            "This is the most important day for parents. [Lesson 5: When AI Is Wrong](/free-course/when-ai-is-wrong) covers made-up facts, bias, and how to check answers against the textbook.",
+            "**Try this together:** ask an AI tool a question from your child's science or history chapter, then check the answer against the textbook. Did it get anything wrong or leave anything out? Talk about it."
+          ]
+        },
+        {
+          "title": "Day 4: Study smarter without cheating",
+          "paragraphs": [
+            "Open [Lesson 8: Study Smarter with AI](/free-course/study-smarter-with-ai). It shows how to use AI as a tutor: asking for a simpler explanation, turning a chapter into five practice questions, and getting feedback on a draft the student wrote first.",
+            "If homework honesty worries you, our guide on [using AI for homework without cheating](/blog/ai-for-homework-without-cheating) gives more examples for CBSE and ICSE students."
+          ]
+        },
+        {
+          "title": "Day 5: Build a tiny project",
+          "paragraphs": [
+            "End the week with something your child makes. [Lesson 7: Build Your First Mini Project with Vibe Coding](/free-course/vibe-coding-for-kids) shows how to describe an idea in plain English and build a simple page or quiz without writing code line by line.",
+            "Need more ideas? See [AI project ideas for Class 8 (no coding)](/blog/ai-project-ideas-class-8-no-coding) and [AI projects for students](/blog/ai-projects-for-students)."
+          ]
+        },
+        {
+          "title": "Optional: Lessons 4 and 6",
+          "paragraphs": [
+            "If your child wants more, add [Lesson 4: Prompting Is Clear Thinking](/free-course/prompting-is-clear-thinking) and [Lesson 6: Using AI Safely and Honestly](/free-course/using-ai-safely-and-honestly). Both work well as a weekend catch-up."
+          ]
+        },
+        {
+          "title": "How to keep it light",
+          "paragraphs": [],
+          "bullets": [
+            "**Keep it short.** One lesson a day is enough. Stop while it is still fun.",
+            "**Watch the first one together.** After that, ask your child to explain each lesson to you in two minutes.",
+            "**Use a notebook.** Writing one line per day (\"Today I learned AI can…\") builds the habit of thinking, not copying.",
+            "**Hindi is available.** The course is also on YouTube in Hindi if that suits your family better."
+          ]
+        },
+        {
+          "title": "What comes after the week",
+          "paragraphs": [
+            "By the end of five days, most students can explain what AI is, why it makes mistakes, and how to use it for study without copying. That is a strong start for the new term.",
+            "If you want to see what a live, trainer-led class looks like before deciding anything, book a **free live demo session** for you and your child at [/free-session](/free-session). Parents of Class 8 students may also find our [AI course for Class 8: a parent's guide](/blog/ai-course-for-class-8-students-parents-guide) useful.",
+            "More guides for families are on our [For Parents](/for-parents) page. Happy New Year, and happy learning."
+          ]
+        }
+      ],
+      "bodyMarkdown": "The New Year week is quiet for most families. School is shut, tuition is paused, and screens fill the gap. If your child is in Classes 6–12, this is a good week to turn some of that screen time into learning how AI actually works and how to use it honestly for school.\n\nYou don't need to buy anything to start. Below is a simple 5-day plan built on our **free 8-lesson AI course** at [/free-course](/free-course). Each day takes about 20–30 minutes. Parents in Pune, Ahmedabad and Jaipur can follow it at home with no special setup: a laptop or phone and a notebook are enough.\n\n## Before you start: two house rules\n\nSit with your child for five minutes and agree on two rules for the week:\n\n1. **No personal details in any AI chat.** No full name, school name, phone number, address or photos.\n2. **AI explains, your child writes.** AI can explain a concept or make practice questions. The final homework answer is always your child's own.\n\nFor the full list, see our [AI house rules for parents](/resources/ai-house-rules-for-parents) and the printable [AI safety checklist for parents](/resources/ai-safety-checklist-for-parents).\n\n## Day 1: What AI really is\n\nStart with [Lesson 1: What AI Really Is](/free-course/what-is-ai). It explains AI as a pattern-finding machine, using examples your child already knows, like YouTube recommendations and phone autocorrect.\n\n**Parent question for dinner:** \"Why does YouTube keep showing you cricket videos?\" If your child can explain it with the word \"patterns\", Day 1 worked.\n\n## Day 2: How machines learn and how chatbots answer\n\nWatch [Lesson 2: How Machines Learn](/free-course/how-machines-learn) and [Lesson 3: How Chatbots Predict Words](/free-course/how-chatbots-predict-words). Together they answer the big question many students never ask: ChatGPT is not \"looking up\" the answer, it is predicting likely next words.\n\n**Why this matters for school:** once a student understands prediction, they stop treating every AI answer as a fact.\n\n## Day 3: When AI is wrong\n\nThis is the most important day for parents. [Lesson 5: When AI Is Wrong](/free-course/when-ai-is-wrong) covers made-up facts, bias, and how to check answers against the textbook.\n\n**Try this together:** ask an AI tool a question from your child's science or history chapter, then check the answer against the textbook. Did it get anything wrong or leave anything out? Talk about it.\n\n## Day 4: Study smarter without cheating\n\nOpen [Lesson 8: Study Smarter with AI](/free-course/study-smarter-with-ai). It shows how to use AI as a tutor: asking for a simpler explanation, turning a chapter into five practice questions, and getting feedback on a draft the student wrote first.\n\nIf homework honesty worries you, our guide on [using AI for homework without cheating](/blog/ai-for-homework-without-cheating) gives more examples for CBSE and ICSE students.\n\n## Day 5: Build a tiny project\n\nEnd the week with something your child makes. [Lesson 7: Build Your First Mini Project with Vibe Coding](/free-course/vibe-coding-for-kids) shows how to describe an idea in plain English and build a simple page or quiz without writing code line by line.\n\nNeed more ideas? See [AI project ideas for Class 8 (no coding)](/blog/ai-project-ideas-class-8-no-coding) and [AI projects for students](/blog/ai-projects-for-students).\n\n## Optional: Lessons 4 and 6\n\nIf your child wants more, add [Lesson 4: Prompting Is Clear Thinking](/free-course/prompting-is-clear-thinking) and [Lesson 6: Using AI Safely and Honestly](/free-course/using-ai-safely-and-honestly). Both work well as a weekend catch-up.\n\n## How to keep it light\n\n- **Keep it short.** One lesson a day is enough. Stop while it is still fun.\n- **Watch the first one together.** After that, ask your child to explain each lesson to you in two minutes.\n- **Use a notebook.** Writing one line per day (\"Today I learned AI can…\") builds the habit of thinking, not copying.\n- **Hindi is available.** The course is also on YouTube in Hindi if that suits your family better.\n\n## What comes after the week\n\nBy the end of five days, most students can explain what AI is, why it makes mistakes, and how to use it for study without copying. That is a strong start for the new term.\n\nIf you want to see what a live, trainer-led class looks like before deciding anything, book a **free live demo session** for you and your child at [/free-session](/free-session). Parents of Class 8 students may also find our [AI course for Class 8: a parent's guide](/blog/ai-course-for-class-8-students-parents-guide) useful.\n\nMore guides for families are on our [For Parents](/for-parents) page. Happy New Year, and happy learning.",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-30T03:47:35.713Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-ai-course-for-class-8-students-parents-guide-1798515701986",
       "slug": "ai-course-for-class-8-students-parents-guide",
