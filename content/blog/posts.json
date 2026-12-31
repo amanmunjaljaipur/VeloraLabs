@@ -1,7 +1,116 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T03:52:42.987Z",
+  "updatedAt": "2026-12-31T03:40:38.255Z",
   "posts": [
+    {
+      "id": "manual-ai-activities-for-class-6-at-home-1798688438099",
+      "slug": "ai-activities-for-class-6-at-home",
+      "title": "AI Activities for Class 6 at Home: 5 Fun, Safe Ideas for Parents",
+      "description": "5 fun, screen-light AI activities a Class 6 child can do at home with a parent: safe, honest, no coding, and built on free lessons.",
+      "summary": "5 fun, screen-light AI activities a Class 6 child can do at home with a parent: safe, honest, no coding, and built on free lessons.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/1798688406099-4fa7bf27.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2026-12-31T03:40:38.099Z",
+      "updatedAt": "2026-12-31T03:40:38.099Z",
+      "tags": [],
+      "sections": [
+        {
+          "title": "AI Activities for Class 6 at Home: 5 Fun, Safe Ideas for Parents",
+          "paragraphs": [
+            "Your Class 6 child already uses AI every day, even if nobody has called it that. YouTube picks their next video. The phone keyboard guesses their next word. A game adjusts to how they play. The question for parents is not *whether* children meet AI, but *whether they understand it* well enough to use it safely and honestly.",
+            "The good news: you don't need coding, a course, or any special setup to start. Below are **5 fun AI activities for Class 6 students at home**, each 15–20 minutes, each built on a free lesson from our [8-lesson free AI course](/free-course). Parents in Pune, Ahmedabad and Jaipur can do these over the New Year break or on any weekend."
+          ]
+        },
+        {
+          "title": "Before you start: two house rules",
+          "paragraphs": [
+            "For the full set, see [AI house rules for parents](/resources/ai-house-rules-for-parents) and the printable [AI safety checklist for parents](/resources/ai-safety-checklist-for-parents)."
+          ],
+          "bullets": [
+            "1. **No personal details in any AI chat.** No full name, school name, phone number, address or photos.",
+            "2. **AI explains, your child writes.** AI can explain or quiz. The final answer in the notebook is always your child's own."
+          ]
+        },
+        {
+          "title": "Activity 1: The YouTube detective",
+          "paragraphs": [
+            "Ask your child to open YouTube (or think about it) and list the last five recommended videos. Then ask: *\"Why do you think YouTube chose these for you?\"*",
+            "Most children quickly say, \"Because I watched cricket highlights yesterday.\" That is the core idea of AI: **finding patterns in what you did before**. [Lesson 1: What AI Really Is](/free-course/what-is-ai) explains it in simple words.",
+            "**Parent win:** your child learns that recommendations are guesses, not truth, and that what they watch shapes what they see next."
+          ]
+        },
+        {
+          "title": "Activity 2: Beat the autocorrect",
+          "paragraphs": [
+            "Type the start of a sentence on a phone keyboard, like \"I am going to the…\", and look at the three suggested words. Your child guesses which word the phone will offer before tapping.",
+            "This is a tiny version of how chatbots like ChatGPT work: they **predict likely next words**. Watch [Lesson 3: How Chatbots Predict Words](/free-course/how-chatbots-predict-words) together after the game.",
+            "**Parent win:** once a child knows AI predicts rather than \"knows\", they stop treating every AI answer as a fact."
+          ]
+        },
+        {
+          "title": "Activity 3: Teach the \"machine\" to sort",
+          "paragraphs": [
+            "Put 10 everyday items or picture cards on the table: fruits, vegetables, stationery. Your child is the \"machine\". You show three examples of each group without explaining the rule, and the child must sort the rest.",
+            "That is how machines learn from examples instead of written rules. [Lesson 2: How Machines Learn](/free-course/how-machines-learn) covers the same idea with simple examples.",
+            "**Parent win:** zero screen time, and a concept your child will remember."
+          ]
+        },
+        {
+          "title": "Activity 4: Catch the AI mistake",
+          "paragraphs": [
+            "Pick one question from your child's science or history chapter. Ask an AI tool the question together (you type, with no personal details). Then check the answer line by line against the textbook.",
+            "Did it miss something? Add something that isn't in the book? Sound very confident about it? [Lesson 5: When AI Is Wrong](/free-course/when-ai-is-wrong) shows what to look for.",
+            "**Parent win:** this is the habit that protects your child most: **check before you trust**."
+          ]
+        },
+        {
+          "title": "Activity 5: Make a 5-question quiz (and answer it yourself)",
+          "paragraphs": [
+            "After your child reads a chapter, ask AI to make 5 short practice questions, one at a time. Your child answers in the notebook first, then checks.",
+            "This is AI as a tutor, not a ghostwriter. [Lesson 8: Study Smarter with AI](/free-course/study-smarter-with-ai) shows more ways to do it, and our guide on [using AI for homework without cheating](/blog/ai-for-homework-without-cheating) covers the rules for CBSE and ICSE homework.",
+            "**Parent win:** honest revision that actually builds memory before exams."
+          ]
+        },
+        {
+          "title": "Bonus: describe a tiny project",
+          "paragraphs": [
+            "If your child enjoyed the week, try [Lesson 7: Build Your First Mini Project with Vibe Coding](/free-course/vibe-coding-for-kids). Your child describes something simple in plain English, like \"a cricket quiz with five questions\", and builds it step by step. For more ideas, see [AI projects for students](/blog/ai-projects-for-students)."
+          ]
+        },
+        {
+          "title": "How to keep it light",
+          "paragraphs": [
+            "Worried about safety first? Read [Is ChatGPT safe for students?](/blog/is-chatgpt-safe-for-students). Want a full plan for older children? See our [free AI lessons for this week](/blog/free-ai-lessons-for-kids-this-week)."
+          ],
+          "bullets": [
+            "**One activity a day is plenty.** Stop while it is still fun.",
+            "**Let your child teach you.** Ask them to explain each idea in two minutes.",
+            "**Sit together for the activities that use an AI chat** (4 and 5), especially for Class 6."
+          ]
+        },
+        {
+          "title": "Want to see a live class first?",
+          "paragraphs": [
+            "If you want to see how a live, guided AI class works for Classes 6–12, book a **free live demo** for you and your child at [/free-session](/free-session). Parents can watch, ask questions, and decide with no pressure. More parent resources are at [/for-parents](/for-parents), and city details for [Pune](/ai-classes-pune), [Ahmedabad](/ai-classes-ahmedabad) and [Jaipur](/ai-classes-jaipur)."
+          ]
+        }
+      ],
+      "bodyMarkdown": "Your Class 6 child already uses AI every day, even if nobody has called it that. YouTube picks their next video. The phone keyboard guesses their next word. A game adjusts to how they play. The question for parents is not *whether* children meet AI, but *whether they understand it* well enough to use it safely and honestly.\n\nThe good news: you don't need coding, a course, or any special setup to start. Below are **5 fun AI activities for Class 6 students at home**, each 15–20 minutes, each built on a free lesson from our [8-lesson free AI course](/free-course). Parents in Pune, Ahmedabad and Jaipur can do these over the New Year break or on any weekend.\n\n## Before you start: two house rules\n\n1. **No personal details in any AI chat.** No full name, school name, phone number, address or photos.\n2. **AI explains, your child writes.** AI can explain or quiz. The final answer in the notebook is always your child's own.\n\nFor the full set, see [AI house rules for parents](/resources/ai-house-rules-for-parents) and the printable [AI safety checklist for parents](/resources/ai-safety-checklist-for-parents).\n\n## Activity 1: The YouTube detective\n\nAsk your child to open YouTube (or think about it) and list the last five recommended videos. Then ask: *\"Why do you think YouTube chose these for you?\"*\n\nMost children quickly say, \"Because I watched cricket highlights yesterday.\" That is the core idea of AI: **finding patterns in what you did before**. [Lesson 1: What AI Really Is](/free-course/what-is-ai) explains it in simple words.\n\n**Parent win:** your child learns that recommendations are guesses, not truth, and that what they watch shapes what they see next.\n\n## Activity 2: Beat the autocorrect\n\nType the start of a sentence on a phone keyboard, like \"I am going to the…\", and look at the three suggested words. Your child guesses which word the phone will offer before tapping.\n\nThis is a tiny version of how chatbots like ChatGPT work: they **predict likely next words**. Watch [Lesson 3: How Chatbots Predict Words](/free-course/how-chatbots-predict-words) together after the game.\n\n**Parent win:** once a child knows AI predicts rather than \"knows\", they stop treating every AI answer as a fact.\n\n## Activity 3: Teach the \"machine\" to sort\n\nPut 10 everyday items or picture cards on the table: fruits, vegetables, stationery. Your child is the \"machine\". You show three examples of each group without explaining the rule, and the child must sort the rest.\n\nThat is how machines learn from examples instead of written rules. [Lesson 2: How Machines Learn](/free-course/how-machines-learn) covers the same idea with simple examples.\n\n**Parent win:** zero screen time, and a concept your child will remember.\n\n## Activity 4: Catch the AI mistake\n\nPick one question from your child's science or history chapter. Ask an AI tool the question together (you type, with no personal details). Then check the answer line by line against the textbook.\n\nDid it miss something? Add something that isn't in the book? Sound very confident about it? [Lesson 5: When AI Is Wrong](/free-course/when-ai-is-wrong) shows what to look for.\n\n**Parent win:** this is the habit that protects your child most: **check before you trust**.\n\n## Activity 5: Make a 5-question quiz (and answer it yourself)\n\nAfter your child reads a chapter, ask AI to make 5 short practice questions, one at a time. Your child answers in the notebook first, then checks.\n\nThis is AI as a tutor, not a ghostwriter. [Lesson 8: Study Smarter with AI](/free-course/study-smarter-with-ai) shows more ways to do it, and our guide on [using AI for homework without cheating](/blog/ai-for-homework-without-cheating) covers the rules for CBSE and ICSE homework.\n\n**Parent win:** honest revision that actually builds memory before exams.\n\n## Bonus: describe a tiny project\n\nIf your child enjoyed the week, try [Lesson 7: Build Your First Mini Project with Vibe Coding](/free-course/vibe-coding-for-kids). Your child describes something simple in plain English, like \"a cricket quiz with five questions\", and builds it step by step. For more ideas, see [AI projects for students](/blog/ai-projects-for-students).\n\n## How to keep it light\n\n- **One activity a day is plenty.** Stop while it is still fun.\n- **Let your child teach you.** Ask them to explain each idea in two minutes.\n- **Sit together for the activities that use an AI chat** (4 and 5), especially for Class 6.\n\nWorried about safety first? Read [Is ChatGPT safe for students?](/blog/is-chatgpt-safe-for-students). Want a full plan for older children? See our [free AI lessons for this week](/blog/free-ai-lessons-for-kids-this-week).\n\n## Want to see a live class first?\n\nIf you want to see how a live, guided AI class works for Classes 6–12, book a **free live demo** for you and your child at [/free-session](/free-session). Parents can watch, ask questions, and decide with no pressure. More parent resources are at [/for-parents](/for-parents), and city details for [Pune](/ai-classes-pune), [Ahmedabad](/ai-classes-ahmedabad) and [Jaipur](/ai-classes-jaipur).\n",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2026-12-31T03:40:38.099Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-free-ai-lessons-for-kids-this-week-1798602455713",
       "slug": "free-ai-lessons-for-kids-this-week",
