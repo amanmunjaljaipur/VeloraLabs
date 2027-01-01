@@ -182,6 +182,16 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/courses/ai-builders",
+    label: "AI Builders (Level 2)",
+    title: "AI Builders: Create Real Projects with AI",
+    description:
+      "Level-2 follow-on course after AI Explorers for Classes 6–12 — 8 project sessions in AI Kid Coding Studio and Teachable Machine.",
+    section: "programs",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/ai-for-engineers",
     label: "AI for Engineers",
     title: "AI for College Engineers",
@@ -886,6 +896,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/ai-for-engineers",
     "/ai-for-pms",
     "/courses/students",
+    "/courses/ai-builders",
     "/courses/engineers",
     "/courses/professionals",
     "/corporate",
@@ -932,7 +943,7 @@ export function buildSitemapSections(): SitemapSection[] {
 
     const order =
       id === "programs"
-        ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/engineers", "/courses/professionals", "/corporate"]
+        ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/ai-builders", "/courses/engineers", "/courses/professionals", "/corporate"]
         : id === "learn"
           ? ["/free-course", "/library", "/blog", "/mental-models", "/resources", "/newsletter", "/newsletter/archive"]
           : id === "company"

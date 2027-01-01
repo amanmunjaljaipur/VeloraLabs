@@ -1,0 +1,151 @@
+{
+  "slug": "ai-builders",
+  "title": "AI Builders: Create Real Projects with AI",
+  "levelLabel": "Level 2 · For School Students (Classes 6–12)",
+  "subtitle": "Next step after AI Explorers · Build real AI models, interactive apps, and a Demo Day portfolio",
+  "prerequisite": "Completed AI Explorers for School Students (or equivalent beginner AI foundation)",
+  "description": "An 8-session hands-on Level-2 course where Classes 6–12 students move from using AI safely to building real projects—training an image classifier, chaining structured prompts, vibe coding 5 interactive web apps in AI Kid Coding Studio, verifying data and deepfakes, and presenting a 3-minute Demo Day portfolio.",
+  "pricingNote": "Pricing announced soon",
+  "duration": "8 sessions · 2 phases",
+  "format": "8 narrated video lessons (~8–10 min each), visual slide decks, and browser-based hands-on builds in Verlin Labs AI Kid Coding Studio and Google Teachable Machine (100% vibe coding, no complex setup).",
+  "outcomes": [
+    "Train and stress-test a real 3-class machine learning classifier in the browser and fix overfitting and data bias.",
+    "Upgrade one-line questions into 4-step prompt chains with textbook verification.",
+    "Vibe code 5 working interactive web apps in Verlin Labs AI Kid Coding Studio using plain English.",
+    "Analyze everyday data honestly with clear charts and spot correlation vs. causation.",
+    "Apply the 5-Point Verification Shield to catch deepfakes, AI voice clones, and viral misinformation.",
+    "Audit AI tools for privacy, fairness, transparency, and human control—and showcase a polished 3-minute Capstone Demo."
+  ],
+  "phases": [
+    {
+      "title": "Phase 1: Data, Models & Prompt Mastery",
+      "days": [
+        {
+          "day": 1,
+          "title": "How AI Actually Learns from Data",
+          "description": "Discover how machines learn patterns from labeled examples—and why clean, balanced data beats fancy algorithms.",
+          "anchor": "Sorting ripe vs. unripe mangoes at a local fruit stall",
+          "outcome": "Explain training data, labels, features, overfitting, and data bias in plain words.",
+          "handsOnBuild": "Train a 3-class image or sound classifier in Google Teachable Machine (browser-only, no code) and test tricky edge cases.",
+          "homework": "Test your classifier with 15 tricky examples, note what fools it, and fix it by adding balanced training examples.",
+          "topics": [
+            "Training data, labels, and measurable features",
+            "80/20 training vs. testing split",
+            "Overfitting (rote memorization) and data bias",
+            "Confidence scores and human-in-the-loop thresholds"
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Prompt Engineering Level 2: Roles, Examples & Chains",
+          "description": "Move beyond one-line prompts to structured 4-step study chains that quiz, coach, and verify facts against your textbook.",
+          "anchor": "Preparing for a Class 8 Science test on Force & Pressure",
+          "outcome": "Upgrade basic prompts into structured 4-step chains (Role, Examples, Steps, Textbook Check).",
+          "handsOnBuild": "Build and run a 4-step 'Study Coach Prompt Chain' (Explain -> Quiz -> Feedback -> Weak-Spot Drill) and verify every fact against a textbook.",
+          "homework": "Design a 3-step prompt chain for your toughest school subject and log at least 1 AI mistake you caught using your textbook.",
+          "topics": [
+            "Specific roles, audience, and format constraints",
+            "Few-shot prompting (show, don't just tell)",
+            "Step-by-step reasoning and unit checks",
+            "3-step textbook verification loop against hallucinations"
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Vibe Coding Your Own AI Study Helper",
+          "description": "Turn a plain-English blueprint into a working interactive web app inside Verlin Labs AI Kid Coding Studio—one clean feature at a time.",
+          "anchor": "A personal Chapter Revision Quiz & Flashcard App for exams",
+          "outcome": "Turn a plain-English idea into a working interactive web app using iterative vibe coding.",
+          "handsOnBuild": "Build a multi-question Quiz & Hint App in Verlin Labs AI Kid Coding Studio (/kid-studio) with score tracking and instant explanations.",
+          "homework": "Add two new features (such as a timer or difficulty switch) to your Kid Coding Studio app using plain-English prompts and save it.",
+          "topics": [
+            "The 4-Part App Blueprint (Purpose, Layout, Actions, Edge Cases)",
+            "Shipping a simple working Version 1 first",
+            "Iterative vibe coding and specific bug reports",
+            "4-point app launch checklist"
+          ]
+        },
+        {
+          "day": 4,
+          "title": "AI for Creativity: Stories, Visuals & Music — With Credit",
+          "description": "Co-create stories, visual scene prompts, and mood ideas with AI while keeping your own human voice and giving honest credit.",
+          "anchor": "Creating an illustrated short story about a monsoon hill-station adventure",
+          "outcome": "Co-create stories, visuals, and mood ideas with AI while keeping human originality and honest attribution.",
+          "handsOnBuild": "Build an interactive Illustrated Story Page in /kid-studio with your own writing, visual scene cards, and a 'Human vs. AI Credit' box.",
+          "homework": "Write a 1-page creative piece with a clear 'Human vs. AI Credit Note' showing what you created and how AI assisted.",
+          "topics": [
+            "Using AI as a creative partner rather than a ghostwriter",
+            "The 4-ingredient visual prompt formula (Subject, Setting, Mood, Style)",
+            "Audio ethics: never cloning real voices",
+            "Copyright basics and transparent Human vs. AI credit"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Phase 2: Data, Truth, Safety & Portfolio",
+      "days": [
+        {
+          "day": 5,
+          "title": "Making Sense of Data & Charts with AI",
+          "description": "Clean messy tables, pick the right chart, separate real patterns from coincidences, and verify every calculation.",
+          "anchor": "Tracking a school cricket team's last 10 matches (runs, wickets, extras)",
+          "outcome": "Clean everyday numbers, spot real patterns vs. coincidences, and build clear visual charts.",
+          "handsOnBuild": "Build an interactive Cricket & Study Stats Dashboard in /kid-studio with bar charts, averages, and verified plain-English insights.",
+          "homework": "Track 7 days of one real personal metric (reading pages, sleep, or screen time), chart it in Kid Coding Studio, and write 2 verified takeaways.",
+          "topics": [
+            "Cleaning messy tables before analysis",
+            "Choosing honest charts (starting axes at 0, checking outliers)",
+            "Correlation vs. causation",
+            "Turning charts into 2-sentence actionable insights"
+          ]
+        },
+        {
+          "day": 6,
+          "title": "Spotting Deepfakes, AI Clones & Misinformation",
+          "description": "Protect yourself and your family from fake images, AI voice-clone scams, and viral forwards using a repeatable 5-point check.",
+          "anchor": "A viral WhatsApp forward claiming a surprise school holiday with a 'principal's voice note'",
+          "outcome": "Apply the 5-point Verification Shield to spot AI-edited images, cloned voices, and fake news before sharing.",
+          "handsOnBuild": "Build a 'Fact or Fake? Detective Challenge' mini-game in /kid-studio that quizzes friends and family on real verification clues.",
+          "homework": "Run the 5-point Verification Shield on 3 viral forwards or posts with a parent and record what clues you found.",
+          "topics": [
+            "The 5-Point Verification Shield (Source, Emotion, Clues, Cross-Check, Stop)",
+            "Visual, video, and audio deepfake clues + reverse image search",
+            "Family defense against voice-clone scams (Safe Word & Call Back)",
+            "Ethical pledge: never creating misleading fakes"
+          ]
+        },
+        {
+          "day": 7,
+          "title": "Responsible AI, Privacy & Fairness in Action",
+          "description": "Learn how thoughtful builders protect student privacy, catch hidden bias, and keep humans in charge of important decisions.",
+          "anchor": "Designing a Smart School Library Book Recommender",
+          "outcome": "Identify privacy risks, hidden data bias, and why humans must stay in control of important decisions.",
+          "handsOnBuild": "Build an interactive 'Privacy & Fairness Checker' app in /kid-studio that scores any AI tool idea on Privacy, Fairness, Transparency, and Human Control.",
+          "homework": "Audit 2 apps you use every week with your Privacy & Fairness Checker and write one improvement you would suggest to their creators.",
+          "topics": [
+            "Data minimization and what never goes into public AI chats",
+            "Popularity bias and representation bias in real systems",
+            "Transparency and human override",
+            "Staying in control of recommendation algorithms"
+          ]
+        },
+        {
+          "day": 8,
+          "title": "Capstone Project, Portfolio & Demo Day",
+          "description": "Polish your best project, assemble a privacy-safe AI Builders Portfolio Page, and rehearse a crisp 3-minute Demo Day presentation.",
+          "anchor": "Turning your best idea into a polished 3-minute Demo Day showcase",
+          "outcome": "Package working projects into a clear portfolio and present a 3-minute demo to parents and teachers.",
+          "handsOnBuild": "Assemble your personal AI Builders Portfolio Page in /kid-studio featuring your Capstone Project, earlier builds, and Safety & Credit notes.",
+          "homework": "Present your 3-minute Capstone Demo to your family or a friend, collect 2 pieces of feedback, and polish your portfolio page.",
+          "topics": [
+            "The 5-Point Pre-Flight Capstone Checklist",
+            "Building a privacy-safe Portfolio Page in /kid-studio",
+            "The 180-second 5-beat Demo Day story arc",
+            "Handling live demo glitches and audience Q&A calmly"
+          ]
+        }
+      ]
+    }
+  ]
+}
