@@ -1,13 +1,69 @@
+/**
+ * Class 6 NCERT chapter video catalog.
+ *
+ * Content model (per chapter):
+ * - summary: the existing chapter video, now shown as the "Chapter Summary".
+ *   When `summary` is omitted it is derived from the legacy `status`, `driveFileId`
+ *   and `duration` fields, so older entries keep working unchanged.
+ * - topics: one topic video per NCERT book section (e.g. "7.1"). Titles below were
+ *   taken from the numbered section headings of the NCERT 2024-25 Class 6 books
+ *   (Curiosity for Science, Ganita Prakash for Mathematics). Chapters whose book
+ *   pages have no numbered sections (Science 1 and 9) and books not yet checked
+ *   leave `topics` empty, and the UI shows "Topic videos coming soon".
+ * - questions: one chapter Questions video solving the exercise questions, with
+ *   optional per-question start times.
+ *
+ * Video pipeline: to publish a topic or questions video, set its `driveFileId`,
+ * `durationSec` and `status: "ready"` (see the field docs below).
+ */
+
+export type NcertVideoStatus = "ready" | "coming_soon";
+
+export interface NcertSummaryVideo {
+  driveFileId: string | null;
+  durationSec?: number;
+  status: NcertVideoStatus;
+}
+
+export interface NcertTopicVideo {
+  /** NCERT section number, e.g. "7.1". */
+  id: string;
+  title: string;
+  durationSec?: number;
+  driveFileId?: string | null;
+  status: NcertVideoStatus;
+}
+
+export interface NcertQuestionItem {
+  /** Question number as printed, e.g. 1 or "3(b)". */
+  num: number | string;
+  label: string;
+  /** Start time of this question inside the Questions video, in seconds. */
+  startSec: number;
+}
+
+export interface NcertQuestionsVideo {
+  driveFileId?: string | null;
+  durationSec?: number;
+  status: NcertVideoStatus;
+  items?: NcertQuestionItem[];
+}
+
 export interface NcertChapter {
   id: string;
   chapterNum: number;
   title: string;
+  /** Legacy summary length as "m:ss". Still used when `summary` is omitted. */
   duration?: string;
   anchorStory?: string;
   kidStudioApp?: string;
+  /** Legacy summary status. Still used when `summary` is omitted. */
   status: "ready" | "in-production";
-  /** Paste the Google Drive file ID once uploaded to the Class 6 NCERT Drive folder. */
+  /** Legacy summary Drive file ID. Still used when `summary` is omitted. */
   driveFileId: string | null;
+  summary?: NcertSummaryVideo;
+  topics?: NcertTopicVideo[];
+  questions?: NcertQuestionsVideo;
 }
 
 export interface NcertSubject {
