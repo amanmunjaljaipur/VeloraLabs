@@ -247,6 +247,18 @@ export default function SchoolsNcertClass6Page() {
                               {ch.questions.status === "ready" ? "Ready" : "Coming soon"} — every exercise
                               question solved step by step.
                             </p>
+                            {ch.questionParts && (
+                              <ul className="mt-1.5 space-y-1">
+                                {ch.questionParts.map((p) => (
+                                  <li key={p.key} className="flex items-start justify-between gap-2 text-xs">
+                                    <span className="text-foreground">{p.label}</span>
+                                    <span className="shrink-0 text-muted-foreground">
+                                      {p.status === "ready" ? "Ready" : "Coming soon"}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                         </div>
                       </details>

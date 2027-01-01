@@ -84,7 +84,15 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
         {chapter.topics.length > 0
           ? topicReady + " of " + chapter.topics.length + " topic videos ready"
           : "Topic videos coming soon"}{" "}
-        · Questions {chapter.questions.status === "ready" ? "ready" : "coming soon"}
+        · Questions{" "}
+        {chapter.questionParts
+          ? chapter.questionParts.filter((p) => p.status === "ready").length +
+            " of " +
+            chapter.questionParts.length +
+            " parts ready"
+          : chapter.questions.status === "ready"
+            ? "ready"
+            : "coming soon"}
       </p>
       <div className="mt-auto">
         <ProgressBar done={done} total={chapter.totalCount} />

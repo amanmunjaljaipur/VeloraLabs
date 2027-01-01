@@ -95,7 +95,11 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
   const { watched, recordOpen, setWatchState } = useClass6Progress();
   const searchParams = useSearchParams();
   const requested = searchParams.get("part") ?? "summary";
-  const partKey = chapter.parts.some((x) => x.key === requested) ? requested : "summary";
+  const resolved =
+    requested === "questions" && chapter.questionParts?.length
+      ? (chapter.questionParts.find((p) => p.status === "ready") ?? chapter.questionParts[0]).key
+      : requested;
+  const partKey = chapter.parts.some((x) => x.key === resolved) ? resolved : "summary";
 
   const index = Math.max(
     0,
@@ -105,6 +109,7 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
   const prevPart = index > 0 ? chapter.parts[index - 1] : null;
   const nextPart = index < chapter.parts.length - 1 ? chapter.parts[index + 1] : null;
   const isLast = index === chapter.parts.length - 1;
+  const questionItems = current?.questionItems ?? chapter.questionItems;
 
   useEffect(() => {
     if (!current || current.status !== "ready") return;
@@ -175,6 +180,7 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
           <div className="mt-4">
             {current.driveFileId ? (
               <SessionDriveVideo
+                key={current.watchKey}
                 driveFileId={current.driveFileId}
                 title={chapter.subject + " Chapter " + chapter.chapterNum + ": " + current.title}
               />
@@ -201,10 +207,10 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
                 <ListChecks className="h-4 w-4 text-primary" />
                 <h3 className="text-sm font-semibold text-foreground">Jump to a question</h3>
               </div>
-              {chapter.questionItems.length > 0 ? (
+              {questionItems.length > 0 ? (
                 <>
                   <ol className="mt-3 grid gap-2 sm:grid-cols-2">
-                    {chapter.questionItems.map((q) => {
+                    {questionItems.map((q) => {
                       const t = formatDuration(q.startSec) ?? "0:00";
                       const canOpen = Boolean(current.driveFileId);
                       const inner = (
@@ -372,12 +378,15 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-foreground">3. Practice: Questions</h2>
           <p className="text-xs text-muted-foreground">Every exercise question solved step by step.</p>
-          <PartRow
-            chapter={chapter}
-            part={chapter.questions}
-            current={current?.key === "questions"}
-            watched={watched.has(chapter.questions.watchKey)}
-          />
+          {(chapter.questionParts ?? [chapter.questions]).map((p) => (
+            <PartRow
+              key={p.key}
+              chapter={chapter}
+              part={p}
+              current={current?.key === p.key}
+              watched={watched.has(p.watchKey)}
+            />
+          ))}
           {chapter.kidStudioApp && (
             <p className="text-xs text-muted-foreground">
               <span className="font-medium text-foreground">Kid Coding Studio activity:</span>{" "}
