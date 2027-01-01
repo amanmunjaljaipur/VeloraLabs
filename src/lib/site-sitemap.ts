@@ -294,6 +294,17 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/schools/ncert-class-6",
+    lastModified: "2027-01-01",
+    label: "Class 6 NCERT Stack",
+    title: "Class 6 NCERT Visual Learning & Kid Coding Studio Stack for Schools",
+    description:
+      "Chapter-by-chapter NCERT Class 6 explainer videos with original diagrams, worked exam questions, and Kid Coding Studio activities for schools.",
+    section: "programs",
+    priority: 0.7,
+    changeFrequency: "weekly",
+  },
+  {
     href: "/schools/workshop-outline",
     lastModified: "2026-12-23",
     label: "Workshop Outline",
