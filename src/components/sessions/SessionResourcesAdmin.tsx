@@ -9,6 +9,7 @@ import { useState } from "react";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { SessionDocumentEmbed } from "./SessionDocumentEmbed";
 import { SessionDriveVideo } from "./SessionDriveVideo";
+import { VideoLanguageToggle } from "./VideoLanguageToggle";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 interface SessionResourcesAdminProps {
@@ -16,6 +17,7 @@ interface SessionResourcesAdminProps {
   initialVideoUrl: string;
   videoId?: string;
   driveFileId?: string;
+  hindiDriveFileId?: string;
   initialDocuments: SessionDocumentRecord[];
   title: string;
 }
@@ -61,6 +63,7 @@ export function SessionResourcesAdmin({
   initialVideoUrl,
   videoId,
   driveFileId,
+  hindiDriveFileId,
   initialDocuments,
   title,
 }: SessionResourcesAdminProps) {
@@ -275,12 +278,16 @@ export function SessionResourcesAdmin({
       {currentVideoId ? (
         <div>
           <p className="mb-3 text-sm font-medium text-text-secondary">Video preview</p>
-          <YouTubeEmbed videoId={currentVideoId} title={title} />
+          <VideoLanguageToggle hindiDriveFileId={hindiDriveFileId} title={title}>
+            <YouTubeEmbed videoId={currentVideoId} title={title} />
+          </VideoLanguageToggle>
         </div>
       ) : driveFileId ? (
         <div>
           <p className="mb-3 text-sm font-medium text-text-secondary">Video preview (Google Drive)</p>
-          <SessionDriveVideo driveFileId={driveFileId} title={title} />
+          <VideoLanguageToggle hindiDriveFileId={hindiDriveFileId} title={title}>
+            <SessionDriveVideo driveFileId={driveFileId} title={title} />
+          </VideoLanguageToggle>
         </div>
       ) : null}
 

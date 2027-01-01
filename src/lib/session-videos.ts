@@ -2,6 +2,7 @@ import { readJsonFile } from "@/lib/data-store";
 import {
   SESSION_VIDEOS_FILE,
   prepareSessionMediaForWrite,
+  restoreCommittedHindiVideos,
   writeSessionMediaFile,
 } from "@/lib/session-media";
 import {
@@ -19,6 +20,8 @@ export interface SessionVideoRecord {
   /** Google Drive file id, played with https://drive.google.com/file/d/<id>/preview */
   driveFileId?: string;
   driveUrl?: string;
+  /** Optional Hindi version of the same lesson, hosted on Google Drive. */
+  hindiDriveFileId?: string;
   updatedAt: string;
   updatedBy: string;
 }
@@ -37,7 +40,8 @@ type SessionVideosConfig = Record<string, SessionVideoRecord>;
 const VIDEOS_FILE = SESSION_VIDEOS_FILE;
 
 function readVideosFile(): SessionVideosConfig {
-  return readJsonFile<SessionVideosConfig>(VIDEOS_FILE, "{}");
+  // Also covers runtime copies hydrated directly from the durable store.
+  return restoreCommittedHindiVideos(readJsonFile<SessionVideosConfig>(VIDEOS_FILE, "{}"));
 }
 
 async function writeVideosFile(videos: SessionVideosConfig): Promise<void> {
