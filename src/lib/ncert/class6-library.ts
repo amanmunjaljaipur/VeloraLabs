@@ -204,6 +204,11 @@ export interface LibraryChapter {
   anchorStory?: string;
   kidStudioApp?: string;
   href: string;
+  label?: string;
+  overviewOnly?: boolean;
+  bookOverview?: boolean;
+  pieces?: LibraryChapter[];
+  parentHref?: string;
   summary: LibraryPart;
   topics: LibraryPart[];
   questions: LibraryPart;
@@ -215,7 +220,12 @@ export interface LibraryChapter {
   totalCount: number;
 }
 
+export interface LibraryBookOverview extends LibraryPart {
+  href: string;
+}
+
 export interface LibrarySubject {
+  bookOverviews?: LibraryBookOverview[];
   id: string;
   subject: string;
   /** Short label for tabs. */
@@ -231,7 +241,9 @@ const TAB_LABELS: Record<string, string> = {
   maths: "Maths",
   "social-science": "Social Science",
   english: "English",
-  "nep-skills-languages": "Skills & Languages",
+  hindi: "Hindi",
+  sanskrit: "Sanskrit",
+  "nep-skills-languages": "Skills",
 };
 
 export function parseDurationToSec(duration?: string): number | undefined {
@@ -265,11 +277,17 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     status: (legacyReady ? "ready" : "coming_soon") as NcertVideoStatus,
   };
   const summaryReady = summarySrc.status === "ready" && Boolean(summarySrc.driveFileId);
+  const label = chapter.label ?? "Chapter " + chapter.chapterNum;
+  const chapterName = chapter.label
+    ? (subject.id === "english" && !chapter.overviewOnly ? "Reading " + chapter.label : chapter.label)
+    : "Chapter " + chapter.chapterNum;
   const summary: LibraryPart = {
     key: "summary",
     kind: "summary",
-    label: "Chapter Summary",
-    title: "Chapter " + chapter.chapterNum + " Summary: " + chapter.title,
+    label: chapter.summaryLabel ?? "Chapter Summary",
+    title: chapter.summaryLabel
+      ? chapter.summaryLabel + ": " + (subject.id === "english" ? "Unit " + chapter.chapterNum + " — " : "") + chapter.title
+      : chapterName + " Summary: " + chapter.title,
     durationSec: summarySrc.durationSec ?? parseDurationToSec(chapter.duration),
     driveFileId: summaryReady ? summarySrc.driveFileId : null,
     status: summaryReady ? "ready" : "coming_soon",
@@ -303,7 +321,7 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     key: "questions",
     kind: "questions",
     label: "Questions",
-    title: "Chapter " + chapter.chapterNum + " Questions: " + chapter.title,
+    title: chapterName + " Questions: " + chapter.title,
     durationSec: q?.durationSec,
     driveFileId: qReady ? (q?.driveFileId ?? null) : null,
     status: qReady ? "ready" : "coming_soon",
@@ -322,7 +340,7 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
           key,
           kind: "questions" as const,
           label: "Questions Part " + p.part,
-          title: p.title || "Chapter " + chapter.chapterNum + " Questions: " + chapter.title,
+          title: p.title || chapterName + " Questions: " + chapter.title,
           durationSec: p.durationSec,
           driveFileId: ready ? (p.driveFileId ?? null) : null,
           status: (ready ? "ready" : "coming_soon") as NcertVideoStatus,
@@ -339,7 +357,9 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     };
   }
 
-  const parts = [summary, ...topics, ...(questionParts ?? [questions])];
+  const parts = chapter.overviewOnly
+    ? [summary, ...topics, ...(q ? (questionParts ?? [questions]) : [])]
+    : [summary, ...topics, ...(questionParts ?? [questions])];
   return {
     id: chapter.id,
     subjectId: subject.id,
@@ -350,6 +370,8 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     anchorStory: chapter.anchorStory,
     kidStudioApp: kidStudio(chapter),
     href: chapterHref(subject.id, chapter.chapterNum),
+    ...(chapter.label ? { label } : {}),
+    ...(chapter.overviewOnly ? { overviewOnly: true } : {}),
     summary,
     topics,
     questions,
@@ -365,9 +387,39 @@ function kidStudio(chapter: NcertChapter) {
   return chapter.kidStudioApp;
 }
 
+function overviewParts(subject: NcertSubject): LibraryBookOverview[] {
+  return (subject.bookOverviews ?? []).map((o, i) => {
+    const ready = o.status === "ready" && Boolean(o.driveFileId);
+    const key = i === 0 ? "summary" : "overview-" + (i + 1);
+    const base = CLASS6_LIBRARY_BASE + "/" + subject.id + "/book-overview";
+    return {
+      key,
+      kind: "summary",
+      label: "Book Overview Part " + (i + 1),
+      title: o.title,
+      durationSec: o.durationSec,
+      driveFileId: ready ? (o.driveFileId ?? null) : null,
+      status: ready ? "ready" : "coming_soon",
+      watchKey: subject.id + "/" + o.id + "/summary",
+      href: i === 0 ? base : base + "?part=" + encodeURIComponent(key),
+    };
+  });
+}
+
 export function getClass6Library(): LibrarySubject[] {
   return CLASS6_NCERT_SUBJECTS.map((subject) => {
-    const chapters = subject.chapters.map((c) => buildChapter(subject, c));
+    const chapters = subject.chapters.map((c) => {
+      const built = buildChapter(subject, c);
+      if (c.pieces) {
+        built.pieces = c.pieces.map((piece) => ({
+          ...buildChapter(subject, piece),
+          href: built.href + "-" + piece.chapterNum,
+          parentHref: built.href,
+        }));
+      }
+      return built;
+    });
+    const bookOverviews = overviewParts(subject);
     return {
       id: subject.id,
       subject: subject.subject,
@@ -375,15 +427,79 @@ export function getClass6Library(): LibrarySubject[] {
       book: subject.book,
       priority: subject.priority,
       chapters,
+      ...(bookOverviews.length ? { bookOverviews } : {}),
       readyChapters: chapters.filter((c) => c.summary.status === "ready").length,
     };
   });
 }
 
+export function class6SubjectAvailable(s: {
+  readyChapters: number;
+  chapters: { readyCount: number; pieces?: { readyCount: number }[] }[];
+  bookOverviews?: { status: NcertVideoStatus }[];
+}): boolean {
+  return (
+    s.readyChapters > 0 ||
+    Boolean(s.bookOverviews?.some((o) => o.status === "ready")) ||
+    s.chapters.some((c) => c.readyCount > 0 || c.pieces?.some((p) => p.readyCount > 0))
+  );
+}
+
+function flattenChapters(chapters: LibraryChapter[]): LibraryChapter[] {
+  return chapters.flatMap((c) => [c, ...(c.pieces ?? [])]);
+}
+
 export function getClass6Chapter(subjectId: string, chapterParam: string): LibraryChapter | null {
-  if (!/^\d{1,2}$/.test(chapterParam)) return null;
   const subject = getClass6Library().find((s) => s.id === subjectId);
   if (!subject) return null;
+  if (chapterParam === "book-overview" && subject.bookOverviews?.length) {
+    const parts: LibraryPart[] = subject.bookOverviews.map((part) => ({
+      key: part.key,
+      kind: part.kind,
+      label: part.label,
+      title: part.title,
+      durationSec: part.durationSec,
+      driveFileId: part.driveFileId,
+      status: part.status,
+      watchKey: part.watchKey,
+    }));
+    const emptyQuestions: LibraryPart = {
+      ...parts[0],
+      key: "questions",
+      kind: "questions",
+      label: "Questions",
+      title: "Questions",
+      durationSec: undefined,
+      driveFileId: null,
+      status: "coming_soon",
+      watchKey: subject.id + "/book-overview/questions",
+    };
+    return {
+      id: subject.id + "-book-overview",
+      subjectId: subject.id,
+      subject: subject.subject,
+      book: subject.book,
+      chapterNum: 0,
+      title: subject.book,
+      label: "Book Overview",
+      overviewOnly: true,
+      bookOverview: true,
+      href: CLASS6_LIBRARY_BASE + "/" + subject.id + "/book-overview",
+      summary: parts[0],
+      topics: [],
+      questions: emptyQuestions,
+      questionItems: [],
+      parts,
+      readyCount: parts.filter((p) => p.status === "ready").length,
+      totalCount: parts.length,
+    };
+  }
+  if (/^\d{1,2}-\d{1,2}$/.test(chapterParam)) {
+    const [unit, piece] = chapterParam.split("-").map(Number);
+    const parent = subject.chapters.find((c) => c.chapterNum === unit);
+    return parent?.pieces?.find((p) => p.chapterNum === piece) ?? null;
+  }
+  if (!/^\d{1,2}$/.test(chapterParam)) return null;
   return subject.chapters.find((c) => c.chapterNum === Number(chapterParam)) ?? null;
 }
 
@@ -391,7 +507,7 @@ export function getNextClass6Chapter(chapter: LibraryChapter): LibraryChapter | 
   const subjects = getClass6Library();
   const si = subjects.findIndex((s) => s.id === chapter.subjectId);
   if (si < 0) return null;
-  const list = subjects[si].chapters;
+  const list = flattenChapters(subjects[si].chapters);
   const ci = list.findIndex((c) => c.id === chapter.id);
   if (ci >= 0 && ci < list.length - 1) return list[ci + 1];
   for (let i = si + 1; i < subjects.length; i++) {
@@ -404,7 +520,7 @@ export function getPrevClass6Chapter(chapter: LibraryChapter): LibraryChapter | 
   const subjects = getClass6Library();
   const si = subjects.findIndex((s) => s.id === chapter.subjectId);
   if (si < 0) return null;
-  const list = subjects[si].chapters;
+  const list = flattenChapters(subjects[si].chapters);
   const ci = list.findIndex((c) => c.id === chapter.id);
   if (ci > 0) return list[ci - 1];
   for (let i = si - 1; i >= 0; i--) {
@@ -427,6 +543,17 @@ export interface PublicPart {
 export interface PublicChapter {
   id: string;
   chapterNum: number;
+  label?: string;
+  summaryLabel?: string;
+  overviewOnly?: boolean;
+  pieces?: {
+    id: string;
+    label: string;
+    title: string;
+    durationSec?: number;
+    status: NcertVideoStatus;
+    readyCount: number;
+  }[];
   title: string;
   anchorStory?: string;
   summary: PublicPart;
@@ -439,6 +566,7 @@ export interface PublicChapter {
 
 export interface PublicSubject {
   id: string;
+  bookOverviews?: PublicPart[];
   subject: string;
   tabLabel: string;
   book: string;
@@ -464,9 +592,24 @@ export function getClass6PublicLibrary(): PublicSubject[] {
     tabLabel: s.tabLabel,
     book: s.book,
     readyChapters: s.readyChapters,
+    ...(s.bookOverviews ? { bookOverviews: s.bookOverviews.map(publicPart) } : {}),
     chapters: s.chapters.map((c) => ({
       id: c.id,
       chapterNum: c.chapterNum,
+      ...(c.label ? { label: c.label } : {}),
+      ...(c.overviewOnly ? { overviewOnly: true, summaryLabel: c.summary.label } : {}),
+      ...(c.pieces
+        ? {
+            pieces: c.pieces.map((p) => ({
+              id: p.id,
+              label: p.label ?? "Chapter " + p.chapterNum,
+              title: p.title,
+              durationSec: p.summary.durationSec,
+              status: p.summary.status,
+              readyCount: p.readyCount,
+            })),
+          }
+        : {}),
       title: c.title,
       anchorStory: c.anchorStory,
       summary: publicPart(c.summary),

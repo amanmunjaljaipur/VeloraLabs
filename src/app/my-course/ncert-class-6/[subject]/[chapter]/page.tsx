@@ -1,3 +1,4 @@
+import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { auth } from "@/auth";
 import { Class6ChapterView } from "@/components/ncert/Class6ChapterView";
 import {
@@ -24,7 +25,10 @@ export const metadata: Metadata = {
 
 export function generateStaticParams() {
   return getClass6Library().flatMap((s) =>
-    s.chapters.map((c) => ({ subject: s.id, chapter: String(c.chapterNum) })),
+    s.chapters
+      .flatMap((c) => [c, ...(c.pieces ?? [])])
+      .map((c) => ({ subject: s.id, chapter: c.href.split("/").pop()! }))
+      .concat(s.bookOverviews?.length ? [{ subject: s.id, chapter: "book-overview" }] : []),
   );
 }
 
@@ -48,10 +52,10 @@ export default async function MyCourseNcertClass6ChapterPage({
   const next = getNextClass6Chapter(found);
   const prev = getPrevClass6Chapter(found);
   const link = (c: typeof next) =>
-    c ? { href: c.href, subject: c.subject, chapterNum: c.chapterNum, title: c.title } : null;
+    c ? { href: c.href, subject: c.subject, chapterNum: c.chapterNum, title: c.title, label: c.label } : null;
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main className={devanagariFont.variable + " class6-library mx-auto max-w-5xl px-4 py-10 sm:px-6"}>
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading chapter…</p>}>
         <Class6ChapterView chapter={found} prevChapter={link(prev)} nextChapter={link(next)} />
       </Suspense>

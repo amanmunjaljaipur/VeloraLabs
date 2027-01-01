@@ -1143,3 +1143,20 @@ body {
   margin: 0;
   padding-left: 0;
 }
+/* Class 6 library: preserve the existing Latin fonts and supply Devanagari. */
+.class6-library,
+.class6-library *:not(code):not(pre):not(svg):not(svg *) {
+  font-family: var(--font-inter), var(--font-devanagari), system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  letter-spacing: normal;
+}
+.class6-library h1,
+.class6-library h2,
+.class6-library h3,
+.class6-library h4 {
+  font-family: var(--font-display), var(--font-devanagari), system-ui, sans-serif;
+}
+.class6-library #hindi h3,
+.class6-library #sanskrit h3 {
+  line-height: 1.6;
+}

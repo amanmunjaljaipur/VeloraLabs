@@ -1,7 +1,8 @@
+import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
-import { formatDuration, getClass6PublicLibrary } from "@/lib/ncert/class6-library";
+import { class6SubjectAvailable, formatDuration, getClass6PublicLibrary } from "@/lib/ncert/class6-library";
 import { createMetadata } from "@/lib/seo";
 import { BookOpen, CheckCircle2, PlayCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -67,7 +68,7 @@ const CHAPTER_STEPS = [
 export default function SchoolsNcertClass6Page() {
   const library = getClass6PublicLibrary();
   return (
-    <main>
+    <main className={devanagariFont.variable + " class6-library"}>
       <BreadcrumbJsonLd
         currentPath="/schools/ncert-class-6"
         items={[
@@ -139,7 +140,7 @@ export default function SchoolsNcertClass6Page() {
                 className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
               >
                 {subj.tabLabel}
-                {subj.readyChapters === 0 && (
+                {!class6SubjectAvailable(subj) && (
                   <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                     Coming soon
                   </span>
@@ -159,11 +160,35 @@ export default function SchoolsNcertClass6Page() {
                     </h3>
                   </div>
                   <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                    {subj.readyChapters > 0
-                      ? `${subj.readyChapters} of ${subj.chapters.length} chapters ready`
-                      : `${subj.chapters.length} items in roadmap`}
+                    {subj.id === "english"
+                      ? subj.readyChapters + " of " + subj.chapters.length + " unit overviews ready"
+                      : subj.readyChapters > 0 || subj.bookOverviews?.some((o) => o.status === "ready")
+                        ? subj.readyChapters +
+                          " of " +
+                          subj.chapters.length +
+                          (subj.id === "nep-skills-languages" ? " book overviews ready" : " chapters ready")
+                        : subj.chapters.length + " items in roadmap"}
                   </span>
                 </div>
+
+                {subj.bookOverviews && subj.bookOverviews.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="mb-2 text-base font-semibold text-foreground">Book overview</h4>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {subj.bookOverviews.map((o) => (
+                        <li key={o.key} className="flex items-start justify-between gap-3 rounded-xl border border-border/70 bg-background px-3.5 py-2.5 text-sm">
+                          <span className="font-medium text-foreground">{o.title}</span>
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {o.status === "ready"
+                              ? "Ready" + (o.durationSec ? " (" + formatDuration(o.durationSec) + ")" : "")
+                              : "Coming soon"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <h4 className="mt-4 text-base font-semibold text-foreground">Chapters</h4>
+                  </div>
+                )}
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {subj.chapters.map((ch) => {
@@ -178,7 +203,7 @@ export default function SchoolsNcertClass6Page() {
                         <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
                           <div>
                             <p className="font-medium text-foreground">
-                              Ch {ch.chapterNum}: {ch.title}
+                              {ch.label ?? "Ch " + ch.chapterNum}: {ch.title}
                             </p>
                             {ch.anchorStory && (
                               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -186,7 +211,8 @@ export default function SchoolsNcertClass6Page() {
                               </p>
                             )}
                             <p className="mt-1 text-xs text-primary">
-                              What&apos;s inside: {ch.totalCount} videos planned ·{" "}
+                              What&apos;s inside:{" "}
+                              {ch.pieces ? ch.pieces.length + " readings" : ch.totalCount + " videos planned"} ·{" "}
                               <span className="underline">see the plan</span>
                             </p>
                           </div>
@@ -204,15 +230,32 @@ export default function SchoolsNcertClass6Page() {
                         <div className="mt-3 space-y-3 border-t border-border/70 pt-3">
                           <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                              Start Here: Chapter Summary
+                              Start Here: {ch.summaryLabel ?? "Chapter Summary"}
                             </p>
                             <p className="mt-1 text-xs text-muted-foreground">
                               {summaryReady
                                 ? `Ready${summaryLen ? ` · ${summaryLen}` : ""}`
                                 : "Coming soon"}{" "}
-                              — a quick overview of the whole chapter.
+                              — {ch.overviewOnly ? "a quick overview." : "a quick overview of the whole chapter."}
                             </p>
                           </div>
+                          {ch.pieces && (
+                            <div>
+                              <p className="text-xs font-semibold uppercase tracking-wide text-primary">Readings in this Unit</p>
+                              <ul className="mt-1.5 space-y-1">
+                                {ch.pieces.map((p) => (
+                                  <li key={p.id} className="flex items-start justify-between gap-2 text-xs">
+                                    <span className="text-foreground">{p.label} {p.title}</span>
+                                    <span className="shrink-0 text-muted-foreground">
+                                      {p.status === "ready" ? "Ready" : "Coming soon"}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {!ch.overviewOnly && (
+                          <>
                           <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                               Learn Topic by Topic
@@ -260,6 +303,8 @@ export default function SchoolsNcertClass6Page() {
                               </ul>
                             )}
                           </div>
+                          </>
+                          )}
                         </div>
                       </details>
                     );

@@ -1,3 +1,4 @@
+import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { auth } from "@/auth";
 import { Class6LibraryHome } from "@/components/ncert/Class6LibraryHome";
 import { getClass6Library } from "@/lib/ncert/class6-library";
@@ -25,7 +26,7 @@ export default async function MyCourseNcertClass6Page() {
   const subjects = getClass6Library();
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main className={devanagariFont.variable + " class6-library mx-auto max-w-5xl px-4 py-10 sm:px-6"}>
       <p className="text-sm font-medium text-muted-foreground">Private student &amp; school library</p>
       <h1 className="mt-2 text-3xl font-bold text-foreground">
         Class 6 NCERT Chapter Video Library
