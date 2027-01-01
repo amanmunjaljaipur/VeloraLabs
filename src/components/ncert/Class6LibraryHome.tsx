@@ -2,7 +2,7 @@
 
 import { useClass6Progress } from "@/components/ncert/class6-progress";
 import type { LibraryChapter, LibrarySubject } from "@/lib/ncert/class6-library";
-import { formatDuration } from "@/lib/ncert/class6-library";
+import { class6SubjectAvailable, formatDuration } from "@/lib/ncert/class6-library";
 import { CheckCircle2, PlayCircle, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -11,6 +11,8 @@ function chapterMatches(chapter: LibraryChapter, q: string) {
   if (!q) return true;
   const hay = [
     chapter.title,
+    chapter.label ?? "",
+    ...(chapter.pieces ?? []).map((p) => (p.label ?? "") + " " + p.title),
     "chapter " + chapter.chapterNum,
     chapter.subject,
     chapter.anchorStory ?? "",
@@ -59,7 +61,7 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
     >
       <div className="flex items-start justify-between gap-3">
         <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-          Chapter {chapter.chapterNum}
+          {chapter.label ?? "Chapter " + chapter.chapterNum}
         </span>
         <span
           className={
@@ -68,7 +70,7 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
               : "rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
           }
         >
-          {summaryReady ? "Summary ready" : "Coming soon"}
+          {summaryReady ? (chapter.overviewOnly ? chapter.summary.label + " ready" : "Summary ready") : "Coming soon"}
         </span>
       </div>
       <h3 className="mt-3 text-lg font-semibold text-foreground group-hover:text-primary">{chapter.title}</h3>
@@ -79,6 +81,20 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
         {chapter.readyCount} of {chapter.totalCount} videos ready
         {chapter.summary.durationSec ? " · Summary " + formatDuration(chapter.summary.durationSec) : ""}
       </p>
+      {chapter.pieces ? (
+        <ul className="mt-3 space-y-1.5 border-t border-border/70 pt-3 text-sm">
+          {chapter.pieces.map((p) => (
+            <li key={p.id} className="flex items-start justify-between gap-2">
+              <span className="text-foreground">
+                {p.label} {p.title}
+              </span>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                {p.summary.status === "ready" ? "Ready" : "Coming soon"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : chapter.overviewOnly ? null : (
       <p className="mt-1 text-xs text-muted-foreground">
         Summary {summaryReady ? "ready" : "coming soon"} ·{" "}
         {chapter.topics.length > 0
@@ -94,6 +110,7 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
             ? "ready"
             : "coming soon"}
       </p>
+      )}
       <div className="mt-auto">
         <ProgressBar done={done} total={chapter.totalCount} />
       </div>
@@ -110,8 +127,15 @@ export function Class6LibraryHome({ subjects }: { subjects: LibrarySubject[] }) 
   const visibleSubjects = useMemo(() => {
     if (searching) {
       return subjects
-        .map((s) => ({ ...s, chapters: s.chapters.filter((c) => chapterMatches(c, query.trim())) }))
-        .filter((s) => s.chapters.length > 0);
+        .map((s) => ({
+          ...s,
+          chapters: s.chapters.filter((c) => chapterMatches(c, query.trim())),
+          bookOverviews: s.bookOverviews?.filter((o) => {
+            const hay = (o.title + " " + o.label + " " + s.subject + " " + s.book).toLowerCase();
+            return query.trim().toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+          }),
+        }))
+        .filter((s) => s.chapters.length > 0 || Boolean(s.bookOverviews?.length));
     }
     return subjects.filter((s) => s.id === active);
   }, [subjects, active, query, searching]);
@@ -158,7 +182,7 @@ export function Class6LibraryHome({ subjects }: { subjects: LibrarySubject[] }) 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
           {subjects.map((s) => {
             const selected = s.id === active;
-            const anyReady = s.readyChapters > 0;
+            const anyReady = class6SubjectAvailable(s);
             return (
               <button
                 key={s.id}
@@ -204,11 +228,47 @@ export function Class6LibraryHome({ subjects }: { subjects: LibrarySubject[] }) 
               {s.subject} — <span className="font-normal italic">{s.book}</span>
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              {s.readyChapters > 0
-                ? s.readyChapters + " of " + s.chapters.length + " chapter summaries ready"
-                : "Chapter videos coming soon"}
+              {s.id === "english"
+                ? s.readyChapters +
+                  " of " +
+                  s.chapters.length +
+                  " unit overviews ready · " +
+                  s.chapters.flatMap((c) => c.pieces ?? []).filter((p) => p.summary.status === "ready").length +
+                  " of " +
+                  s.chapters.flatMap((c) => c.pieces ?? []).length +
+                  " reading summaries ready"
+                : s.id === "nep-skills-languages"
+                  ? s.readyChapters + " of " + s.chapters.length + " book overviews ready"
+                  : s.readyChapters > 0 || s.bookOverviews?.some((o) => o.status === "ready")
+                    ? s.readyChapters + " of " + s.chapters.length + " chapter summaries ready"
+                    : "Chapter videos coming soon"}
             </p>
           </div>
+          {s.bookOverviews && s.bookOverviews.length > 0 && (
+            <section className="space-y-3" aria-label="Book overview">
+              <h3 className="text-lg font-bold text-foreground">Book overview</h3>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {s.bookOverviews.map((o) => (
+                  <Link
+                    key={o.key}
+                    href={o.href}
+                    className="flex items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-primary/50"
+                  >
+                    <span>
+                      <span className="block text-xs font-semibold text-primary">{o.label}</span>
+                      <span className="mt-1 block font-medium text-foreground">{o.title}</span>
+                    </span>
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {o.status === "ready"
+                        ? (watched.has(o.watchKey) ? "Watched · " : "Ready · ") + (formatDuration(o.durationSec) ?? "")
+                        : "Coming soon"}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+          {s.id === "hindi" && <h3 className="text-lg font-bold text-foreground">Chapters</h3>}
           <div className="grid gap-4 sm:grid-cols-2">
             {s.chapters.map((c) => (
               <ChapterCard key={c.id} chapter={c} watched={watched} />

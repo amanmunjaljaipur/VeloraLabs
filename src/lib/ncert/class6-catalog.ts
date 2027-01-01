@@ -76,6 +76,19 @@ export interface NcertChapter {
   summary?: NcertSummaryVideo;
   topics?: NcertTopicVideo[];
   questions?: NcertQuestionsVideo;
+  /** Optional display label, e.g. "Unit 1" or "1.2". */
+  label?: string;
+  /** Optional label for the starting video, e.g. "Unit Overview". */
+  summaryLabel?: string;
+  /** English reading pieces belonging to a unit. Each has its own chapter page. */
+  pieces?: NcertChapter[];
+  /** Overview-only entries do not show empty topic and question sections. */
+  overviewOnly?: boolean;
+}
+
+export interface NcertBookOverview extends NcertSummaryVideo {
+  id: string;
+  title: string;
 }
 
 export interface NcertSubject {
@@ -84,6 +97,8 @@ export interface NcertSubject {
   book: string;
   priority: string;
   chapters: NcertChapter[];
+  /** Grouped overview videos shown above the individual chapters. */
+  bookOverviews?: NcertBookOverview[];
 }
 
 export const CLASS6_NCERT_DRIVE_FOLDER_URL =
@@ -452,24 +467,94 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
     book: "Poorvi",
     priority: "Humanities",
     chapters: [
-      { id: "eng-u01", chapterNum: 1, title: "Unit 1: Fables and Folk Tales", status: "in-production", driveFileId: null },
-      { id: "eng-u02", chapterNum: 2, title: "Unit 2: Friendship", status: "in-production", driveFileId: null },
-      { id: "eng-u03", chapterNum: 3, title: "Unit 3: Nurturing Nature", status: "in-production", driveFileId: null },
-      { id: "eng-u04", chapterNum: 4, title: "Unit 4: Sports and Wellness", status: "in-production", driveFileId: null },
-      { id: "eng-u05", chapterNum: 5, title: "Unit 5: Culture and Tradition", status: "in-production", driveFileId: null },
+      { id: "eng-u01", chapterNum: 1, title: "Fables and Folk Tales", label: "Unit 1", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1Fcx-OF_0uOxHwcflcQD4uD3WNtpfHSit", duration: "8:46", summary: { driveFileId: "1Fcx-OF_0uOxHwcflcQD4uD3WNtpfHSit", durationSec: 526.29, status: "ready" }, pieces: [
+          { id: "eng-u01-p01", chapterNum: 1, title: "A Bottle of Dew", label: "1.1", status: "in-production", driveFileId: null },
+          { id: "eng-u01-p02", chapterNum: 2, title: "The Raven and the Fox", label: "1.2", status: "in-production", driveFileId: null },
+          { id: "eng-u01-p03", chapterNum: 3, title: "Rama to the Rescue", label: "1.3", status: "in-production", driveFileId: null },
+        ] },
+      { id: "eng-u02", chapterNum: 2, title: "Friendship", label: "Unit 2", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1B8HMgUTYNT0ntp2fBN9gYB5aKMuzwNx3", duration: "7:43", summary: { driveFileId: "1B8HMgUTYNT0ntp2fBN9gYB5aKMuzwNx3", durationSec: 462.6, status: "ready" }, pieces: [
+          { id: "eng-u02-p01", chapterNum: 1, title: "The Unlikely Best Friends", label: "2.1", status: "in-production", driveFileId: null },
+          { id: "eng-u02-p02", chapterNum: 2, title: "A Friend's Prayer", label: "2.2", status: "in-production", driveFileId: null },
+          { id: "eng-u02-p03", chapterNum: 3, title: "The Chair", label: "2.3", status: "in-production", driveFileId: null },
+        ] },
+      { id: "eng-u03", chapterNum: 3, title: "Nurturing Nature", label: "Unit 3", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1k9Zth8LsEOdjC4MctsZiyvgN-2wT8wlO", duration: "7:44", summary: { driveFileId: "1k9Zth8LsEOdjC4MctsZiyvgN-2wT8wlO", durationSec: 464.24, status: "ready" }, pieces: [
+          { id: "eng-u03-p01", chapterNum: 1, title: "Neem Baba", label: "3.1", status: "in-production", driveFileId: null },
+          { id: "eng-u03-p02", chapterNum: 2, title: "What a Bird Thought", label: "3.2", status: "in-production", driveFileId: null },
+          { id: "eng-u03-p03", chapterNum: 3, title: "Spices that Heal Us", label: "3.3", status: "in-production", driveFileId: null },
+        ] },
+      { id: "eng-u04", chapterNum: 4, title: "Sports and Wellness", label: "Unit 4", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1klCDriz_Xj7gpRh9-4Mq_O3aY-y_otWw", duration: "7:51", summary: { driveFileId: "1klCDriz_Xj7gpRh9-4Mq_O3aY-y_otWw", durationSec: 471.17, status: "ready" }, pieces: [
+          { id: "eng-u04-p01", chapterNum: 1, title: "Change of Heart", label: "4.1", status: "in-production", driveFileId: null },
+          { id: "eng-u04-p02", chapterNum: 2, title: "The Winner", label: "4.2", status: "in-production", driveFileId: null },
+          { id: "eng-u04-p03", chapterNum: 3, title: "Yoga—A Way of Life", label: "4.3", status: "in-production", driveFileId: null },
+        ] },
+      { id: "eng-u05", chapterNum: 5, title: "Culture and Tradition", label: "Unit 5", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1M0v_FU51IkZEuHIH1rE14Hf-QRC8gqqt", duration: "7:47", summary: { driveFileId: "1M0v_FU51IkZEuHIH1rE14Hf-QRC8gqqt", durationSec: 466.68, status: "ready" }, pieces: [
+          { id: "eng-u05-p01", chapterNum: 1, title: "Hamara Bharat—Incredible India!", label: "5.1", status: "in-production", driveFileId: null },
+          { id: "eng-u05-p02", chapterNum: 2, title: "The Kites", label: "5.2", status: "in-production", driveFileId: null },
+          { id: "eng-u05-p03", chapterNum: 3, title: "Ila Sachani: Embroidering Dreams with her Feet", label: "5.3", status: "in-production", driveFileId: null },
+          { id: "eng-u05-p04", chapterNum: 4, title: "National War Memorial", label: "5.4", status: "in-production", driveFileId: null },
+        ] },
+    ],
+  },
+  {
+    id: "hindi",
+    subject: "Hindi",
+    book: "Malhar",
+    priority: "Languages",
+    bookOverviews: [
+      { id: "hindi-overview-1", title: "Malhar Overview Part 1: Chapters 1–3", driveFileId: "1loJ1sqIQQo48cAmkdvV95PddeH5p6wgT", status: "ready", durationSec: 470.07 },
+      { id: "hindi-overview-2", title: "Malhar Overview Part 2: Chapters 4–7", driveFileId: "1-qLlbtgw-TC62dyfiyiJwrIDWg43Nhs_", status: "ready", durationSec: 489.69 },
+      { id: "hindi-overview-3", title: "Malhar Overview Part 3: Chapters 8–10", driveFileId: "1YBqhRpjevhVCQPxjTa2rRHF2E0YRaGgx", status: "ready", durationSec: 476.21 },
+      { id: "hindi-overview-4", title: "Malhar Overview Part 4: Chapters 11–13", driveFileId: "1t951yQvlZma1BKP6SCGQVFHbYXmLUQWF", status: "ready", durationSec: 419.46 },
+    ],
+    chapters: [
+      { id: "hindi-ch01", chapterNum: 1, title: "मातृभूमि", status: "in-production", driveFileId: null },
+      { id: "hindi-ch02", chapterNum: 2, title: "गोल", status: "in-production", driveFileId: null },
+      { id: "hindi-ch03", chapterNum: 3, title: "पहली बूँद", status: "in-production", driveFileId: null },
+      { id: "hindi-ch04", chapterNum: 4, title: "हार की जीत", status: "in-production", driveFileId: null },
+      { id: "hindi-ch05", chapterNum: 5, title: "रहीम के दोहे", status: "in-production", driveFileId: null },
+      { id: "hindi-ch06", chapterNum: 6, title: "मेरी माँ", status: "in-production", driveFileId: null },
+      { id: "hindi-ch07", chapterNum: 7, title: "जलाते चलो", status: "in-production", driveFileId: null },
+      { id: "hindi-ch08", chapterNum: 8, title: "सत्रिया और बिहू नृत्य", status: "in-production", driveFileId: null },
+      { id: "hindi-ch09", chapterNum: 9, title: "मैया मैं नहिं माखन खायो", status: "in-production", driveFileId: null },
+      { id: "hindi-ch10", chapterNum: 10, title: "परीक्षा", status: "in-production", driveFileId: null },
+      { id: "hindi-ch11", chapterNum: 11, title: "चेतक की वीरता", status: "in-production", driveFileId: null },
+      { id: "hindi-ch12", chapterNum: 12, title: "हिंद महासागर में छोटा-सा हिंदुस्तान", status: "in-production", driveFileId: null },
+      { id: "hindi-ch13", chapterNum: 13, title: "पेड़ की बात", status: "in-production", driveFileId: null },
+    ],
+  },
+  {
+    id: "sanskrit",
+    subject: "Sanskrit",
+    book: "Deepakam",
+    priority: "Languages",
+    chapters: [
+      { id: "sanskrit-ch01", chapterNum: 1, title: "वयं वर्णमालां पठामः", status: "ready", driveFileId: "1WRVlS9C6uRbREGIRkxr_VEW_TWYAoYdT", duration: "8:18", summary: { driveFileId: "1WRVlS9C6uRbREGIRkxr_VEW_TWYAoYdT", durationSec: 497.7, status: "ready" } },
+      { id: "sanskrit-ch02", chapterNum: 2, title: "संयुक्त-व्यञ्जनानि", status: "ready", driveFileId: "178M7fd5wt9HsfnTsxXRDag_C3k3mAWhx", duration: "7:47", summary: { driveFileId: "178M7fd5wt9HsfnTsxXRDag_C3k3mAWhx", durationSec: 466.72, status: "ready" } },
+      { id: "sanskrit-ch03", chapterNum: 3, title: "एषः कः? एषा का? एतत् किम्?", status: "ready", driveFileId: "1Jza218I6djsGAdDmo03RATasiB_ez4S2", duration: "7:44", summary: { driveFileId: "1Jza218I6djsGAdDmo03RATasiB_ez4S2", durationSec: 464.33, status: "ready" } },
+      { id: "sanskrit-ch04", chapterNum: 4, title: "अहं च त्वं च", status: "ready", driveFileId: "1PNs7A7Z0LE5vzMWhHD6ktOA21_XelAh1", duration: "7:46", summary: { driveFileId: "1PNs7A7Z0LE5vzMWhHD6ktOA21_XelAh1", durationSec: 466.3, status: "ready" } },
+      { id: "sanskrit-ch05", chapterNum: 5, title: "संख्यागणना ननु सरला", status: "ready", driveFileId: "1JQI8JvwOMkQ9WljTefvSP08uQBbK834K", duration: "8:02", summary: { driveFileId: "1JQI8JvwOMkQ9WljTefvSP08uQBbK834K", durationSec: 481.76, status: "ready" } },
+      { id: "sanskrit-ch06", chapterNum: 6, title: "अहं प्रातः उत्तिष्ठामि", status: "ready", driveFileId: "1rdgiNk9gLU9DlyKtf-CDOuuLGqRbpP8J", duration: "8:12", summary: { driveFileId: "1rdgiNk9gLU9DlyKtf-CDOuuLGqRbpP8J", durationSec: 491.64, status: "ready" } },
+      { id: "sanskrit-ch07", chapterNum: 7, title: "शूराः वयं धीराः वयम्", status: "ready", driveFileId: "1IQTZ7sSadH5g1Mb9Rx-2yusHDHndChU7", duration: "7:49", summary: { driveFileId: "1IQTZ7sSadH5g1Mb9Rx-2yusHDHndChU7", durationSec: 468.68, status: "ready" } },
+      { id: "sanskrit-ch08", chapterNum: 8, title: "सः एव महान् चित्रकारः", status: "ready", driveFileId: "1in9YV_GxrR9mfBpCtOMZrnd4MJBp_ha8", duration: "7:54", summary: { driveFileId: "1in9YV_GxrR9mfBpCtOMZrnd4MJBp_ha8", durationSec: 473.83, status: "ready" } },
+      { id: "sanskrit-ch09", chapterNum: 9, title: "अतिथिदेवो भव", status: "ready", driveFileId: "13o0-KzSVoaUrYQ4Od5G7zRxinakyrD31", duration: "7:50", summary: { driveFileId: "13o0-KzSVoaUrYQ4Od5G7zRxinakyrD31", durationSec: 469.91, status: "ready" } },
+      { id: "sanskrit-ch10", chapterNum: 10, title: "बुद्धिः सर्वार्थसाधिका", status: "ready", driveFileId: "1urRALriohm-QvvlW5-hopkLuTfXk7d85", duration: "7:56", summary: { driveFileId: "1urRALriohm-QvvlW5-hopkLuTfXk7d85", durationSec: 475.78, status: "ready" } },
+      { id: "sanskrit-ch11", chapterNum: 11, title: "यः जानाति सः पण्डितः", status: "ready", driveFileId: "1fgVMr7EN4XxFUpTqCVN_eJm5G91-XnZp", duration: "8:02", summary: { driveFileId: "1fgVMr7EN4XxFUpTqCVN_eJm5G91-XnZp", durationSec: 481.51, status: "ready" } },
+      { id: "sanskrit-ch12", chapterNum: 12, title: "त्वम् आपणं गच्छ", status: "ready", driveFileId: "1cTEQyVtfaZIv5pVzk6pREj6wjrUb6_Km", duration: "7:55", summary: { driveFileId: "1cTEQyVtfaZIv5pVzk6pREj6wjrUb6_Km", durationSec: 475.36, status: "ready" } },
+      { id: "sanskrit-ch13", chapterNum: 13, title: "पृथिव्यां त्रीणि रत्नानि", status: "ready", driveFileId: "1tVCPufw7-29mss5PpkRfqUyJAbtct6E7", duration: "7:55", summary: { driveFileId: "1tVCPufw7-29mss5PpkRfqUyJAbtct6E7", durationSec: 474.94, status: "ready" } },
+      { id: "sanskrit-ch14", chapterNum: 14, title: "आलस्यं हि मनुष्याणां शरीरस्थः महान् रिपुः", status: "ready", driveFileId: "1XYjMSt98zg84TR_TerrBqDCCMAibUGSP", duration: "7:49", summary: { driveFileId: "1XYjMSt98zg84TR_TerrBqDCCMAibUGSP", durationSec: 469.05, status: "ready" } },
+      { id: "sanskrit-ch15", chapterNum: 15, title: "माधवस्य प्रियम् अङ्गम्", status: "ready", driveFileId: "1vclBgDPrnUMltqtt4OmHD8MAHIfTGS0J", duration: "7:52", summary: { driveFileId: "1vclBgDPrnUMltqtt4OmHD8MAHIfTGS0J", durationSec: 472.34, status: "ready" } },
+      { id: "sanskrit-ch16", chapterNum: 16, title: "वृक्षाः सत्पुरुषाः इव", status: "ready", driveFileId: "1EOJFMg8osyTIqMxsUYiQXFegGZwc02BA", duration: "7:53", summary: { driveFileId: "1EOJFMg8osyTIqMxsUYiQXFegGZwc02BA", durationSec: 472.57, status: "ready" } },
     ],
   },
   {
     id: "nep-skills-languages",
-    subject: "NEP Skill Books & Languages",
-    book: "Kaushal Bodh, Khel Yatra, Kriti-I, Malhar & Deepakam",
-    priority: "Skill & Languages",
+    subject: "Skill Books",
+    book: "Kaushal Bodh, Khel Yatra & Kriti-I",
+    priority: "NEP Skills",
     chapters: [
-      { id: "nep-kb", chapterNum: 1, title: "Kaushal Bodh (Vocational Education — 6 Projects)", status: "in-production", driveFileId: null },
-      { id: "nep-ky", chapterNum: 2, title: "Khel Yatra (Physical Education & Well-being — 5 Units)", status: "in-production", driveFileId: null },
-      { id: "nep-kr", chapterNum: 3, title: "Kriti-I (Arts — Visual Arts, Music, Dance & Theatre)", status: "in-production", driveFileId: null },
-      { id: "lang-hi", chapterNum: 4, title: "Malhar (Hindi — 13 Chapters)", status: "in-production", driveFileId: null },
-      { id: "lang-sa", chapterNum: 5, title: "Deepakam (Sanskrit — 16 Chapters)", status: "in-production", driveFileId: null },
+      { id: "nep-kb", chapterNum: 1, title: "Kaushal Bodh", label: "Book Overview", summaryLabel: "Book Overview", overviewOnly: true, status: "ready", driveFileId: "1RLxMy-lhmfAn_5hjg2MhlUvtiD1YDogK", duration: "7:45", summary: { driveFileId: "1RLxMy-lhmfAn_5hjg2MhlUvtiD1YDogK", durationSec: 464.54, status: "ready" } },
+      { id: "nep-ky", chapterNum: 2, title: "Khel Yatra", label: "Book Overview", summaryLabel: "Book Overview", overviewOnly: true, status: "ready", driveFileId: "1THhsTyS5gDv_eVAlyqwvXrwnwK695h5h", duration: "8:00", summary: { driveFileId: "1THhsTyS5gDv_eVAlyqwvXrwnwK695h5h", durationSec: 479.87, status: "ready" } },
+      { id: "nep-kr", chapterNum: 3, title: "Kriti-I", label: "Book Overview", summaryLabel: "Book Overview", overviewOnly: true, status: "ready", driveFileId: "1Kar9YzPRMtXyv7OYS7yOW9unmLgED3P-", duration: "7:47", summary: { driveFileId: "1Kar9YzPRMtXyv7OYS7yOW9unmLgED3P-", durationSec: 467.37, status: "ready" } },
     ],
   },
 ];

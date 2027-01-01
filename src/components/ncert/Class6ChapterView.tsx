@@ -24,6 +24,7 @@ import { useEffect, useMemo } from "react";
 
 interface ChapterLink {
   href: string;
+  label?: string;
   subject: string;
   chapterNum: number;
   title: string;
@@ -147,8 +148,13 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
           {chapter.subject} — {chapter.book}
         </p>
         <h1 className="mt-1 text-3xl font-bold text-foreground">
-          Chapter {chapter.chapterNum}: {chapter.title}
+          {chapter.label ?? "Chapter " + chapter.chapterNum}: {chapter.title}
         </h1>
+        {chapter.parentHref && (
+          <Link href={chapter.parentHref} className="mt-2 inline-block text-sm font-medium text-primary underline">
+            Back to unit overview
+          </Link>
+        )}
         {chapter.anchorStory && (
           <p className="mt-2 text-sm text-muted-foreground">
             <span className="font-medium text-foreground">Anchor story:</span> {chapter.anchorStory}
@@ -182,7 +188,7 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
               <SessionDriveVideo
                 key={current.watchKey}
                 driveFileId={current.driveFileId}
-                title={chapter.subject + " Chapter " + chapter.chapterNum + ": " + current.title}
+                title={chapter.subject + " " + (chapter.label ?? "Chapter " + chapter.chapterNum) + ": " + current.title}
               />
             ) : (
               <div className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/40 p-6 text-center">
@@ -331,7 +337,7 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
             <div>
               <p className="text-sm font-semibold text-primary">Up next</p>
               <p className="text-sm text-foreground">
-                {nextChapter.subject} · Chapter {nextChapter.chapterNum}: {nextChapter.title}
+                {nextChapter.subject} · {nextChapter.label ?? "Chapter " + nextChapter.chapterNum}: {nextChapter.title}
               </p>
             </div>
           </div>
@@ -343,16 +349,46 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-foreground">1. Start Here: Chapter Summary</h2>
-          <p className="text-xs text-muted-foreground">A quick overview of the whole chapter.</p>
-          <PartRow
-            chapter={chapter}
-            part={chapter.summary}
-            current={current?.key === "summary"}
-            watched={watched.has(chapter.summary.watchKey)}
-          />
+          <h2 className="text-lg font-bold text-foreground">
+            {chapter.bookOverview ? "Book overview" : "1. Start Here: " + chapter.summary.label}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {chapter.overviewOnly ? "A quick overview." : "A quick overview of the whole chapter."}
+          </p>
+          {(chapter.bookOverview ? chapter.parts : [chapter.summary]).map((p) => (
+            <PartRow
+              key={p.key}
+              chapter={chapter}
+              part={p}
+              current={current?.key === p.key}
+              watched={watched.has(p.watchKey)}
+            />
+          ))}
         </section>
 
+        {chapter.pieces && (
+          <section className="space-y-3 lg:col-span-2">
+            <h2 className="text-lg font-bold text-foreground">2. Readings in this Unit</h2>
+            <div className="space-y-2">
+              {chapter.pieces.map((p) => (
+                <Link
+                  key={p.id}
+                  href={p.href}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-background px-3.5 py-2.5 text-sm transition hover:bg-muted"
+                >
+                  <span>
+                    <span className="block text-xs font-semibold text-primary">{p.label}</span>
+                    <span className="block font-medium text-foreground">{p.title}</span>
+                  </span>
+                  <StatusPill part={p.summary} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!chapter.overviewOnly && (
+        <>
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-foreground">2. Learn Topic by Topic</h2>
           <p className="text-xs text-muted-foreground">Each topic explained slowly, one video at a time.</p>
@@ -394,6 +430,8 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
             </p>
           )}
         </section>
+        </>
+        )}
       </div>
     </div>
   );
