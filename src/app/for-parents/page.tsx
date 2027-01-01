@@ -1,3 +1,4 @@
+import { ClassGuideLinks } from "@/components/sections/ClassGuidePage";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LazyYouTube } from "@/components/free-course/LazyYouTube";
@@ -253,6 +254,18 @@ export default function ForParentsPage() {
                 </span>
               </Link>
             </div>
+          </div>
+
+          <div data-t19="class-guides">
+            <h2 className="mb-5 text-2xl font-semibold text-foreground">AI courses for Classes 8, 9 and 10</h2>
+            <ClassGuideLinks />
+            <h3 className="mt-8 text-lg font-semibold text-foreground">Latest free lessons and activities</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-text-secondary">
+              <li><Link href="/free-course" className={linkClass}>Free AI Basics course for Classes 6–12</Link></li>
+              <li><Link href="/blog/ai-activities-for-class-6-at-home" className={linkClass}>AI activities for Class 6 at home</Link></li>
+              <li><Link href="/blog/free-ai-lessons-for-kids-this-week" className={linkClass}>Free AI lessons for kids this week</Link></li>
+              <li><Link href="/blog/ai-course-for-class-8-students-parents-guide" className={linkClass}>AI course for Class 8 students: a parent&apos;s guide</Link></li>
+            </ul>
           </div>
 
           <RecentParentGuides marker="t30-for-parents" />
