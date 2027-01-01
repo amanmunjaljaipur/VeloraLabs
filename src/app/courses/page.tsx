@@ -1,3 +1,4 @@
+import { ClassGuideLinks } from "@/components/sections/ClassGuidePage";
 
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -112,6 +113,20 @@ export default function CoursesPage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="pb-12 md:pb-16" data-t19="courses-class-guides">
+        <div className="container-verlin">
+          <h2 className="text-2xl font-semibold text-foreground">AI learning for Classes 8, 9 and 10</h2>
+          <p className="mt-2 mb-6 text-text-secondary">Parent guides to what your child can practise at each stage.</p>
+          <ClassGuideLinks />
+          <p className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <Link href="/free-course" className="text-teal hover:underline">Free AI Basics course</Link>
+            <Link href="/blog/ai-course-for-class-8-students-parents-guide" className="text-teal hover:underline">Class 8 parent guide</Link>
+            <Link href="/blog/free-ai-lessons-for-kids-this-week" className="text-teal hover:underline">Free AI lessons for this week</Link>
+            <Link href="/blog/ai-activities-for-class-6-at-home" className="text-teal hover:underline">AI activities for Class 6 at home</Link>
+          </p>
         </div>
       </section>
 
