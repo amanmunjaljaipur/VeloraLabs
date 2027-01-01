@@ -1,7 +1,7 @@
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
-import { CLASS6_NCERT_SUBJECTS } from "@/lib/ncert/class6-catalog";
+import { formatDuration, getClass6PublicLibrary } from "@/lib/ncert/class6-library";
 import { createMetadata } from "@/lib/seo";
 import { BookOpen, CheckCircle2, PlayCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -49,7 +49,23 @@ const INSIDE_EACH_CHAPTER = [
   "5-question rapid-fire recap quiz with explained answers",
 ];
 
+const CHAPTER_STEPS = [
+  {
+    title: "Start Here: Chapter Summary",
+    body: "A short overview of the whole chapter, built around one familiar story, so students see the big picture before the details.",
+  },
+  {
+    title: "Learn Topic by Topic",
+    body: "One video for each topic in the chapter, taught slowly at a teacher's pace with step-by-step diagrams and the same story example.",
+  },
+  {
+    title: "Practice: Questions",
+    body: "A chapter questions video that solves the exercise questions step by step, with a list so students can jump straight to any question.",
+  },
+];
+
 export default function SchoolsNcertClass6Page() {
+  const library = getClass6PublicLibrary();
   return (
     <main>
       <BreadcrumbJsonLd
@@ -105,56 +121,140 @@ export default function SchoolsNcertClass6Page() {
             </div>
           </div>
 
-          <div className="mt-6 space-y-6">
-            {CLASS6_NCERT_SUBJECTS.map((subj) => {
-              const readyCount = subj.chapters.filter((c) => c.status === "ready").length;
-              return (
-                <div key={subj.id} className="rounded-2xl border border-border bg-card p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <BookOpen className="h-5 w-5 text-primary" />
-                      <h3 className="text-lg font-semibold text-foreground">
-                        {subj.subject} — <span className="italic font-normal">{subj.book}</span>
-                      </h3>
-                    </div>
-                    <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                      {readyCount > 0
-                        ? `${readyCount} of ${subj.chapters.length} chapters ready`
-                        : `${subj.chapters.length} items in roadmap`}
-                    </span>
-                  </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {CHAPTER_STEPS.map((step, i) => (
+              <div key={step.title} className="rounded-2xl border border-border bg-card p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary">Step {i + 1}</p>
+                <h3 className="mt-1 text-base font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
 
-                  <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                    {subj.chapters.map((ch) => (
-                      <div
-                        key={ch.id}
-                        className="flex items-start justify-between gap-3 rounded-xl border border-border/70 bg-background px-3.5 py-2.5 text-sm"
-                      >
-                        <div>
-                          <p className="font-medium text-foreground">
-                            Ch {ch.chapterNum}: {ch.title}
-                          </p>
-                          {ch.anchorStory && (
-                            <p className="mt-0.5 text-xs text-muted-foreground">
-                              Anchor story: {ch.anchorStory}
-                            </p>
-                          )}
-                        </div>
-                        <span
-                          className={
-                            ch.status === "ready"
-                              ? "shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
-                              : "shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
-                          }
-                        >
-                          {ch.status === "ready" ? `Ready (${ch.duration})` : "Planned"}
-                        </span>
-                      </div>
-                    ))}
+          <nav aria-label="Subjects" className="mt-8 flex flex-wrap gap-2">
+            {library.map((subj) => (
+              <a
+                key={subj.id}
+                href={`#${subj.id}`}
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition hover:bg-muted"
+              >
+                {subj.tabLabel}
+                {subj.readyChapters === 0 && (
+                  <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Coming soon
+                  </span>
+                )}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-6 space-y-6">
+            {library.map((subj) => (
+              <div key={subj.id} id={subj.id} className="scroll-mt-24 rounded-2xl border border-border bg-card p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <BookOpen className="h-5 w-5 text-primary" />
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {subj.subject} — <span className="italic font-normal">{subj.book}</span>
+                    </h3>
                   </div>
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                    {subj.readyChapters > 0
+                      ? `${subj.readyChapters} of ${subj.chapters.length} chapters ready`
+                      : `${subj.chapters.length} items in roadmap`}
+                  </span>
                 </div>
-              );
-            })}
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {subj.chapters.map((ch) => {
+                    const summaryReady = ch.summary.status === "ready";
+                    const summaryLen = formatDuration(ch.summary.durationSec);
+                    const topicReady = ch.topics.filter((t) => t.status === "ready").length;
+                    return (
+                      <details
+                        key={ch.id}
+                        className="group rounded-xl border border-border/70 bg-background px-3.5 py-2.5 text-sm"
+                      >
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
+                          <div>
+                            <p className="font-medium text-foreground">
+                              Ch {ch.chapterNum}: {ch.title}
+                            </p>
+                            {ch.anchorStory && (
+                              <p className="mt-0.5 text-xs text-muted-foreground">
+                                Anchor story: {ch.anchorStory}
+                              </p>
+                            )}
+                            <p className="mt-1 text-xs text-primary">
+                              What&apos;s inside: {ch.totalCount} videos planned ·{" "}
+                              <span className="underline">see the plan</span>
+                            </p>
+                          </div>
+                          <span
+                            className={
+                              summaryReady
+                                ? "shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+                                : "shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
+                            }
+                          >
+                            {summaryReady ? `Ready${summaryLen ? ` (${summaryLen})` : ""}` : "Planned"}
+                          </span>
+                        </summary>
+
+                        <div className="mt-3 space-y-3 border-t border-border/70 pt-3">
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                              Start Here: Chapter Summary
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {summaryReady
+                                ? `Ready${summaryLen ? ` · ${summaryLen}` : ""}`
+                                : "Coming soon"}{" "}
+                              — a quick overview of the whole chapter.
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                              Learn Topic by Topic
+                            </p>
+                            {ch.topics.length > 0 ? (
+                              <>
+                                <p className="mt-1 text-xs text-muted-foreground">
+                                  {topicReady} of {ch.topics.length} topic videos ready
+                                </p>
+                                <ul className="mt-1.5 space-y-1">
+                                  {ch.topics.map((t) => (
+                                    <li key={t.key} className="flex items-start justify-between gap-2 text-xs">
+                                      <span className="text-foreground">
+                                        {t.key} {t.title}
+                                      </span>
+                                      <span className="shrink-0 text-muted-foreground">
+                                        {t.status === "ready" ? "Ready" : "Coming soon"}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            ) : (
+                              <p className="mt-1 text-xs text-muted-foreground">Topic videos coming soon</p>
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                              Practice: Questions
+                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {ch.questions.status === "ready" ? "Ready" : "Coming soon"} — every exercise
+                              question solved step by step.
+                            </p>
+                          </div>
+                        </div>
+                      </details>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -171,7 +271,7 @@ export default function SchoolsNcertClass6Page() {
                 Request a demo for your school
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                We tailor access and implementation to your school's timetable and classes. Book a free live intro session or write to us directly at{" "}
+                We tailor access and implementation to your school&apos;s timetable and classes. Book a free live intro session or write to us directly at{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary underline">
                   {CONTACT_EMAIL}
                 </a>{" "}
