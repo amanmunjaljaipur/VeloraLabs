@@ -190,6 +190,8 @@ export interface LibraryPart {
   status: NcertVideoStatus;
   /** Stable key for localStorage watched state. */
   watchKey: string;
+  /** Jump list for one part of a split Questions video. */
+  questionItems?: NcertQuestionItem[];
 }
 
 export interface LibraryChapter {
@@ -205,6 +207,8 @@ export interface LibraryChapter {
   summary: LibraryPart;
   topics: LibraryPart[];
   questions: LibraryPart;
+  /** Present only when the Questions video is split into parts. */
+  questionParts?: LibraryPart[];
   questionItems: NcertQuestionItem[];
   parts: LibraryPart[];
   readyCount: number;
@@ -295,7 +299,7 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
 
   const q = chapter.questions;
   const qReady = Boolean(q && q.status === "ready" && q.driveFileId);
-  const questions: LibraryPart = {
+  const singleQuestions: LibraryPart = {
     key: "questions",
     kind: "questions",
     label: "Questions",
@@ -306,7 +310,36 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     watchKey: watchPrefix + "questions",
   };
 
-  const parts = [summary, ...topics, questions];
+  let questions: LibraryPart = singleQuestions;
+  let questionParts: LibraryPart[] | undefined;
+  if (q?.parts && q.parts.length > 0) {
+    questionParts = [...q.parts]
+      .sort((a, b) => a.part - b.part)
+      .map((p) => {
+        const ready = p.status === "ready" && Boolean(p.driveFileId);
+        const key = "questions-part" + p.part;
+        return {
+          key,
+          kind: "questions" as const,
+          label: "Questions Part " + p.part,
+          title: p.title || "Chapter " + chapter.chapterNum + " Questions: " + chapter.title,
+          durationSec: p.durationSec,
+          driveFileId: ready ? (p.driveFileId ?? null) : null,
+          status: (ready ? "ready" : "coming_soon") as NcertVideoStatus,
+          watchKey: watchPrefix + key,
+          questionItems: ready ? (p.items ?? []) : [],
+        };
+      });
+    const firstReady = questionParts.find((p) => p.status === "ready");
+    questions = {
+      ...singleQuestions,
+      driveFileId: firstReady?.driveFileId ?? null,
+      durationSec: questionParts.reduce((n, p) => n + (p.durationSec ?? 0), 0) || undefined,
+      status: firstReady ? "ready" : "coming_soon",
+    };
+  }
+
+  const parts = [summary, ...topics, ...(questionParts ?? [questions])];
   return {
     id: chapter.id,
     subjectId: subject.id,
@@ -320,6 +353,7 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     summary,
     topics,
     questions,
+    ...(questionParts ? { questionParts } : {}),
     questionItems: q?.items ?? [],
     parts,
     readyCount: parts.filter((p) => p.status === "ready").length,
@@ -398,6 +432,7 @@ export interface PublicChapter {
   summary: PublicPart;
   topics: PublicPart[];
   questions: PublicPart;
+  questionParts?: PublicPart[];
   readyCount: number;
   totalCount: number;
 }
@@ -437,6 +472,7 @@ export function getClass6PublicLibrary(): PublicSubject[] {
       summary: publicPart(c.summary),
       topics: c.topics.map(publicPart),
       questions: publicPart(c.questions),
+      ...(c.questionParts ? { questionParts: c.questionParts.map(publicPart) } : {}),
       readyCount: c.readyCount,
       totalCount: c.totalCount,
     })),

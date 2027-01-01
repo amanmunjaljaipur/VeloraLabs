@@ -42,11 +42,23 @@ export interface NcertQuestionItem {
   startSec: number;
 }
 
+export interface NcertQuestionPart {
+  /** Part number, starting at 1. */
+  part: number;
+  title?: string;
+  driveFileId?: string | null;
+  durationSec?: number;
+  status: NcertVideoStatus;
+  items?: NcertQuestionItem[];
+}
+
 export interface NcertQuestionsVideo {
   driveFileId?: string | null;
   durationSec?: number;
   status: NcertVideoStatus;
   items?: NcertQuestionItem[];
+  /** Used when the chapter's Questions video is split into several parts. */
+  parts?: NcertQuestionPart[];
 }
 
 export interface NcertChapter {
@@ -118,6 +130,28 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         kidStudioApp: "Diya's Botanical Garden Explorer",
         status: "ready",
         driveFileId: "1MQVH7wFJ89es3qyUqVmwnekPqk_K_l2V",
+        topics: [
+          { id: "2.1", title: "Diversity in Plants and Animals Around Us", status: "ready", durationSec: 561.5, driveFileId: "1fo5J6ts8Dgca1E35uPoVI3IRwdfuzOX9" },
+          { id: "2.2", title: "How to Group Plants and Animals?", status: "ready", durationSec: 586.06, driveFileId: "12AYLBWbgT77M0q0Ws86zs_J-WFWyBIm7" },
+          { id: "2.3", title: "Plants and Animals in Different Surroundings", status: "ready", durationSec: 591.94, driveFileId: "1zYo2htSJ46PA7EUxGif3s7W12EBxIZ0e" },
+        ],
+        questions: {
+          driveFileId: "1wuXTUSp1XdWbSOlo-VimqCqaSlxUgtnV",
+          durationSec: 302.28,
+          status: "ready",
+          items: [
+            { num: 1, label: "NCERT Q1 (p. 31)", startSec: 28.63 },
+            { num: 2, label: "NCERT Q2 (p. 31)", startSec: 51.34 },
+            { num: 3, label: "NCERT Q3 (p. 31)", startSec: 78.55 },
+            { num: 4, label: "NCERT Q4 (p. 31–32)", startSec: 98.71 },
+            { num: 5, label: "NCERT Q5 (p. 32)", startSec: 122.23 },
+            { num: 6, label: "NCERT Q6 (p. 32)", startSec: 150.05 },
+            { num: 7, label: "NCERT Q7 (p. 32)", startSec: 174.74 },
+            { num: 8, label: "NCERT Q8 (p. 32)", startSec: 199.15 },
+            { num: 9, label: "NCERT Q9 (p. 33)", startSec: 226.42 },
+            { num: 10, label: "NCERT Q10 (p. 33)", startSec: 254.78 },
+          ],
+        },
       },
       {
         id: "sci-ch03",
@@ -217,6 +251,57 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         kidStudioApp: "Ayaan's Angle & Clock Lab",
         status: "ready",
         driveFileId: "1hO-fLiwnZ2LV1r6dDH5TYeRM2k5tKD-s",
+        topics: [
+          { id: "2.1", title: "Point", status: "ready", durationSec: 530.95, driveFileId: "1ghQEPuyngDMocvPAxg1es2_Z9JOOXxyk" },
+          { id: "2.2", title: "Line Segment", status: "ready", durationSec: 532.18, driveFileId: "11gxlx5n6RxrDd-nZvwkblJobjsV7TIGt" },
+          { id: "2.3", title: "Line", status: "ready", durationSec: 530.78, driveFileId: "1Nx9Pl1bmwrDJTmn8TUNkn-xhJoA0QLd1" },
+          { id: "2.4", title: "Ray", status: "ready", durationSec: 552.84, driveFileId: "1bycVvBQwjEHJdoS5RMOSm8T4HB0c4wFo" },
+          { id: "2.5", title: "Angle", status: "ready", durationSec: 550.01, driveFileId: "1pntaB86phdvLCEmVzWbjJIXlMwBUCihl" },
+          { id: "2.6", title: "Comparing Angles", status: "ready", durationSec: 566.52, driveFileId: "15viZ9Blzxj8AeGblB5JpbeHiBKPV4Yz-" },
+          { id: "2.7", title: "Making Rotating Arms", status: "ready", durationSec: 543.05, driveFileId: "18P5zZ_A-dcDmrXrzoT6ZAeDRjynkbe5L" },
+          { id: "2.8", title: "Special Types of Angles", status: "ready", durationSec: 572.64, driveFileId: "1G63TjRffRWlcaXr97rRxJ3eVv_b3ixOD" },
+          { id: "2.9", title: "Measuring Angles", status: "ready", durationSec: 663.12, driveFileId: "1M5QfuEjPbxvH2nI6EUbQxs35GifaI8Ru" },
+          { id: "2.10", title: "Drawing Angles", status: "ready", durationSec: 621.17, driveFileId: "1aoXaqg3oysCAGAcQQOtSbQG1gxiZXdcx" },
+          { id: "2.11", title: "Types of Angles and their Measures", status: "ready", durationSec: 714.34, driveFileId: "1uQKrbHMagAvdqd2SLc-HKve1HLJwu8Im" },
+        ],
+        questions: {
+          status: "ready",
+          parts: [
+            {
+              part: 1,
+              title: "Sec 2.1–2.8",
+              driveFileId: "1XtNzL_y_guNt2ckWMbPi9FdYlFsBTgna",
+              durationSec: 310.82,
+              status: "ready",
+              items: [
+                { num: 1, label: "Sec 2.4 • Q1–Q2 (p. 15)", startSec: 32.28 },
+                { num: 2, label: "Sec 2.4 • Q3–Q4 (p. 15)", startSec: 65.64 },
+                { num: 3, label: "Sec 2.4 • Q5–Q6 (p. 16)", startSec: 98.83 },
+                { num: 4, label: "Sec 2.5 • Q1–Q4 (p. 19)", startSec: 135.34 },
+                { num: 5, label: "Sec 2.5 • Q5–Q6 (p. 19)", startSec: 164.35 },
+                { num: 6, label: "Sec 2.6 • Q1–Q3 (p. 23)", startSec: 199.39 },
+                { num: 7, label: "Sec 2.8 • p. 28–29 Q4", startSec: 232.44 },
+                { num: 8, label: "Sec 2.8 • p. 31 Q2–Q4", startSec: 257.35 },
+              ],
+            },
+            {
+              part: 2,
+              title: "Sec 2.9–2.11",
+              driveFileId: "1MURjLa3GemGmYgoWRQfEafqjHBQ8OAIy",
+              durationSec: 321.94,
+              status: "ready",
+              items: [
+                { num: 1, label: "Sec 2.9 • p. 35–36 Q1", startSec: 29.98 },
+                { num: 2, label: "Sec 2.9 • p. 40 Think & Q1–Q4", startSec: 67.22 },
+                { num: 3, label: "Sec 2.9 • p. 40 Q5–Q7", startSec: 105.1 },
+                { num: 4, label: "Sec 2.9 • p. 45 Q1–Q4", startSec: 146.26 },
+                { num: 5, label: "Sec 2.11 • p. 52 Q2 & Explore", startSec: 182.3 },
+                { num: 6, label: "Sec 2.11 • p. 53 Q3–Q5", startSec: 217.58 },
+                { num: 7, label: "Sec 2.11 • p. 53 Q6–Q7", startSec: 255.34 },
+              ],
+            },
+          ],
+        },
       },
       { id: "math-ch03", chapterNum: 3, title: "Number Play", duration: "8:28", status: "ready", driveFileId: "11dt9cmod0VfyoTcIQFy94U89fAH9RLG0" },
       { id: "math-ch04", chapterNum: 4, title: "Data Handling and Presentation", duration: "7:55", status: "ready", driveFileId: "1L-mWLcIDEBuU_M-V9sZ_W5Y5v6ZajSzJ" },
