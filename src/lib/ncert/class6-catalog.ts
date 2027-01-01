@@ -93,6 +93,21 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         kidStudioApp: "Aarav's Science Detective Lab",
         status: "ready",
         driveFileId: "1SE_CbPUFXWHuKts2dKOytNAgeT-TfPkX",
+        topics: [
+          { id: "1.1", title: "What Is Science & How Curiosity Works", durationSec: 557.47, driveFileId: "1AGXa5TuC-Xq0qJWcjFXreRXewF0rB980", status: "ready" },
+          { id: "1.2", title: "Observing, Questioning & the Scientific Method", durationSec: 542.04, driveFileId: "1pGY1euGGRDN6-m7bQiUjc8DdM8y43Lcf", status: "ready" },
+        ],
+        questions: {
+          driveFileId: "1WpUsVygtpHZGAh09bEYI7gm_r9KLGaNf",
+          durationSec: 251.23,
+          status: "ready",
+          items: [
+            { num: 1, label: "NCERT Activity 1.1 (p. 5)", startSec: 30.84 },
+            { num: 2, label: "NCERT Activity 1.2 (p. 6)", startSec: 83.47 },
+            { num: 3, label: "NCERT Activity 1.3 (p. 7)", startSec: 137.35 },
+            { num: 4, label: "Chapter 1 Core Check (p. 2 & 7)", startSec: 185.14 },
+          ],
+        },
       },
       {
         id: "sci-ch02",
@@ -167,6 +182,31 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         kidStudioApp: "Meera's Diya Pattern Studio",
         status: "ready",
         driveFileId: "1ElA6oi_KzlxDxQa0hYTiGBiMQziBekok",
+        topics: [
+          { id: "1.1", title: "What is Mathematics?", status: "ready", durationSec: 641.4, driveFileId: "13BVSIfUtOCfKfUZ4ohycF3MDFkfVFcZM" },
+          { id: "1.2", title: "Patterns in Numbers", status: "ready", durationSec: 627.6, driveFileId: "1emXYHO0HsoSDT0v7kgR5doCwox0lGTaI" },
+          { id: "1.3", title: "Visualising Number Sequences", status: "ready", durationSec: 584.09, driveFileId: "14dEvVYO-i5DtHHGxDmsLk0ReRO-cG031" },
+          { id: "1.4", title: "Relations among Number Sequences", status: "ready", durationSec: 584.3, driveFileId: "1TLWqAkw7OLBL18NAryUTAdGIlzl2mgOA" },
+          { id: "1.5", title: "Patterns in Shapes", status: "ready", durationSec: 539.78, driveFileId: "1ZXAUq986_smBhc_yLAD5gETHuj5CgmIL" },
+          { id: "1.6", title: "Relation to Number Sequences", status: "ready", durationSec: 555.67, driveFileId: "18LIP_kHjANwhAB20tQBzOlkKESGD2YU6" },
+        ],
+        questions: {
+          driveFileId: "14E2fWndBwAdCdOZW6KoF9nfSaq7qwYOw",
+          durationSec: 542.54,
+          status: "ready",
+          items: [
+            { num: 1, label: "Sec 1.1 • Q1–Q2 (p. 2)", startSec: 33.86 },
+            { num: 2, label: "Sec 1.2 • Q1–Q2a (p. 3)", startSec: 81.77 },
+            { num: 3, label: "Sec 1.2 • Q1–Q2b (p. 3)", startSec: 123.89 },
+            { num: 4, label: "Sec 1.3 • Q1–Q3 (p. 5)", startSec: 175.66 },
+            { num: 5, label: "Sec 1.3 • Q4–Q5 (p. 5–6)", startSec: 214.7 },
+            { num: 6, label: "Sec 1.4 • Q1–Q2 (p. 7–8)", startSec: 261.67 },
+            { num: 7, label: "Sec 1.4 • Q3–Q5 (p. 8)", startSec: 302.09 },
+            { num: 8, label: "Sec 1.4 • Q6–Q9 (p. 8–9)", startSec: 356.66 },
+            { num: 9, label: "Sec 1.5 • Q1–Q2 (p. 10)", startSec: 415.1 },
+            { num: 10, label: "Sec 1.6 • Q1–Q5 (p. 11–12)", startSec: 450.7 },
+          ],
+        },
       },
       {
         id: "math-ch02",
