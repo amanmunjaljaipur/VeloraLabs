@@ -1,5 +1,10 @@
 import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
+import { NcertClassPicker } from "@/components/ncert/NcertClassPicker";
+import { NcertSearch } from "@/components/ncert/NcertSearch";
+import { ncertAvailability } from "@/components/ncert/NcertPublicClassPage";
+import { getNcertSearchIndex } from "@/lib/ncert/ncert-classes";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { class6SubjectAvailable, formatDuration, getClass6PublicLibrary } from "@/lib/ncert/class6-library";
@@ -83,6 +88,20 @@ export default function SchoolsNcertClass6Page() {
         title="NCERT Class 6 Chapter Videos + Kid Coding Studio"
         subtitle="A concept-first NCERT learning stack designed for Indian schools — helping Class 6 students genuinely understand every chapter through relatable stories, original diagrams, worked exam questions, and interactive mini-apps."
       />
+
+      <section className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
+        <NcertClassPicker current={6} mode="public" available={ncertAvailability()} />
+        <div className="mt-4">
+          <Suspense fallback={null}>
+            <NcertSearch docs={getNcertSearchIndex()} classNum={6} />
+          </Suspense>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/free-session" className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+            Book a free live demo session
+          </Link>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-2">

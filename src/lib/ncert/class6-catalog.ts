@@ -84,6 +84,50 @@ export interface NcertChapter {
   pieces?: NcertChapter[];
   /** Overview-only entries do not show empty topic and question sections. */
   overviewOnly?: boolean;
+  /** Optional v4 learning pack. Each slot renders only when present. */
+  assets?: NcertChapterAssets;
+  /** Optional chapter quiz. Shown only when it has questions. */
+  quiz?: NcertQuiz;
+  /** Optional short learning goals for the chapter page. */
+  learningGoals?: string[];
+  /** Optional search keywords and glossary terms. */
+  keywords?: string[];
+  /** Edition language, when a chapter exists in more than one edition. */
+  language?: "en" | "hi" | "bilingual";
+}
+
+/** A downloadable chapter resource. Use href for a site path, or driveFileId for a gated Drive file. */
+export interface NcertAsset {
+  label?: string;
+  href?: string;
+  driveFileId?: string;
+  language?: string;
+  format?: string;
+}
+
+export interface NcertChapterAssets {
+  notes?: NcertAsset;
+  mindmap?: NcertAsset;
+  worksheet?: NcertAsset;
+  answers?: NcertAsset;
+  flashcards?: NcertAsset;
+  teacherPlan?: NcertAsset;
+}
+
+export interface NcertQuizQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  /** Index of the correct option, starting at 0. */
+  answerIndex: number;
+  explanation?: string;
+  hint?: string;
+  /** Topic id this question links back to, e.g. "7.1". */
+  topicId?: string;
+}
+
+export interface NcertQuiz {
+  questions: NcertQuizQuestion[];
 }
 
 export interface NcertBookOverview extends NcertSummaryVideo {

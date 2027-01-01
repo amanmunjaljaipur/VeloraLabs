@@ -1,6 +1,7 @@
 import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { auth } from "@/auth";
 import { Class6ChapterView } from "@/components/ncert/Class6ChapterView";
+import { NcertChapterExtras } from "@/components/ncert/NcertChapterExtras";
 import {
   CLASS6_LIBRARY_BASE,
   getClass6Chapter,
@@ -58,6 +59,9 @@ export default async function MyCourseNcertClass6ChapterPage({
     <main className={devanagariFont.variable + " class6-library mx-auto max-w-5xl px-4 py-10 sm:px-6"}>
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading chapter…</p>}>
         <Class6ChapterView chapter={found} prevChapter={link(prev)} nextChapter={link(next)} />
+        <div className="mt-8">
+          <NcertChapterExtras chapter={found} />
+        </div>
       </Suspense>
     </main>
   );
