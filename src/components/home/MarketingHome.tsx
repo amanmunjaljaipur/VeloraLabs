@@ -266,6 +266,28 @@ export function MarketingHome() {
         linkToPage
       />
 
+      <section aria-labelledby="home-consultancy-heading" className="border-t border-border bg-[var(--canvas)] py-10">
+        <div className="container-verlin">
+          <div className="flex flex-col gap-5 rounded-xl border border-border bg-muted/30 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="max-w-2xl">
+              <h2 id="home-consultancy-heading" className="text-xl font-semibold text-foreground">
+                AI Consultancy for schools and businesses
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                Planning how to bring AI into your school or business? We help you choose where to
+                start, put a plan into practice and train your people.
+              </p>
+            </div>
+            <Link
+              href="/ai-consultancy"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-border/90 px-5 text-sm font-medium text-foreground transition-colors hover:bg-black/[0.03]"
+            >
+              Explore AI Consultancy →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <SeoRichTextSection block={HOME_SEO_BLOCK} />
     </>
   );

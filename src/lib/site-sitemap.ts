@@ -258,6 +258,20 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "monthly",
   },
   {
+    href: "/ai-consultancy",
+    lastModified: "2027-01-02",
+    label: "AI Consultancy",
+    title: "AI Consultancy for Schools and Businesses",
+    description:
+      "AI consultancy for schools in India and AI consulting for businesses in Pune - book a free 30-minute discovery call.",
+    section: "programs",
+    inHeader: true,
+    inFooter: true,
+    navGroup: "products",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
     href: "/ai-classes-pune",
     lastModified: "2026-12-19",
     label: "AI Classes in Pune",
@@ -889,6 +903,7 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/programs",
     "/courses",
     "/schools",
+    "/ai-consultancy",
     "/ai-classes-pune",
     "/ai-classes-ahmedabad",
     "/ai-classes-jaipur",
