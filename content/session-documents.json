@@ -102,5 +102,109 @@
       "updatedAt": "2026-12-25T14:29:21.974Z",
       "updatedBy": "contact@verlinlabs.com"
     }
+  ],
+  "ai-builders-day-1": [
+    {
+      "id": "f37584e7-2732-43e0-87d2-3dceb0cc4c31",
+      "title": "Verlin_Labs_AI_Builders_Session1_How_AI_Learns_From_Data",
+      "adminUrl": "https://drive.google.com/file/d/1QPxl_e4OpwcdqFsvn9pBHpuPoq7D3mYp/view",
+      "learnerUrl": "https://drive.google.com/file/d/1QPxl_e4OpwcdqFsvn9pBHpuPoq7D3mYp/view",
+      "type": "pdf",
+      "summary": "Session 1 slide deck: How AI Actually Learns from Data. Explain training data, labels, features, overfitting, and data bias in plain words.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-2": [
+    {
+      "id": "0d299373-d945-424c-b1e2-ec035108ac9c",
+      "title": "Verlin_Labs_AI_Builders_Session2_Prompt_Engineering_Level_2",
+      "adminUrl": "https://drive.google.com/file/d/16QDpG6ZVAjwfOzffPFCcAZ7C7mfDd8Df/view",
+      "learnerUrl": "https://drive.google.com/file/d/16QDpG6ZVAjwfOzffPFCcAZ7C7mfDd8Df/view",
+      "type": "pdf",
+      "summary": "Session 2 slide deck: Prompt Engineering Level 2: Roles, Examples & Chains. Upgrade basic prompts into structured 4-step chains (Role, Examples, Steps, Textbook Check).",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-3": [
+    {
+      "id": "848a2bea-c364-4c27-b66e-bd2a253187cb",
+      "title": "Verlin_Labs_AI_Builders_Session3_Vibe_Coding_AI_Study_Helper",
+      "adminUrl": "https://drive.google.com/file/d/1vfMwWXanmrhuQpPPUU2D_aA2ieNLvZ5M/view",
+      "learnerUrl": "https://drive.google.com/file/d/1vfMwWXanmrhuQpPPUU2D_aA2ieNLvZ5M/view",
+      "type": "pdf",
+      "summary": "Session 3 slide deck: Vibe Coding Your Own AI Study Helper. Turn a plain-English idea into a working interactive web app using iterative vibe coding.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-4": [
+    {
+      "id": "d9efa90a-760d-480d-9255-05f66a9bcae1",
+      "title": "Verlin_Labs_AI_Builders_Session4_AI_For_Creativity_With_Credit",
+      "adminUrl": "https://drive.google.com/file/d/1iyGoVFcBXa1IrM_UwFyFHCPtVFRuGKFt/view",
+      "learnerUrl": "https://drive.google.com/file/d/1iyGoVFcBXa1IrM_UwFyFHCPtVFRuGKFt/view",
+      "type": "pdf",
+      "summary": "Session 4 slide deck: AI for Creativity: Stories, Visuals & Music — With Credit. Co-create stories, visuals, and mood ideas with AI while keeping human originality and honest attribution.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-5": [
+    {
+      "id": "8337750a-7eb6-4fcb-998b-e4f2db4bf632",
+      "title": "Verlin_Labs_AI_Builders_Session5_Data_And_Charts_With_AI",
+      "adminUrl": "https://drive.google.com/file/d/1Nn_9P1_HM-9G2bn4TgX8Sxt-sAYCA16b/view",
+      "learnerUrl": "https://drive.google.com/file/d/1Nn_9P1_HM-9G2bn4TgX8Sxt-sAYCA16b/view",
+      "type": "pdf",
+      "summary": "Session 5 slide deck: Making Sense of Data & Charts with AI. Clean everyday numbers, spot real patterns vs. coincidences, and build clear visual charts.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-6": [
+    {
+      "id": "43498578-4d05-4a80-ae2c-c9d5a9549727",
+      "title": "Verlin_Labs_AI_Builders_Session6_Spotting_Deepfakes_And_Misinformation",
+      "adminUrl": "https://drive.google.com/file/d/1bM0gmvqqTKE46Kq-N-neky1XI11cT_Ea/view",
+      "learnerUrl": "https://drive.google.com/file/d/1bM0gmvqqTKE46Kq-N-neky1XI11cT_Ea/view",
+      "type": "pdf",
+      "summary": "Session 6 slide deck: Spotting Deepfakes, AI Clones & Misinformation. Apply the 5-point Verification Shield to spot AI-edited images, cloned voices, and fake news before sharing.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-7": [
+    {
+      "id": "68c21e3f-580f-44da-a3ef-375cd5f0ae63",
+      "title": "Verlin_Labs_AI_Builders_Session7_Responsible_AI_Privacy_And_Fairness",
+      "adminUrl": "https://drive.google.com/file/d/1uCIhHX3db8U8biDHfUwNku3HCGQd-ajz/view",
+      "learnerUrl": "https://drive.google.com/file/d/1uCIhHX3db8U8biDHfUwNku3HCGQd-ajz/view",
+      "type": "pdf",
+      "summary": "Session 7 slide deck: Responsible AI, Privacy & Fairness in Action. Identify privacy risks, hidden data bias, and why humans must stay in control of important decisions.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
+  ],
+  "ai-builders-day-8": [
+    {
+      "id": "150947e7-e125-4804-b5c5-fcc4d306a1f7",
+      "title": "Verlin_Labs_AI_Builders_Session8_Capstone_Portfolio_And_Demo_Day",
+      "adminUrl": "https://drive.google.com/file/d/16u-7TxmmkL2HCQU0WHXKO-GfC3w5lcCG/view",
+      "learnerUrl": "https://drive.google.com/file/d/16u-7TxmmkL2HCQU0WHXKO-GfC3w5lcCG/view",
+      "type": "pdf",
+      "summary": "Session 8 slide deck: Capstone Project, Portfolio & Demo Day. Package working projects into a clear portfolio and present a 3-minute demo to parents and teachers.",
+      "visibleToLearners": true,
+      "updatedAt": "2027-01-01T15:35:49.000Z",
+      "updatedBy": "contact@verlinlabs.com"
+    }
   ]
 }
