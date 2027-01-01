@@ -93,6 +93,36 @@ export function mergeNewestPerSession(git: JsonObject, durable: JsonObject): Jso
   return merged;
 }
 
+function isObject(value: unknown): value is JsonObject {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function hasText(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+/**
+ * Hindi videos are independent of whichever entry wins for the default video.
+ * If an entry (for example an older saved DB copy) has no Hindi video, use the
+ * committed one. Sessions absent from the current data stay absent.
+ */
+export function withHindiFallback(videos: JsonObject, git: JsonObject): JsonObject {
+  const result: JsonObject = { ...videos };
+  for (const [sessionId, gitValue] of Object.entries(git)) {
+    const current = result[sessionId];
+    if (!isObject(gitValue) || !isObject(current)) continue;
+    if (!hasText(current.hindiDriveFileId) && hasText(gitValue.hindiDriveFileId)) {
+      result[sessionId] = { ...current, hindiDriveFileId: gitValue.hindiDriveFileId };
+    }
+  }
+  return result;
+}
+
+export function restoreCommittedHindiVideos<T extends object>(videos: T): T {
+  if (!isObject(videos)) return videos;
+  return withHindiFallback(videos, readGitObject(SESSION_VIDEOS_FILE)) as T;
+}
+
 function readGitObject(filename: string): JsonObject {
   return parseObject(readGitContentFile(filename)) ?? {};
 }
@@ -121,9 +151,13 @@ async function refreshFile(filename: string): Promise<void> {
       return;
     }
     state.durableUnreadable = false;
+    let merged = mergeNewestPerSession(git, durable);
+    if (filename === SESSION_VIDEOS_FILE) {
+      merged = withHindiFallback(merged, git);
+    }
     writeRuntimeFileRaw(
       filename,
-      `${JSON.stringify(mergeNewestPerSession(git, durable), null, 2)}\n`
+      `${JSON.stringify(merged, null, 2)}\n`
     );
     return;
   }

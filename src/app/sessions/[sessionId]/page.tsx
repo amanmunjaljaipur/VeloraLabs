@@ -5,6 +5,7 @@ import { SessionDriveVideo } from "@/components/sessions/SessionDriveVideo";
 import { SessionResourcesAdmin } from "@/components/sessions/SessionResourcesAdmin";
 import { SessionVideoComments } from "@/components/sessions/SessionVideoComments";
 import { SessionVideoPlayer } from "@/components/sessions/SessionVideoPlayer";
+import { VideoLanguageToggle } from "@/components/sessions/VideoLanguageToggle";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { isDayCompleted } from "@/lib/course-progress";
@@ -101,6 +102,7 @@ export default async function SessionPage({
             initialVideoUrl={video?.youtubeUrl ?? ""}
             videoId={video?.youtubeId}
             driveFileId={video?.driveFileId}
+            hindiDriveFileId={video?.hindiDriveFileId}
             initialDocuments={adminDocuments}
             title={meta.title}
           />
@@ -128,18 +130,26 @@ export default async function SessionPage({
                 <Video className="h-5 w-5 text-teal" />
                 <h2 className="text-lg font-semibold text-foreground">Training video</h2>
               </div>
-              {video.driveFileId ? (
-                <SessionDriveVideo driveFileId={video.driveFileId} title={meta.title} />
-              ) : video.youtubeId ? (
-                <SessionVideoPlayer
-                  sessionId={sessionId}
-                  videoId={video.youtubeId}
+              {video.driveFileId || video.youtubeId ? (
+                <VideoLanguageToggle
+                  key={sessionId}
+                  hindiDriveFileId={video.hindiDriveFileId}
                   title={meta.title}
-                  initialWatchedSeconds={videoProgress?.watchedSeconds}
-                  initialDurationSeconds={videoProgress?.durationSeconds}
-                  initialPercent={videoProgress?.percent}
-                  reviewMode={reviewMode}
-                />
+                >
+                  {video.driveFileId ? (
+                    <SessionDriveVideo driveFileId={video.driveFileId} title={meta.title} />
+                  ) : video.youtubeId ? (
+                    <SessionVideoPlayer
+                      sessionId={sessionId}
+                      videoId={video.youtubeId}
+                      title={meta.title}
+                      initialWatchedSeconds={videoProgress?.watchedSeconds}
+                      initialDurationSeconds={videoProgress?.durationSeconds}
+                      initialPercent={videoProgress?.percent}
+                      reviewMode={reviewMode}
+                    />
+                  ) : null}
+                </VideoLanguageToggle>
               ) : null}
             </div>
             <SessionVideoComments sessionId={sessionId} />
