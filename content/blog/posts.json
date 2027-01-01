@@ -1,7 +1,118 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T03:41:10.129Z",
+  "updatedAt": "2027-01-01T03:41:37.154Z",
   "posts": [
+    {
+      "id": "manual-cbse-computational-thinking-ai-parents-1798774897006",
+      "slug": "cbse-computational-thinking-ai-parents",
+      "title": "CBSE Computational Thinking and AI Curriculum: A Parent's Guide for 2027",
+      "description": "What CBSE's CT and AI curriculum means for Classes 6–8, with simple questions and activities parents can try at home this January.",
+      "summary": "What CBSE's CT and AI curriculum means for Classes 6–8, with simple questions and activities parents can try at home this January.",
+      "duration": "5 min",
+      "level": "Beginner",
+      "audience": "all",
+      "type": "Guide",
+      "featured": false,
+      "image": "/images/blog/manual/1798774875746-81be9cde.webp",
+      "author": "Verlin Labs",
+      "publishedAt": "2027-01-01T03:41:37.006Z",
+      "updatedAt": "2027-01-01T03:41:37.006Z",
+      "tags": [
+        "CBSE",
+        "Computational Thinking",
+        "AI for students",
+        "Parent guide",
+        "Classes 6–8",
+        "Ahmedabad"
+      ],
+      "sections": [
+        {
+          "title": "CBSE Computational Thinking and AI Curriculum: A Parent's Guide for 2027",
+          "paragraphs": [
+            "If your child came home talking about a new subject called CT and AI, you may be wondering what it actually involves. Is it coding? Will your child be using chatbots all day? And do you need to understand computers to help?",
+            "Happy New Year! As families look ahead to the months of school left in this academic year, here is a plain-English explanation of the **CBSE Computational Thinking and AI curriculum for Classes 6–8**, and simple ways to support your child at home."
+          ]
+        },
+        {
+          "title": "What has CBSE introduced?",
+          "paragraphs": [
+            "CBSE introduced Computational Thinking (CT) and Artificial Intelligence (AI) for Classes 3–8 from the 2026–27 academic session. The [CBSE CT and AI page](https://cbseacademic.nic.in/ct-ai.html) has student and teacher handbooks for each of these classes.",
+            "For Classes 6–8, the curriculum sets 100 hours a year, split into three parts:",
+            "These are hours delivered by the school across the year, not extra hours parents need to arrange at home."
+          ],
+          "bullets": [
+            "**Advanced computational thinking: 40 hours.** Students build on earlier problem-solving skills.",
+            "**Introductory AI: 20 hours.** Students learn what AI is and get exposure to AI tools.",
+            "**Interdisciplinary projects: 40 hours.** Students apply both sets of skills to projects that combine more than one subject."
+          ]
+        },
+        {
+          "title": "What is computational thinking?",
+          "paragraphs": [
+            "Computational thinking means solving a problem in a clear, organised way. Your child can practise it without a computer.",
+            "Suppose your child wants to pack their schoolbag. They can break the job into smaller parts: check tomorrow's timetable, collect the right books, check stationery, and put everything in the bag. Breaking a big task into smaller tasks, spotting patterns and putting steps in the right order are all part of this skill."
+          ]
+        },
+        {
+          "title": "What does introductory AI look like?",
+          "paragraphs": [
+            "Your child already meets AI in everyday apps. YouTube recommends videos, and the phone keyboard suggests the next word. A good starting point is to compare these with things that follow fixed rules, like a basic calculator.",
+            "Our article on [how YouTube recommendations work](/blog/how-youtube-recommendations-work) is an easy read to share. AI lessons also cover responsible use: checking answers, protecting personal information, and thinking about fairness."
+          ]
+        },
+        {
+          "title": "Three 15-minute activities for January",
+          "paragraphs": [
+            "**1. Give instructions for a paper drawing.** Ask your child to explain, step by step, how to draw a house using a square, a triangle and a door. You follow their words exactly. If something goes wrong, they find the missing step and try again. No screen is needed.",
+            "**2. Sort everyday examples.** Name a calculator, a YouTube recommendation, a light switch and a phone's autocorrect. Ask your child which ones follow fixed rules and which ones use patterns from data. Have them explain their reasons. [Lesson 1: What AI Really Is](/free-course/what-is-ai) in our [free AI course](/free-course) covers this idea.",
+            "**3. Check a chatbot's answer together.** On a shared device, ask one question from a science chapter. Compare the answer with your child's textbook. Before using any AI tool, agree that your child will not share their full name, school name, phone number, address or photos. Read more in [Is ChatGPT safe for students?](/blog/is-chatgpt-safe-for-students)."
+          ]
+        },
+        {
+          "title": "Try a small project together",
+          "paragraphs": [
+            "Once your child is comfortable with the basics, suggest a small project. For example, your child could look at the last ten videos YouTube recommended and group them by topic: cricket, science, games, music. Then they can write down which videos they chose to watch themselves and which were suggested to them.",
+            "Ask your child to draw a simple chart in a notebook and explain one thing they noticed. They should use a shared YouTube account only with your permission, and the notes should not reveal any personal details. This combines sorting, observing patterns and explaining results."
+          ]
+        },
+        {
+          "title": "Questions to ask your child's school",
+          "paragraphs": [
+            "Your child's own school can tell you how it runs the course and handles assessment."
+          ],
+          "bullets": [
+            "What has my child's class covered in CT and AI so far this year?",
+            "Which tools, if any, do students use, and do they need access at home?",
+            "Is there a project coming up, and what work should my child do independently?",
+            "How will my child's learning be assessed?"
+          ]
+        },
+        {
+          "title": "What if my child is in Classes 9–12 or another board?",
+          "paragraphs": [
+            "This particular curriculum covers Classes 3–8. Older students may study AI through a different school subject, so ask their teacher. If your child follows ICSE or a state board, the same home activities still work, even though the curriculum may differ."
+          ]
+        },
+        {
+          "title": "Start small this January",
+          "paragraphs": [
+            "You don't need to buy a new device or become an expert. Pick one activity for the first week of January and let your child explain it back to you.",
+            "Families in Ahmedabad can read about our live online [AI classes for Ahmedabad students](/ai-classes-ahmedabad). For more guides, visit our [resources for parents](/for-parents). To see how we teach Classes 6–12, join a **free live demo** with your child at [/free-session](/free-session).",
+            "Verlin Labs is independent and is not affiliated with or endorsed by CBSE."
+          ]
+        }
+      ],
+      "bodyMarkdown": "If your child came home talking about a new subject called CT and AI, you may be wondering what it actually involves. Is it coding? Will your child be using chatbots all day? And do you need to understand computers to help?\n\nHappy New Year! As families look ahead to the months of school left in this academic year, here is a plain-English explanation of the **CBSE Computational Thinking and AI curriculum for Classes 6–8**, and simple ways to support your child at home.\n\n## What has CBSE introduced?\n\nCBSE introduced Computational Thinking (CT) and Artificial Intelligence (AI) for Classes 3–8 from the 2026–27 academic session. The [CBSE CT and AI page](https://cbseacademic.nic.in/ct-ai.html) has student and teacher handbooks for each of these classes.\n\nFor Classes 6–8, the curriculum sets 100 hours a year, split into three parts:\n\n- **Advanced computational thinking: 40 hours.** Students build on earlier problem-solving skills.\n- **Introductory AI: 20 hours.** Students learn what AI is and get exposure to AI tools.\n- **Interdisciplinary projects: 40 hours.** Students apply both sets of skills to projects that combine more than one subject.\n\nThese are hours delivered by the school across the year, not extra hours parents need to arrange at home.\n\n## What is computational thinking?\n\nComputational thinking means solving a problem in a clear, organised way. Your child can practise it without a computer.\n\nSuppose your child wants to pack their schoolbag. They can break the job into smaller parts: check tomorrow's timetable, collect the right books, check stationery, and put everything in the bag. Breaking a big task into smaller tasks, spotting patterns and putting steps in the right order are all part of this skill.\n\n## What does introductory AI look like?\n\nYour child already meets AI in everyday apps. YouTube recommends videos, and the phone keyboard suggests the next word. A good starting point is to compare these with things that follow fixed rules, like a basic calculator.\n\nOur article on [how YouTube recommendations work](/blog/how-youtube-recommendations-work) is an easy read to share. AI lessons also cover responsible use: checking answers, protecting personal information, and thinking about fairness.\n\n## Three 15-minute activities for January\n\n**1. Give instructions for a paper drawing.** Ask your child to explain, step by step, how to draw a house using a square, a triangle and a door. You follow their words exactly. If something goes wrong, they find the missing step and try again. No screen is needed.\n\n**2. Sort everyday examples.** Name a calculator, a YouTube recommendation, a light switch and a phone's autocorrect. Ask your child which ones follow fixed rules and which ones use patterns from data. Have them explain their reasons. [Lesson 1: What AI Really Is](/free-course/what-is-ai) in our [free AI course](/free-course) covers this idea.\n\n**3. Check a chatbot's answer together.** On a shared device, ask one question from a science chapter. Compare the answer with your child's textbook. Before using any AI tool, agree that your child will not share their full name, school name, phone number, address or photos. Read more in [Is ChatGPT safe for students?](/blog/is-chatgpt-safe-for-students).\n\n## Try a small project together\n\nOnce your child is comfortable with the basics, suggest a small project. For example, your child could look at the last ten videos YouTube recommended and group them by topic: cricket, science, games, music. Then they can write down which videos they chose to watch themselves and which were suggested to them.\n\nAsk your child to draw a simple chart in a notebook and explain one thing they noticed. They should use a shared YouTube account only with your permission, and the notes should not reveal any personal details. This combines sorting, observing patterns and explaining results.\n\n## Questions to ask your child's school\n\n- What has my child's class covered in CT and AI so far this year?\n- Which tools, if any, do students use, and do they need access at home?\n- Is there a project coming up, and what work should my child do independently?\n- How will my child's learning be assessed?\n\nYour child's own school can tell you how it runs the course and handles assessment.\n\n## What if my child is in Classes 9–12 or another board?\n\nThis particular curriculum covers Classes 3–8. Older students may study AI through a different school subject, so ask their teacher. If your child follows ICSE or a state board, the same home activities still work, even though the curriculum may differ.\n\n## Start small this January\n\nYou don't need to buy a new device or become an expert. Pick one activity for the first week of January and let your child explain it back to you.\n\nFamilies in Ahmedabad can read about our live online [AI classes for Ahmedabad students](/ai-classes-ahmedabad). For more guides, visit our [resources for parents](/for-parents). To see how we teach Classes 6–12, join a **free live demo** with your child at [/free-session](/free-session).\n\nVerlin Labs is independent and is not affiliated with or endorsed by CBSE.",
+      "keyTakeaway": "",
+      "relatedSlugs": [],
+      "status": "published",
+      "scheduledAt": null,
+      "sequenceId": "manual",
+      "sequenceLabel": "Manually authored",
+      "generatedBy": "manual",
+      "createdAt": "2027-01-01T03:41:37.006Z",
+      "createdBy": "amanmunjal.jaipur@gmail.com"
+    },
     {
       "id": "manual-ai-activities-for-class-6-at-home-1798688438099",
       "slug": "ai-activities-for-class-6-at-home",
