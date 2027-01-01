@@ -389,30 +389,26 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
 
         {!chapter.overviewOnly && (
         <>
+        {chapter.topics.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-foreground">2. Learn Topic by Topic</h2>
           <p className="text-xs text-muted-foreground">Each topic explained slowly, one video at a time.</p>
-          {chapter.topics.length > 0 ? (
-            <div className="space-y-2">
-              {chapter.topics.map((t) => (
-                <PartRow
-                  key={t.key}
-                  chapter={chapter}
-                  part={t}
-                  current={current?.key === t.key}
-                  watched={watched.has(t.watchKey)}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
-              Topic videos coming soon
-            </p>
-          )}
+          <div className="space-y-2">
+            {chapter.topics.map((t) => (
+              <PartRow
+                key={t.key}
+                chapter={chapter}
+                part={t}
+                current={current?.key === t.key}
+                watched={watched.has(t.watchKey)}
+              />
+            ))}
+          </div>
         </section>
+        )}
 
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-foreground">3. Practice: Questions</h2>
+          <h2 className="text-lg font-bold text-foreground">{chapter.topics.length > 0 ? "3" : "2"}. Practice: Questions</h2>
           <p className="text-xs text-muted-foreground">Every exercise question solved step by step.</p>
           {(chapter.questionParts ?? [chapter.questions]).map((p) => (
             <PartRow

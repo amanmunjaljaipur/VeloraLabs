@@ -98,9 +98,9 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
       <p className="mt-1 text-xs text-muted-foreground">
         Summary {summaryReady ? "ready" : "coming soon"} ·{" "}
         {chapter.topics.length > 0
-          ? topicReady + " of " + chapter.topics.length + " topic videos ready"
-          : "Topic videos coming soon"}{" "}
-        · Questions{" "}
+          ? topicReady + " of " + chapter.topics.length + " topic videos ready · "
+          : ""}
+        Questions{" "}
         {chapter.questionParts
           ? chapter.questionParts.filter((p) => p.status === "ready").length +
             " of " +

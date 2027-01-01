@@ -256,32 +256,28 @@ export default function SchoolsNcertClass6Page() {
                           )}
                           {!ch.overviewOnly && (
                           <>
+                          {ch.topics.length > 0 && (
                           <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                               Learn Topic by Topic
                             </p>
-                            {ch.topics.length > 0 ? (
-                              <>
-                                <p className="mt-1 text-xs text-muted-foreground">
-                                  {topicReady} of {ch.topics.length} topic videos ready
-                                </p>
-                                <ul className="mt-1.5 space-y-1">
-                                  {ch.topics.map((t) => (
-                                    <li key={t.key} className="flex items-start justify-between gap-2 text-xs">
-                                      <span className="text-foreground">
-                                        {t.key} {t.title}
-                                      </span>
-                                      <span className="shrink-0 text-muted-foreground">
-                                        {t.status === "ready" ? "Ready" : "Coming soon"}
-                                      </span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </>
-                            ) : (
-                              <p className="mt-1 text-xs text-muted-foreground">Topic videos coming soon</p>
-                            )}
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {topicReady} of {ch.topics.length} topic videos ready
+                            </p>
+                            <ul className="mt-1.5 space-y-1">
+                              {ch.topics.map((t) => (
+                                <li key={t.key} className="flex items-start justify-between gap-2 text-xs">
+                                  <span className="text-foreground">
+                                    {t.key} {t.title}
+                                  </span>
+                                  <span className="shrink-0 text-muted-foreground">
+                                    {t.status === "ready" ? "Ready" : "Coming soon"}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
+                          )}
                           <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                               Practice: Questions
