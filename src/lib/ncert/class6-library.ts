@@ -5,6 +5,8 @@ import {
   type NcertTopicVideo,
   type NcertSubject,
   type NcertVideoStatus,
+  type NcertChapterAssets,
+  type NcertQuiz,
 } from "@/lib/ncert/class6-catalog";
 
 /**
@@ -177,6 +179,10 @@ const TOPIC_TITLES: Record<string, [string, string][]> = {
 
 export const CLASS6_LIBRARY_BASE = "/my-course/ncert-class-6";
 
+export function ncertLibraryBase(classNum = 6) {
+  return "/my-course/ncert-class-" + classNum;
+}
+
 export type LibraryPartKind = "summary" | "topic" | "questions";
 
 export interface LibraryPart {
@@ -218,6 +224,12 @@ export interface LibraryChapter {
   parts: LibraryPart[];
   readyCount: number;
   totalCount: number;
+  classNum?: number;
+  assets?: NcertChapterAssets;
+  quiz?: NcertQuiz;
+  learningGoals?: string[];
+  keywords?: string[];
+  language?: "en" | "hi" | "bilingual";
 }
 
 export interface LibraryBookOverview extends LibraryPart {
@@ -263,11 +275,11 @@ export function formatDuration(sec?: number): string | null {
   return (h > 0 ? h + ":" : "") + mm + ":" + String(r).padStart(2, "0");
 }
 
-function chapterHref(subjectId: string, chapterNum: number) {
-  return CLASS6_LIBRARY_BASE + "/" + subjectId + "/" + chapterNum;
+function chapterHref(subjectId: string, chapterNum: number, classNum = 6) {
+  return ncertLibraryBase(classNum) + "/" + subjectId + "/" + chapterNum;
 }
 
-function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChapter {
+function buildChapter(subject: NcertSubject, chapter: NcertChapter, classNum = 6): LibraryChapter {
   const watchPrefix = subject.id + "/" + chapter.id + "/";
 
   const legacyReady = chapter.status === "ready" && Boolean(chapter.driveFileId);
@@ -369,7 +381,7 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     title: chapter.title,
     anchorStory: chapter.anchorStory,
     kidStudioApp: kidStudio(chapter),
-    href: chapterHref(subject.id, chapter.chapterNum),
+    href: chapterHref(subject.id, chapter.chapterNum, classNum),
     ...(chapter.label ? { label } : {}),
     ...(chapter.overviewOnly ? { overviewOnly: true } : {}),
     summary,
@@ -380,6 +392,12 @@ function buildChapter(subject: NcertSubject, chapter: NcertChapter): LibraryChap
     parts,
     readyCount: parts.filter((p) => p.status === "ready").length,
     totalCount: parts.length,
+    classNum,
+    ...(chapter.assets ? { assets: chapter.assets } : {}),
+    ...(chapter.quiz ? { quiz: chapter.quiz } : {}),
+    ...(chapter.learningGoals ? { learningGoals: chapter.learningGoals } : {}),
+    ...(chapter.keywords ? { keywords: chapter.keywords } : {}),
+    ...(chapter.language ? { language: chapter.language } : {}),
   };
 }
 
@@ -387,11 +405,11 @@ function kidStudio(chapter: NcertChapter) {
   return chapter.kidStudioApp;
 }
 
-function overviewParts(subject: NcertSubject): LibraryBookOverview[] {
+function overviewParts(subject: NcertSubject, classNum = 6): LibraryBookOverview[] {
   return (subject.bookOverviews ?? []).map((o, i) => {
     const ready = o.status === "ready" && Boolean(o.driveFileId);
     const key = i === 0 ? "summary" : "overview-" + (i + 1);
-    const base = CLASS6_LIBRARY_BASE + "/" + subject.id + "/book-overview";
+    const base = ncertLibraryBase(classNum) + "/" + subject.id + "/book-overview";
     return {
       key,
       kind: "summary",
@@ -406,20 +424,20 @@ function overviewParts(subject: NcertSubject): LibraryBookOverview[] {
   });
 }
 
-export function getClass6Library(): LibrarySubject[] {
-  return CLASS6_NCERT_SUBJECTS.map((subject) => {
+export function getClass6Library(classNum = 6, subjects: NcertSubject[] = CLASS6_NCERT_SUBJECTS): LibrarySubject[] {
+  return subjects.map((subject) => {
     const chapters = subject.chapters.map((c) => {
-      const built = buildChapter(subject, c);
+      const built = buildChapter(subject, c, classNum);
       if (c.pieces) {
         built.pieces = c.pieces.map((piece) => ({
-          ...buildChapter(subject, piece),
+          ...buildChapter(subject, piece, classNum),
           href: built.href + "-" + piece.chapterNum,
           parentHref: built.href,
         }));
       }
       return built;
     });
-    const bookOverviews = overviewParts(subject);
+    const bookOverviews = overviewParts(subject, classNum);
     return {
       id: subject.id,
       subject: subject.subject,
@@ -449,8 +467,8 @@ function flattenChapters(chapters: LibraryChapter[]): LibraryChapter[] {
   return chapters.flatMap((c) => [c, ...(c.pieces ?? [])]);
 }
 
-export function getClass6Chapter(subjectId: string, chapterParam: string): LibraryChapter | null {
-  const subject = getClass6Library().find((s) => s.id === subjectId);
+export function getClass6Chapter(subjectId: string, chapterParam: string, classNum = 6, subjects?: NcertSubject[]): LibraryChapter | null {
+  const subject = getClass6Library(classNum, subjects ?? CLASS6_NCERT_SUBJECTS).find((s) => s.id === subjectId);
   if (!subject) return null;
   if (chapterParam === "book-overview" && subject.bookOverviews?.length) {
     const parts: LibraryPart[] = subject.bookOverviews.map((part) => ({
@@ -484,7 +502,7 @@ export function getClass6Chapter(subjectId: string, chapterParam: string): Libra
       label: "Book Overview",
       overviewOnly: true,
       bookOverview: true,
-      href: CLASS6_LIBRARY_BASE + "/" + subject.id + "/book-overview",
+      href: ncertLibraryBase(classNum) + "/" + subject.id + "/book-overview",
       summary: parts[0],
       topics: [],
       questions: emptyQuestions,
@@ -503,8 +521,8 @@ export function getClass6Chapter(subjectId: string, chapterParam: string): Libra
   return subject.chapters.find((c) => c.chapterNum === Number(chapterParam)) ?? null;
 }
 
-export function getNextClass6Chapter(chapter: LibraryChapter): LibraryChapter | null {
-  const subjects = getClass6Library();
+export function getNextClass6Chapter(chapter: LibraryChapter, subjects?: LibrarySubject[]): LibraryChapter | null {
+  subjects = subjects ?? getClass6Library(chapter.classNum ?? 6);
   const si = subjects.findIndex((s) => s.id === chapter.subjectId);
   if (si < 0) return null;
   const list = flattenChapters(subjects[si].chapters);
@@ -516,8 +534,8 @@ export function getNextClass6Chapter(chapter: LibraryChapter): LibraryChapter | 
   return null;
 }
 
-export function getPrevClass6Chapter(chapter: LibraryChapter): LibraryChapter | null {
-  const subjects = getClass6Library();
+export function getPrevClass6Chapter(chapter: LibraryChapter, subjects?: LibrarySubject[]): LibraryChapter | null {
+  subjects = subjects ?? getClass6Library(chapter.classNum ?? 6);
   const si = subjects.findIndex((s) => s.id === chapter.subjectId);
   if (si < 0) return null;
   const list = flattenChapters(subjects[si].chapters);

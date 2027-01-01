@@ -3,8 +3,8 @@
 import { useClass6Progress } from "@/components/ncert/class6-progress";
 import { SessionDriveVideo } from "@/components/sessions/SessionDriveVideo";
 import {
-  CLASS6_LIBRARY_BASE,
   formatDuration,
+  ncertLibraryBase,
   type LibraryChapter,
   type LibraryPart,
 } from "@/lib/ncert/class6-library";
@@ -95,6 +95,7 @@ function PartRow({
 export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) {
   const { watched, recordOpen, setWatchState } = useClass6Progress();
   const searchParams = useSearchParams();
+  const classroom = searchParams.get("classroom") === "1";
   const requested = searchParams.get("part") ?? "summary";
   const resolved =
     requested === "questions" && chapter.questionParts?.length
@@ -122,6 +123,7 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
       chapterTitle: chapter.title,
       partLabel: current.label,
       partTitle: current.title,
+      classNum: chapter.classNum ?? 6,
     });
   }, [chapter, current, recordOpen]);
 
@@ -136,14 +138,22 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
     kind === "summary" ? "Start Here" : kind === "topic" ? "Learn Topic by Topic" : "Practice";
 
   return (
-    <div className="space-y-8">
+    <div className={classroom ? "space-y-8 text-lg" : "space-y-8"}>
       <div>
-        <Link
-          href={CLASS6_LIBRARY_BASE + "#" + chapter.subjectId}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to {chapter.subject}
-        </Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          <Link href={ncertLibraryBase(chapter.classNum ?? 6)} className="font-medium text-primary hover:underline">
+            Class {chapter.classNum ?? 6}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={ncertLibraryBase(chapter.classNum ?? 6) + "#" + chapter.subjectId}
+            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+          >
+            {chapter.subject}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>{chapter.label ?? "Chapter " + chapter.chapterNum}</span>
+        </nav>
         <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-primary">
           {chapter.subject} — {chapter.book}
         </p>
@@ -257,8 +267,8 @@ export function Class6ChapterView({ chapter, prevChapter, nextChapter }: Props) 
                     })}
                   </ol>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    The embedded player cannot be moved to a time from this page. Each question shows its
-                    start time, and opening a question starts the video at that time in Google Drive.
+                    These are timings, not seek buttons. The embedded Google Drive player cannot be moved
+                    to a time from this page. Opening a question starts that video at the listed time in Google Drive.
                   </p>
                 </>
               ) : (

@@ -1,6 +1,11 @@
 import { devanagariFont } from "@/lib/ncert/class6-devanagari";
 import { auth } from "@/auth";
 import { Class6LibraryHome } from "@/components/ncert/Class6LibraryHome";
+import { NcertClassPicker } from "@/components/ncert/NcertClassPicker";
+import { NcertSearch } from "@/components/ncert/NcertSearch";
+import { ncertAvailability } from "@/components/ncert/NcertPublicClassPage";
+import { getNcertSearchIndex } from "@/lib/ncert/ncert-classes";
+import { Suspense } from "react";
 import { getClass6Library } from "@/lib/ncert/class6-library";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -41,7 +46,19 @@ export default async function MyCourseNcertClass6Page() {
         mini-app. This library is available only to signed-in users.
       </p>
 
-      <Class6LibraryHome subjects={subjects} />
+      <div className="mt-6">
+        <NcertClassPicker current={6} mode="library" available={ncertAvailability()} />
+      </div>
+      <div className="mt-6 flex flex-wrap gap-3 text-sm">
+        <Link href="/my-course/teacher" className="font-medium text-primary underline">Teacher view</Link>
+      </div>
+      <div className="mt-6">
+        <Suspense fallback={null}>
+          <NcertSearch docs={getNcertSearchIndex()} classNum={6} />
+        </Suspense>
+      </div>
+
+      <Class6LibraryHome subjects={subjects} classNum={6} />
     </main>
   );
 }

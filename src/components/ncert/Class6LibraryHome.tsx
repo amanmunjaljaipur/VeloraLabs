@@ -3,7 +3,7 @@
 import { useClass6Progress } from "@/components/ncert/class6-progress";
 import type { LibraryChapter, LibrarySubject } from "@/lib/ncert/class6-library";
 import { class6SubjectAvailable, formatDuration } from "@/lib/ncert/class6-library";
-import { CheckCircle2, PlayCircle, Search } from "lucide-react";
+import { CheckCircle2, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -118,8 +118,8 @@ function ChapterCard({ chapter, watched }: { chapter: LibraryChapter; watched: S
   );
 }
 
-export function Class6LibraryHome({ subjects }: { subjects: LibrarySubject[] }) {
-  const { watched, last, loaded } = useClass6Progress();
+export function Class6LibraryHome({ subjects, classNum = 6 }: { subjects: LibrarySubject[]; classNum?: number }) {
+  const { watched, recent, loaded, clearRecent } = useClass6Progress();
   const [active, setActive] = useState(subjects[0]?.id ?? "");
   const [query, setQuery] = useState("");
 
@@ -142,41 +142,38 @@ export function Class6LibraryHome({ subjects }: { subjects: LibrarySubject[] }) 
 
   return (
     <div className="mt-8 space-y-8">
-      {loaded && last && (
-        <Link
-          href={last.href}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 transition hover:bg-primary/10 sm:p-5"
-        >
-          <div className="flex items-center gap-3">
-            <PlayCircle className="h-8 w-8 shrink-0 text-primary" />
-            <div>
-              <p className="text-sm font-semibold text-primary">Continue where you left off</p>
-              <p className="text-sm text-foreground">
-                {last.subject} · Chapter {last.chapterNum}: {last.chapterTitle}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {last.partLabel}
-                {last.partTitle && last.partTitle !== last.chapterTitle ? " · " + last.partTitle : ""}
-              </p>
-            </div>
+      {loaded && recent.length > 0 && (
+        <section className="space-y-3" aria-label="Continue learning">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-primary">Continue learning</h2>
+            <button type="button" onClick={clearRecent} className="text-xs text-muted-foreground underline">
+              Start over
+            </button>
           </div>
-          <span className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-            Resume
-          </span>
-        </Link>
+          <div className="grid gap-3 md:grid-cols-3">
+            {recent.map((item) => (
+              <Link
+                key={item.href + item.at}
+                href={item.href}
+                className="flex items-start gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 transition hover:bg-primary/10"
+              >
+                <PlayCircle className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
+                <span>
+                  <span className="block text-sm font-medium text-foreground">
+                    Class {item.classNum ?? 6} · {item.subject}
+                  </span>
+                  <span className="block text-sm text-foreground">
+                    Chapter {item.chapterNum}: {item.chapterTitle}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">{item.partLabel}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search a chapter or topic, e.g. fractions or magnets"
-          aria-label="Search chapters and topics"
-          className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-3 text-sm text-foreground outline-none focus:border-primary"
-        />
-      </div>
+      <span className="sr-only">{classNum}</span>
 
       {!searching && (
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
