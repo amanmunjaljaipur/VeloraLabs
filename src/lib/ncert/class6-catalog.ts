@@ -19,7 +19,7 @@ export interface NcertSubject {
 }
 
 export const CLASS6_NCERT_DRIVE_FOLDER_URL =
-  "https://drive.google.com/drive/folders/1Zdl1FUc4OJzPnGuONGAc-Si0xMI51E84";
+  "https://drive.google.com/drive/folders/1dwaGkw-7djOqhJIXLcEMpGNyksh2_npd";
 
 export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
   {
@@ -36,7 +36,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Aarav's Morning Kitchen & Broken Torch Mystery",
         kidStudioApp: "Aarav's Science Detective Lab",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1SE_CbPUFXWHuKts2dKOytNAgeT-TfPkX",
       },
       {
         id: "sci-ch02",
@@ -46,7 +46,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Diya's School Botanical Garden Walk",
         kidStudioApp: "Diya's Botanical Garden Explorer",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1MQVH7wFJ89es3qyUqVmwnekPqk_K_l2V",
       },
       {
         id: "sci-ch03",
@@ -56,7 +56,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Rohan's Cricket Match Tiffin & Sunday Thali",
         kidStudioApp: "Rohan's Balanced Thali Builder",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1CuqZpVfPmTz-TH6fWLEVrEQe8ZVUiYAJ",
       },
       {
         id: "sci-ch04",
@@ -66,7 +66,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Kabir's Craft-Room Spill & Sahyadri Trek Compass",
         kidStudioApp: "Kabir's Virtual Magnet Lab",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1wWMQZsIly_A-9zgeo97WUX9TULiZ2C0X",
       },
       {
         id: "sci-ch05",
@@ -76,7 +76,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Ananya's School Sports Day Track & Banner",
         kidStudioApp: "Ananya's Sports Day Measure Lab",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1EuPocOrj163SGktvnn-I0IlzXYO-wmgL",
       },
       {
         id: "sci-ch06",
@@ -86,7 +86,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Vikram's Monsoon School Bag Packing",
         kidStudioApp: "Vikram's Material Property Lab",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1cO_3ao1Qq4nq0fWNPD0CbzGTClneTaVZ",
       },
       { id: "sci-ch07", chapterNum: 7, title: "Temperature and Its Measurement", status: "in-production", driveFileId: null },
       { id: "sci-ch08", chapterNum: 8, title: "A Journey Through States of Water", status: "in-production", driveFileId: null },
@@ -110,7 +110,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Meera's Diwali Rangoli & Dot-Diya Designs",
         kidStudioApp: "Meera's Diya Pattern Studio",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1ElA6oi_KzlxDxQa0hYTiGBiMQziBekok",
       },
       {
         id: "math-ch02",
@@ -120,7 +120,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
         anchorStory: "Ayaan's Cricket Pitch & Classroom Wall Clock",
         kidStudioApp: "Ayaan's Angle & Clock Lab",
         status: "ready",
-        driveFileId: null,
+        driveFileId: "1hO-fLiwnZ2LV1r6dDH5TYeRM2k5tKD-s",
       },
       { id: "math-ch03", chapterNum: 3, title: "Number Play", status: "in-production", driveFileId: null },
       { id: "math-ch04", chapterNum: 4, title: "Data Handling and Presentation", status: "in-production", driveFileId: null },
