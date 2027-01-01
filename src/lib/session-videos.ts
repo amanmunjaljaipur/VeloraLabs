@@ -11,6 +11,13 @@ import {
   type AudienceSlug,
   type CourseDay,
 } from "@/lib/content";
+import {
+  AI_BUILDERS_COURSE_PATH,
+  buildAiBuildersSessionId,
+  getAiBuildersCourse,
+  getAiBuildersDay,
+  parseAiBuildersSessionId,
+} from "@/lib/ai-builders";
 import { extractYouTubeId } from "@/lib/youtube";
 
 export interface SessionVideoRecord {
@@ -29,10 +36,17 @@ export interface SessionVideoRecord {
 export interface SessionMeta {
   id: string;
   audience: AudienceSlug;
+  courseSlug?: "ai-builders";
+  courseBackHref?: string;
+  courseBackLabel?: string;
   day: number;
   title: string;
   description: string;
   phaseTitle: string;
+  anchor?: string;
+  outcome?: string;
+  handsOnBuild?: string;
+  homework?: string;
 }
 
 type SessionVideosConfig = Record<string, SessionVideoRecord>;
@@ -62,6 +76,27 @@ export function parseSessionId(sessionId: string): { audience: AudienceSlug; day
 }
 
 export function getSessionMeta(sessionId: string): SessionMeta | null {
+  const aiBuildersParsed = parseAiBuildersSessionId(sessionId);
+  if (aiBuildersParsed) {
+    const found = getAiBuildersDay(aiBuildersParsed.day);
+    if (!found) return null;
+    return {
+      id: sessionId,
+      audience: "students",
+      courseSlug: "ai-builders",
+      courseBackHref: `${AI_BUILDERS_COURSE_PATH}#curriculum`,
+      courseBackLabel: "AI Builders (Level 2)",
+      day: found.day.day,
+      title: found.day.title,
+      description: found.day.description,
+      phaseTitle: found.phaseTitle,
+      anchor: found.day.anchor,
+      outcome: found.day.outcome,
+      handsOnBuild: found.day.handsOnBuild,
+      homework: found.day.homework,
+    };
+  }
+
   const parsed = parseSessionId(sessionId);
   if (!parsed) return null;
 
@@ -96,6 +131,26 @@ export function getAllSessionMetas(): SessionMeta[] {
           phaseTitle: phase.title,
         });
       }
+    }
+  }
+  const aiBuilders = getAiBuildersCourse();
+  for (const phase of aiBuilders.phases) {
+    for (const day of phase.days) {
+      sessions.push({
+        id: buildAiBuildersSessionId(day.day),
+        audience: "students",
+        courseSlug: "ai-builders",
+        courseBackHref: `${AI_BUILDERS_COURSE_PATH}#curriculum`,
+        courseBackLabel: "AI Builders (Level 2)",
+        day: day.day,
+        title: day.title,
+        description: day.description,
+        phaseTitle: phase.title,
+        anchor: day.anchor,
+        outcome: day.outcome,
+        handsOnBuild: day.handsOnBuild,
+        homework: day.homework,
+      });
     }
   }
   return sessions.sort((a, b) => a.id.localeCompare(b.id));

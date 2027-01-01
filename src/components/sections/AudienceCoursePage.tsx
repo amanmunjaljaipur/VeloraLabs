@@ -158,6 +158,36 @@ export function AudienceCoursePage({
         </div>
       </section>
 
+      {slug === "students" && (
+        <section className="border-t border-border/80 bg-muted/20 py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-4 md:px-8">
+            <Card className="border-teal/40 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+                  Level 2 · Next Step After AI Explorers
+                </p>
+                <h2 className="mt-1.5 text-xl md:text-2xl font-semibold text-foreground">
+                  AI Builders: Create Real Projects with AI
+                </h2>
+                <p className="mt-2 text-sm text-text-secondary leading-relaxed">
+                  Completed AI Explorers? Keep building in our 8-session Level-2 course for Classes
+                  6–12: train an image classifier, chain 4-step study prompts, vibe code 5
+                  interactive apps in AI Kid Coding Studio, and present a 3-minute Demo Day
+                  portfolio. Pricing announced soon.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <Link href="/courses/ai-builders">
+                  <Button size="md" variant="secondary">
+                    Explore AI Builders (Level 2)
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          </div>
+        </section>
+      )}
+
       {slug === "students" && !isEnrolled && !isMyCourse && (
         <>
           <FaqPageJsonLd items={STUDENT_COURSE_PARENT_FAQS} path="/courses/students" />

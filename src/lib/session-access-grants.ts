@@ -4,6 +4,7 @@ import {
   getModuleAccessForEmail,
   hasModuleAccessGrant,
 } from "@/lib/module-access";
+import { parseAiBuildersSessionId } from "@/lib/ai-builders";
 import { parseSessionId } from "@/lib/session-videos";
 import type { UserRole } from "@/types/roles";
 import { canAccessSessionVideo, isAdminRole } from "@/lib/session-access";
@@ -31,6 +32,11 @@ export function canAccessSession(
   sessionId: string
 ): boolean {
   if (isAdminRole(role)) return true;
+
+  const aiBuildersParsed = parseAiBuildersSessionId(sessionId);
+  if (aiBuildersParsed) {
+    return canAccessSessionDay(email, role, "students", aiBuildersParsed.day);
+  }
 
   const parsed = parseSessionId(sessionId);
   if (!parsed) return false;

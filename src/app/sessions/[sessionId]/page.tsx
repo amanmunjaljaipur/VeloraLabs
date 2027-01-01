@@ -73,8 +73,17 @@ export default async function SessionPage({
       ? isDayCompleted(authSession.user.email, meta.day)
       : false;
   const isEnrolled = isEnrolledLearner(authSession.user.email, authSession.user.role);
-  const courseBackHref = isEnrolled ? "/my-course" : `/courses/${meta.audience}#curriculum`;
-  const courseBackLabel = isEnrolled ? "My Course" : `${audienceLabels[meta.audience]} course`;
+  const courseBackHref = meta.courseBackHref
+    ? meta.courseBackHref
+    : isEnrolled
+      ? "/my-course"
+      : `/courses/${meta.audience}#curriculum`;
+  const courseBackLabel = meta.courseBackLabel
+    ? meta.courseBackLabel
+    : isEnrolled
+      ? "My Course"
+      : `${audienceLabels[meta.audience]} course`;
+  const hasPlayableVideo = Boolean(video?.driveFileId?.trim() || video?.youtubeId?.trim());
   const adminDocuments = isAdmin ? getSessionDocuments(sessionId) : documents;
 
   return (
@@ -123,57 +132,100 @@ export default async function SessionPage({
           <SessionDocumentsLearner documents={documents} />
         )}
 
-        {!isAdmin && hasAccess && video && (
+        {!isAdmin && hasAccess && hasPlayableVideo && video && (
           <div className="space-y-10">
             <div>
               <div className="mb-4 flex items-center gap-2">
                 <Video className="h-5 w-5 text-teal" />
                 <h2 className="text-lg font-semibold text-foreground">Training video</h2>
               </div>
-              {video.driveFileId || video.youtubeId ? (
-                <VideoLanguageToggle
-                  key={sessionId}
-                  hindiDriveFileId={video.hindiDriveFileId}
-                  title={meta.title}
-                >
-                  {video.driveFileId ? (
-                    <SessionDriveVideo driveFileId={video.driveFileId} title={meta.title} />
-                  ) : video.youtubeId ? (
-                    <SessionVideoPlayer
-                      sessionId={sessionId}
-                      videoId={video.youtubeId}
-                      title={meta.title}
-                      initialWatchedSeconds={videoProgress?.watchedSeconds}
-                      initialDurationSeconds={videoProgress?.durationSeconds}
-                      initialPercent={videoProgress?.percent}
-                      reviewMode={reviewMode}
-                    />
-                  ) : null}
-                </VideoLanguageToggle>
-              ) : null}
+              <VideoLanguageToggle
+                key={sessionId}
+                hindiDriveFileId={video.hindiDriveFileId}
+                title={meta.title}
+              >
+                {video.driveFileId?.trim() ? (
+                  <SessionDriveVideo driveFileId={video.driveFileId.trim()} title={meta.title} />
+                ) : video.youtubeId?.trim() ? (
+                  <SessionVideoPlayer
+                    sessionId={sessionId}
+                    videoId={video.youtubeId.trim()}
+                    title={meta.title}
+                    initialWatchedSeconds={videoProgress?.watchedSeconds}
+                    initialDurationSeconds={videoProgress?.durationSeconds}
+                    initialPercent={videoProgress?.percent}
+                    reviewMode={reviewMode}
+                  />
+                ) : null}
+              </VideoLanguageToggle>
             </div>
             <SessionVideoComments sessionId={sessionId} />
           </div>
         )}
 
-        {isAdmin && video && <SessionVideoComments sessionId={sessionId} />}
+        {isAdmin && hasPlayableVideo && video && <SessionVideoComments sessionId={sessionId} />}
 
-        {!isAdmin && hasAccess && !video && documents.length === 0 && (
+        {!isAdmin && hasAccess && !hasPlayableVideo && (
           <Card className="text-center py-12">
             <Video className="mx-auto h-10 w-10 text-text-secondary" />
-            <h2 className="mt-4 text-lg font-semibold text-foreground">Content coming soon</h2>
-            <p className="mt-2 text-sm text-text-secondary">
-              Your instructor hasn&apos;t uploaded the training video or document for this lesson yet.
+            <h2 className="mt-4 text-lg font-semibold text-foreground">Video coming soon</h2>
+            <p className="mt-2 text-sm text-text-secondary max-w-md mx-auto">
+              {documents.length > 0
+                ? "The training video for this lesson will appear here shortly. You can still use the training documents above."
+                : "The training video for this session is being linked and will appear here shortly."}
             </p>
           </Card>
         )}
 
-        {!isAdmin && hasAccess && !video && documents.length > 0 && (
-          <Card className="text-center py-8">
-            <p className="text-sm text-text-secondary">
-              The training video for this lesson hasn&apos;t been uploaded yet. You can still use the
-              training documents above.
+        {hasAccess && meta.courseSlug === "ai-builders" && (
+          <Card className="space-y-4">
+            <h2 className="text-lg font-semibold text-foreground">Session Plan &amp; Hands-On Build</h2>
+            {meta.outcome && (
+              <p className="text-sm text-text-secondary">
+                <strong className="text-foreground">Learning outcome:</strong> {meta.outcome}
+              </p>
+            )}
+            {meta.anchor && (
+              <p className="text-sm text-text-secondary">
+                <strong className="text-foreground">Anchor example:</strong> {meta.anchor}
+              </p>
+            )}
+            {meta.handsOnBuild && (
+              <p className="text-sm text-text-secondary">
+                <strong className="text-foreground">Hands-on build:</strong> {meta.handsOnBuild}
+              </p>
+            )}
+            {meta.homework && (
+              <p className="text-sm text-text-secondary">
+                <strong className="text-foreground">Homework challenge:</strong> {meta.homework}
+              </p>
+            )}
+            <div className="pt-2">
+              <Link href="/kid-studio">
+                <Button size="sm" variant="secondary">Open AI Kid Coding Studio</Button>
+              </Link>
+            </div>
+          </Card>
+        )}
+
+        {sessionId === "students-day-8" && (
+          <Card className="border-teal/40 bg-teal/5 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+              Next Step After AI Explorers
             </p>
+            <h2 className="text-lg font-semibold text-foreground">
+              Continue to Level 2: AI Builders — Create Real Projects with AI
+            </h2>
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Ready to go deeper? In our 8-session follow-on course for Classes 6–12, you will
+              train a real classifier, master 4-step prompt chains, vibe code 5 interactive apps in
+              AI Kid Coding Studio, and present a 3-minute Demo Day portfolio. Pricing announced soon.
+            </p>
+            <div className="pt-1">
+              <Link href="/courses/ai-builders">
+                <Button size="sm">Explore AI Builders (Level 2)</Button>
+              </Link>
+            </div>
           </Card>
         )}
 
