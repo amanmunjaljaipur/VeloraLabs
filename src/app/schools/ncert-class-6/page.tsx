@@ -1,6 +1,5 @@
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { buttonClassNames } from "@/components/ui/Button";
 import { CONTACT_EMAIL } from "@/lib/brand-email";
 import { CLASS6_NCERT_SUBJECTS } from "@/lib/ncert/class6-catalog";
 import { createMetadata } from "@/lib/seo";
@@ -180,10 +179,10 @@ export default function SchoolsNcertClass6Page() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/free-session" className={buttonClassNames("primary")}>
+              <Link href="/free-session" className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">
                 Book a free intro session
               </Link>
-              <Link href="/schools" className={buttonClassNames("secondary")}>
+              <Link href="/schools" className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted">
                 Explore school workshops
               </Link>
             </div>
