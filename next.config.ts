@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@xenova/transformers", "onnxruntime-node"],
   outputFileTracingIncludes: {
     "/*": ["./content/**/*"],
+    "/my-course/ncert-assets/[classNum]/[chapterId]/[file]": ["./ncert-packs/**/*"],
   },
   images: {
     formats: ["image/avif", "image/webp"],

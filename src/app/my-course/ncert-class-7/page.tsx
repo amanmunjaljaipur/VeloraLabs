@@ -42,6 +42,9 @@ export default async function Page() {
             </Suspense>
           </div>
           <Class6LibraryHome subjects={subjects} classNum={classNum} />
+          <p className="mt-6 text-sm text-muted-foreground">
+            More chapters are coming soon. Subjects not listed here are also coming soon.
+          </p>
           <p className="mt-8 text-sm">
             <Link href="/my-course/teacher" className="font-medium text-primary underline">Teacher view</Link>
           </p>

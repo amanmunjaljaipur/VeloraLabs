@@ -108,6 +108,7 @@ export interface NcertAsset {
 export interface NcertChapterAssets {
   notes?: NcertAsset;
   mindmap?: NcertAsset;
+  mindmapPdf?: NcertAsset;
   worksheet?: NcertAsset;
   answers?: NcertAsset;
   flashcards?: NcertAsset;

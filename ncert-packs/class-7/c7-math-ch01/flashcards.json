@@ -1,0 +1,34 @@
+[
+  {
+    "front": "1 Lakh",
+    "back": "1,00,000 = 100 thousands (5 zeros). Indian system comma pattern: 3-2-2."
+  },
+  {
+    "front": "1 Crore",
+    "back": "1,00,00,000 = 100 lakhs = 10 million (7 zeros)."
+  },
+  {
+    "front": "1 Million",
+    "back": "1,000,000 = 10 lakhs (6 zeros). International system comma pattern: 3-3-3."
+  },
+  {
+    "front": "1 Billion",
+    "back": "1,000,000,000 = 1,000 million = 100 crores (9 zeros)."
+  },
+  {
+    "front": "Friendly Pairs",
+    "back": "2 × 5 = 10; 4 × 25 = 100; 8 × 125 = 1,000 — speeds up mental multiplication!"
+  },
+  {
+    "front": "Button-Click Decomposition",
+    "back": "Building one number multiple ways with place-value units, e.g., 8,300 = (8×1000)+(3×100) = 83×100."
+  },
+  {
+    "front": "Comparing Large Numbers",
+    "back": "Step 1: Count total digits (more digits = larger). Step 2: If equal digits, compare left to right."
+  },
+  {
+    "front": "Rounding Rule",
+    "back": "Look at the digit immediately right of the rounding place: 0–4 rounds down, 5–9 rounds up."
+  }
+]

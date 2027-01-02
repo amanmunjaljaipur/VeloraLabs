@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 const PACK_SLOTS: { key: keyof NonNullable<LibraryChapter["assets"]>; label: string }[] = [
   { key: "notes", label: "Notes PDF" },
   { key: "mindmap", label: "Mind map" },
+  { key: "mindmapPdf", label: "Mind map (printable)" },
   { key: "worksheet", label: "Worksheet" },
   { key: "answers", label: "Worksheet answers" },
   { key: "flashcards", label: "Flashcards" },
@@ -39,8 +40,8 @@ function PackSection({ chapter }: { chapter: LibraryChapter }) {
           <li key={slot.key}>
             <a
               href={slot.href}
-              target={slot.href.startsWith("http") ? "_blank" : undefined}
-              rel={slot.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex min-h-11 items-center justify-between rounded-xl border border-border px-3 py-2 text-sm hover:bg-muted"
             >
               <span className="font-medium text-foreground">{slot.asset.label ?? slot.label}</span>
@@ -232,6 +233,12 @@ export function NcertChapterExtras({ chapter }: { chapter: LibraryChapter }) {
         <Link href={chapter.href} className="mt-2 inline-block text-primary underline">
           Exit classroom mode
         </Link>
+        {(chapter.assets || chapter.quiz?.questions.length) && (
+          <div className="mt-4 space-y-4">
+            <PackSection chapter={chapter} />
+            <QuizSection chapter={chapter} />
+          </div>
+        )}
       </div>
     );
   }
