@@ -1386,7 +1386,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
       { id: "hindi-overview-4", title: "Malhar Overview Part 4: Chapters 11–13", driveFileId: "1t951yQvlZma1BKP6SCGQVFHbYXmLUQWF", status: "ready", durationSec: 419.46 },
     ],
     chapters: [
-      { id: "hindi-ch01", chapterNum: 1, title: "मातृभूमि", status: "ready", driveFileId: "1A7RhK3OPEBjDEEqfsTJLeiRaKlaEHbxM", duration: "7:43", summary: { driveFileId: "1A7RhK3OPEBjDEEqfsTJLeiRaKlaEHbxM", durationSec: 463.37, status: "ready" },
+      { id: "hindi-ch01", chapterNum: 1, title: "मातृभूमि", status: "ready", driveFileId: "160A5nOy_hqaBgFLSg_qX2lMkAucAN4lt", duration: "11:53", summary: { driveFileId: "160A5nOy_hqaBgFLSg_qX2lMkAucAN4lt", durationSec: 713.89, status: "ready" },
         questions: {
           driveFileId: "1uTHrUJhknfQx60VphbZBrw-Ux1t6p4bI",
           durationSec: 322.25,
@@ -1402,7 +1402,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch02", chapterNum: 2, title: "गोल", status: "ready", driveFileId: "1aIrFgLzBFyKRlICsBMRocvtsHCpTltgm", duration: "7:54", summary: { driveFileId: "1aIrFgLzBFyKRlICsBMRocvtsHCpTltgm", durationSec: 473.82, status: "ready" },
+      { id: "hindi-ch02", chapterNum: 2, title: "गोल", status: "ready", driveFileId: "1sttl77iOiPOCEsRQATsrVJz5U-dqoa9F", duration: "11:59", summary: { driveFileId: "1sttl77iOiPOCEsRQATsrVJz5U-dqoa9F", durationSec: 719.97, status: "ready" },
         questions: {
           driveFileId: "1rfdvqviF7Rr-WyUgNf0xzZLFT0w3Zd5M",
           durationSec: 289.03,
@@ -1418,7 +1418,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch03", chapterNum: 3, title: "पहली बूँद", status: "ready", driveFileId: "1JFEkkMOckAtgJP9NGflnb7T9bKzxcbgY", duration: "7:45", summary: { driveFileId: "1JFEkkMOckAtgJP9NGflnb7T9bKzxcbgY", durationSec: 464.67, status: "ready" },
+      { id: "hindi-ch03", chapterNum: 3, title: "पहली बूँद", status: "ready", driveFileId: "189eQVOm-mx0bi0Fv3SQ9wyQROKxT-WlJ", duration: "11:35", summary: { driveFileId: "189eQVOm-mx0bi0Fv3SQ9wyQROKxT-WlJ", durationSec: 695.86, status: "ready" },
         questions: {
           driveFileId: "1zxdfJ5-1uDuggDeFluieaMe3snCexwbu",
           durationSec: 249.86,
@@ -1433,7 +1433,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch04", chapterNum: 4, title: "हार की जीत", status: "ready", driveFileId: "192oqARdVepTnmVLiHvxZGk2DDFKX1UjM", duration: "8:11", summary: { driveFileId: "192oqARdVepTnmVLiHvxZGk2DDFKX1UjM", durationSec: 491.09, status: "ready" },
+      { id: "hindi-ch04", chapterNum: 4, title: "हार की जीत", status: "ready", driveFileId: "1XsmA6qtmWJITq-Ltb-eD0cqoD_DMzBui", duration: "11:03", summary: { driveFileId: "1XsmA6qtmWJITq-Ltb-eD0cqoD_DMzBui", durationSec: 663.09, status: "ready" },
         questions: {
           driveFileId: "14eNxgPpo5O5TJVhAYSnTzXQNbbFhDQW8",
           durationSec: 287.9,
@@ -1448,7 +1448,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch05", chapterNum: 5, title: "रहीम के दोहे", status: "ready", driveFileId: "1Cs4HOEE05sKuBz6r6QPhwD9cVtjtIWbU", duration: "8:30", summary: { driveFileId: "1Cs4HOEE05sKuBz6r6QPhwD9cVtjtIWbU", durationSec: 509.96, status: "ready" },
+      { id: "hindi-ch05", chapterNum: 5, title: "रहीम के दोहे", status: "ready", driveFileId: "1TWzw4S9luF9T43FuBWCeqQIhaC5TfY6_", duration: "11:33", summary: { driveFileId: "1TWzw4S9luF9T43FuBWCeqQIhaC5TfY6_", durationSec: 693.78, status: "ready" },
         questions: {
           driveFileId: "1VneuAXjZGinx-6zPyWX1MbylCpsZFIUf",
           durationSec: 262.54,
@@ -1463,7 +1463,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch06", chapterNum: 6, title: "मेरी माँ", status: "ready", driveFileId: "1fScDDju4I899xP8Z0R0u_6Yz69TyyA5y", duration: "8:15", summary: { driveFileId: "1fScDDju4I899xP8Z0R0u_6Yz69TyyA5y", durationSec: 495.35, status: "ready" },
+      { id: "hindi-ch06", chapterNum: 6, title: "मेरी माँ", status: "ready", driveFileId: "14IgHqoEyvPmoUnP39RrdKbnZKDoS40xO", duration: "11:20", summary: { driveFileId: "14IgHqoEyvPmoUnP39RrdKbnZKDoS40xO", durationSec: 680.95, status: "ready" },
         questions: {
           driveFileId: "1S5dxPwRia8qGi5WBCIpFvf2vdgdkIZzL",
           durationSec: 251.59,
@@ -1479,7 +1479,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch07", chapterNum: 7, title: "जलाते चलो", status: "ready", driveFileId: "1Z6mnm7zzlrm7VcNsu0W-DN04u_VwFH_C", duration: "8:24", summary: { driveFileId: "1Z6mnm7zzlrm7VcNsu0W-DN04u_VwFH_C", durationSec: 504.18, status: "ready" },
+      { id: "hindi-ch07", chapterNum: 7, title: "जलाते चलो", status: "ready", driveFileId: "1CASrEwNHTKemgsDkbO11EyrfYpAWyuwf", duration: "11:57", summary: { driveFileId: "1CASrEwNHTKemgsDkbO11EyrfYpAWyuwf", durationSec: 717.46, status: "ready" },
         questions: {
           driveFileId: "171wv9HSxYS5KdutJlsij1a5YKpL076pj",
           durationSec: 243.96,
@@ -1494,7 +1494,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch08", chapterNum: 8, title: "सत्रिया और बिहू नृत्य", status: "ready", driveFileId: "1YE8fNbvZfFS7Ffa2fJ8CvOe8nb8u2Cx0", duration: "8:26", summary: { driveFileId: "1YE8fNbvZfFS7Ffa2fJ8CvOe8nb8u2Cx0", durationSec: 506.01, status: "ready" },
+      { id: "hindi-ch08", chapterNum: 8, title: "सत्रिया और बिहू नृत्य", status: "ready", driveFileId: "14td8cePaU_w7CVhHpjiOqbwDD6VLjh6X", duration: "11:39", summary: { driveFileId: "14td8cePaU_w7CVhHpjiOqbwDD6VLjh6X", durationSec: 699.76, status: "ready" },
         questions: {
           driveFileId: "1sHGJxXtZBFh9rt_z4B-sbmeIpN4VgAYg",
           durationSec: 265.61,
@@ -1509,7 +1509,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch09", chapterNum: 9, title: "मैया मैं नहिं माखन खायो", status: "ready", driveFileId: "19TNfWCMSXWSm1EsCay1NAzY6i2FC1g-V", duration: "8:08", summary: { driveFileId: "19TNfWCMSXWSm1EsCay1NAzY6i2FC1g-V", durationSec: 487.67, status: "ready" },
+      { id: "hindi-ch09", chapterNum: 9, title: "मैया मैं नहिं माखन खायो", status: "ready", driveFileId: "1iNXTcQaalI7MP7kkwSdu6ZS7Lj7xDICU", duration: "11:37", summary: { driveFileId: "1iNXTcQaalI7MP7kkwSdu6ZS7Lj7xDICU", durationSec: 697.52, status: "ready" },
         questions: {
           driveFileId: "1F3xuPyf-EDXD30RXA3MxTwnKzxoq2SGl",
           durationSec: 255.05,
@@ -1524,7 +1524,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch10", chapterNum: 10, title: "परीक्षा", status: "ready", driveFileId: "1NdBECX2E9OXsg1T64inrNl_xxlo8S1EK", duration: "8:13", summary: { driveFileId: "1NdBECX2E9OXsg1T64inrNl_xxlo8S1EK", durationSec: 492.87, status: "ready" },
+      { id: "hindi-ch10", chapterNum: 10, title: "परीक्षा", status: "ready", driveFileId: "1MOZY9wVdGBtHGmjgevtx5eqjiPWaNYLk", duration: "11:03", summary: { driveFileId: "1MOZY9wVdGBtHGmjgevtx5eqjiPWaNYLk", durationSec: 663.87, status: "ready" },
         questions: {
           driveFileId: "1iRYV26RkOV8pz9C2TqYuiZmifEDHT65O",
           durationSec: 252.36,
@@ -1539,7 +1539,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch11", chapterNum: 11, title: "चेतक की वीरता", status: "ready", driveFileId: "1-bfS5JcS0LFk8t_AbmwxPAT5FleD9UsF", duration: "7:47", summary: { driveFileId: "1-bfS5JcS0LFk8t_AbmwxPAT5FleD9UsF", durationSec: 466.61, status: "ready" },
+      { id: "hindi-ch11", chapterNum: 11, title: "चेतक की वीरता", status: "ready", driveFileId: "1UUyllMRQDLpMA3dbP3SVP0JwNi4VI9di", duration: "11:40", summary: { driveFileId: "1UUyllMRQDLpMA3dbP3SVP0JwNi4VI9di", durationSec: 700.08, status: "ready" },
         questions: {
           driveFileId: "164JXHf8rZJ8eA_5s-5lYZq1pzw6KtmEp",
           durationSec: 218.04,
@@ -1554,7 +1554,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch12", chapterNum: 12, title: "हिंद महासागर में छोटा-सा हिंदुस्तान", status: "ready", driveFileId: "1SvPQa9THtQUKwgQrfvT7C1i9yTg9H0Uv", duration: "8:12", summary: { driveFileId: "1SvPQa9THtQUKwgQrfvT7C1i9yTg9H0Uv", durationSec: 491.89, status: "ready" },
+      { id: "hindi-ch12", chapterNum: 12, title: "हिंद महासागर में छोटा-सा हिंदुस्तान", status: "ready", driveFileId: "1L7lJGQuOjtxqbu_DhgvuQT0iDRG4J7_7", duration: "11:57", summary: { driveFileId: "1L7lJGQuOjtxqbu_DhgvuQT0iDRG4J7_7", durationSec: 717.93, status: "ready" },
         questions: {
           driveFileId: "10vwDUoPUnZOBn3nts9w46vf-x1c-0f7R",
           durationSec: 235.01,
@@ -1569,7 +1569,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
           ],
         },
        },
-      { id: "hindi-ch13", chapterNum: 13, title: "पेड़ की बात", status: "ready", driveFileId: "1ermj7KNL2xHclY_yBWzs_XqkVOPnKy78", duration: "8:11", summary: { driveFileId: "1ermj7KNL2xHclY_yBWzs_XqkVOPnKy78", durationSec: 490.97, status: "ready" },
+      { id: "hindi-ch13", chapterNum: 13, title: "पेड़ की बात", status: "ready", driveFileId: "1IAQRnhGEYDPaNUkQZi-_Ky5ZWpP9FWp9", duration: "11:40", summary: { driveFileId: "1IAQRnhGEYDPaNUkQZi-_Ky5ZWpP9FWp9", durationSec: 700.17, status: "ready" },
         questions: {
           driveFileId: "1YgsE6JxtYpanWU6fmjumBEaBqFF4XI-M",
           durationSec: 244.2,
