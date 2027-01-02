@@ -1,0 +1,30 @@
+[
+  {
+    "front": "Tenth (0.1)",
+    "back": "1/10 of a whole; first digit right of the decimal point."
+  },
+  {
+    "front": "Hundredth (0.01)",
+    "back": "1/100 of a whole; second digit right of the decimal point."
+  },
+  {
+    "front": "Trailing Zeros Rule",
+    "back": "Adding zeros at the right end of a decimal does not change value: 0.4 = 0.40 = 0.400."
+  },
+  {
+    "front": "Comparing Decimals",
+    "back": "Pad trailing zeros to equal length, then compare left to right."
+  },
+  {
+    "front": "Length Conversion",
+    "back": "1 cm = 0.01 m; 1 mm = 0.1 cm; 1 m = 0.001 km."
+  },
+  {
+    "front": "Money & Mass Conversion",
+    "back": "1 paisa = ₹0.01; 1 g = 0.001 kg."
+  },
+  {
+    "front": "Adding/Subtracting Decimals",
+    "back": "Align decimal points vertically, pad with zeros, then add/subtract normally."
+  }
+]

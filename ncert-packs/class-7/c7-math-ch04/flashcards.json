@@ -1,0 +1,26 @@
+[
+  {
+    "front": "Letter-Number (Variable)",
+    "back": "A symbol like x or n standing for a number that can take different values."
+  },
+  {
+    "front": "Constant",
+    "back": "A fixed numerical value that does not change (e.g. 7 in 3x + 7)."
+  },
+  {
+    "front": "Like Terms",
+    "back": "Terms with the exact same variable part (e.g. 4x and −9x); only like terms can be added/subtracted."
+  },
+  {
+    "front": "Unlike Terms",
+    "back": "Terms with different variables or a variable and constant (e.g. 4x and 7) — cannot be merged."
+  },
+  {
+    "front": "Distributive Expansion",
+    "back": "a(x + b) = ax + ab — multiply EVERY term inside the bracket."
+  },
+  {
+    "front": "Substitution",
+    "back": "Replacing each letter-number with its given value (3x at x = 5 means 3 × 5 = 15, NOT 35)."
+  }
+]

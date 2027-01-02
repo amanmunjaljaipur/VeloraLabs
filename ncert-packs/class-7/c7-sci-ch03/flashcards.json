@@ -1,0 +1,34 @@
+[
+  {
+    "front": "Electric Cell",
+    "back": "Device converting chemical energy to electrical energy; metal cap = (+), flat disc = (−)."
+  },
+  {
+    "front": "Battery",
+    "back": "Two or more electric cells connected (+ to −) together."
+  },
+  {
+    "front": "Cell Circuit Symbol",
+    "back": "Long thin line = Positive (+); Short thick line = Negative (−)."
+  },
+  {
+    "front": "Closed vs Open Circuit",
+    "back": "Closed = complete unbroken path (current flows); Open = gap/switch OFF (no current)."
+  },
+  {
+    "front": "LED Connection Rule",
+    "back": "Longer leg connects to (+); shorter leg connects to (−)."
+  },
+  {
+    "front": "Conductors",
+    "back": "Materials allowing current to flow easily: copper, aluminium, iron, steel, graphite."
+  },
+  {
+    "front": "Insulators",
+    "back": "Materials blocking current: rubber, plastic, dry wood, glass, air."
+  },
+  {
+    "front": "Electrical Safety Rule",
+    "back": "Only use low-voltage dry cells for experiments; NEVER touch wall mains or wet switches."
+  }
+]
