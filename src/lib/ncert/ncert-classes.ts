@@ -924,6 +924,420 @@ export const CLASS7_NCERT_SUBJECTS: NcertSubject[] = [
           "matchstick patterns"
         ],
         language: "en"
+      },
+      {
+        id: "c7-math-ch05",
+        chapterNum: 5,
+        title: "Parallel and Intersecting Lines",
+        duration: "10:07",
+        status: "ready",
+        driveFileId: "10b_l2j7ilgQ6gJ3dj2PPzyhQvM1Uptf0",
+        summary: {
+          driveFileId: "10b_l2j7ilgQ6gJ3dj2PPzyhQvM1Uptf0",
+          durationSec: 607.07,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "5.1",
+            title: "Intersecting, Perpendicular & Parallel Lines; Linear Pairs & Vertically Opposite Angles",
+            driveFileId: "1PR1ulDtOnPemRls_NEy3jW0VbtyewDdl",
+            durationSec: 416.99,
+            status: "ready"
+          },
+          {
+            id: "5.2",
+            title: "Transversals: Corresponding, Alternate & Co-Interior Angles",
+            driveFileId: "13Zd-bYmVW15z1rPJRzOwwYkkqQ2FUKLN",
+            durationSec: 411.19,
+            status: "ready"
+          },
+          {
+            id: "5.3",
+            title: "Proving Lines Parallel & Drawing Parallel Lines with Set-Square",
+            driveFileId: "1wkSTgZYUmowEpneNl3EDW7cDLCGmE5_5",
+            durationSec: 420.6,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Ananya's Railway Track & City Flyover Map",
+        questions: {
+          driveFileId: "1pC_14MfX2kll7Biaeg81Tv0k9wQaFcna",
+          durationSec: 363.22,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Intersecting Lines & Linear Pair)",
+              startSec: 27.5
+            },
+            {
+              num: 2,
+              label: "Q2 (Railway Track & Flyover — All 8 Angles)",
+              startSec: 87.89
+            },
+            {
+              num: 3,
+              label: "Q3 (Algebra on Parallel Lines)",
+              startSec: 154.42
+            },
+            {
+              num: 4,
+              label: "Q4 (Proving Lines Parallel)",
+              startSec: 213.77
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-math-ch05/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-math-ch05-quiz-q01",
+              prompt: "Two angles forming a linear pair always add up to:",
+              options: [
+                "90°",
+                "180°",
+                "360°",
+                "270°"
+              ],
+              answerIndex: 1,
+              explanation: "Angles on a straight line sum to 180°.",
+              hint: "Linear pair sits on a straight line.",
+              topicId: "5.1"
+            },
+            {
+              id: "c7-math-ch05-quiz-q02",
+              prompt: "Vertically opposite angles formed by two intersecting lines are always:",
+              options: [
+                "Supplementary",
+                "Complementary",
+                "Equal",
+                "Right angles"
+              ],
+              answerIndex: 2,
+              explanation: "Vertically opposite angles are always equal.",
+              hint: "Think of open scissors!",
+              topicId: "5.1"
+            },
+            {
+              id: "c7-math-ch05-quiz-q03",
+              prompt: "If l ∥ m and one interior angle is 82°, the co-interior angle on the same side of the transversal is:",
+              options: [
+                "82°",
+                "98°",
+                "8°",
+                "164°"
+              ],
+              answerIndex: 1,
+              explanation: "180° − 82° = 98°.",
+              hint: "Co-interior (C-shape) angles sum to 180°.",
+              topicId: "5.2"
+            },
+            {
+              id: "c7-math-ch05-quiz-q04",
+              prompt: "Which letter shape helps remember Alternate Interior Angles?",
+              options: [
+                "F-shape",
+                "Z-shape",
+                "C-shape",
+                "L-shape"
+              ],
+              answerIndex: 1,
+              explanation: "Alternate interior angles trace a Z-shape.",
+              hint: "Look at opposite sides of the transversal inside the parallel lines.",
+              topicId: "5.2"
+            },
+            {
+              id: "c7-math-ch05-quiz-q05",
+              prompt: "A transversal cuts lines a and b making corresponding angles 74° and 76°. Then a and b are:",
+              options: [
+                "Parallel",
+                "Perpendicular",
+                "Intersecting (not parallel)",
+                "Coincident"
+              ],
+              answerIndex: 2,
+              explanation: "74° ≠ 76°, so the lines are not parallel and will intersect.",
+              hint: "Parallel lines require EQUAL corresponding angles.",
+              topicId: "5.3"
+            },
+            {
+              id: "c7-math-ch05-quiz-q06",
+              prompt: "If l ∥ m and co-interior angles are (2x + 15)° and (3x − 10)°, find x:",
+              options: [
+                "35",
+                "37",
+                "25",
+                "40"
+              ],
+              answerIndex: 0,
+              explanation: "5x = 175 → x = 35.",
+              hint: "Sum equals 180: 5x + 5 = 180.",
+              topicId: "5.2"
+            }
+          ]
+        },
+        keywords: [
+          "parallel lines",
+          "intersecting lines",
+          "perpendicular lines",
+          "vertically opposite angles",
+          "linear pair",
+          "transversal",
+          "corresponding angles",
+          "alternate interior angles"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-math-ch06",
+        chapterNum: 6,
+        title: "Number Play",
+        duration: "9:26",
+        status: "ready",
+        driveFileId: "1xikOp3_fYASqEX6DfJVvBHijvZNuiCSN",
+        summary: {
+          driveFileId: "1xikOp3_fYASqEX6DfJVvBHijvZNuiCSN",
+          durationSec: 566.89,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "6.1",
+            title: "Parity: Odd & Even Sums, Products & Algebraic Proofs",
+            driveFileId: "1f37N4dZK7NvS87JnoTykRUCtN8BBl_iF",
+            durationSec: 372.0,
+            status: "ready"
+          },
+          {
+            id: "6.2",
+            title: "Divisibility Shortcuts, Place Value & Cryptarithm Puzzles",
+            driveFileId: "1JzBtt3bDsdYf30ok55CfYwsC_UbpIeCh",
+            durationSec: 432.68,
+            status: "ready"
+          },
+          {
+            id: "6.3",
+            title: "Magic Squares, Virahanka–Fibonacci Numbers & Number Grids",
+            driveFileId: "1f5ZCpaVMfkbZHy-dhrFjx-IlEjfav-Tk",
+            durationSec: 454.48,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Rohan's Puzzle Club & Locker Code Mystery",
+        questions: {
+          driveFileId: "1SNnmBumZnrDxYi9NJK1Gfydeqqbtn0dQ",
+          durationSec: 305.54,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Parity Proof)",
+              startSec: 25.42
+            },
+            {
+              num: 2,
+              label: "Q2 (Solve Cryptarithm)",
+              startSec: 77.5
+            },
+            {
+              num: 3,
+              label: "Q3 (Complete a 3×3 Magic Square)",
+              startSec: 126.12
+            },
+            {
+              num: 4,
+              label: "Q4 (Virahanka Rhythm Count)",
+              startSec: 191.47
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-math-ch06/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-math-ch06-quiz-q01",
+              prompt: "Odd + Odd + Odd is always:",
+              options: [
+                "Even",
+                "Odd",
+                "Zero",
+                "Prime"
+              ],
+              answerIndex: 1,
+              explanation: "Odd + Odd = Even; Even + Odd = Odd.",
+              hint: "Count the odd terms: 3 (an odd count).",
+              topicId: "6.1"
+            },
+            {
+              id: "c7-math-ch06-quiz-q02",
+              prompt: "For any integer n, 2n + 1 always represents an:",
+              options: [
+                "Even number",
+                "Odd number",
+                "Prime number",
+                "Multiple of 3"
+              ],
+              answerIndex: 1,
+              explanation: "Even + 1 is always odd.",
+              hint: "2n is even; add 1!",
+              topicId: "6.1"
+            },
+            {
+              id: "c7-math-ch06-quiz-q03",
+              prompt: "The sum of any 2-digit number and its digit-reversal is always divisible by:",
+              options: [
+                "9",
+                "11",
+                "7",
+                "5"
+              ],
+              answerIndex: 1,
+              explanation: "Always a multiple of 11.",
+              hint: "(10a+b) + (10b+a) = 11(a+b).",
+              topicId: "6.2"
+            },
+            {
+              id: "c7-math-ch06-quiz-q04",
+              prompt: "In a 3×3 magic square with centre 8, the magic sum is:",
+              options: [
+                "16",
+                "24",
+                "32",
+                "15"
+              ],
+              answerIndex: 1,
+              explanation: "3 × 8 = 24.",
+              hint: "Magic Sum = 3 × Centre.",
+              topicId: "6.3"
+            },
+            {
+              id: "c7-math-ch06-quiz-q05",
+              prompt: "Which number follows 5, 8, 13, 21 in the Virahanka sequence?",
+              options: [
+                "29",
+                "34",
+                "35",
+                "42"
+              ],
+              answerIndex: 1,
+              explanation: "13 + 21 = 34.",
+              hint: "13 + 21 = ?",
+              topicId: "6.3"
+            },
+            {
+              id: "c7-math-ch06-quiz-q06",
+              prompt: "If 5x28 is divisible by 3, which of these CANNOT be x?",
+              options: [
+                "0",
+                "3",
+                "6",
+                "4"
+              ],
+              answerIndex: 3,
+              explanation: "x must be 0, 3, 6, or 9; x = 4 gives sum 19 (not divisible by 3).",
+              hint: "5 + 2 + 8 = 15 (already a multiple of 3!).",
+              topicId: "6.2"
+            }
+          ]
+        },
+        keywords: [
+          "parity",
+          "even and odd",
+          "divisibility rules",
+          "cryptarithms",
+          "magic squares",
+          "number puzzles",
+          "2n and 2n+1",
+          "generalisation"
+        ],
+        language: "en"
       }
     ]
   },
@@ -1795,6 +2209,422 @@ export const CLASS7_NCERT_SUBJECTS: NcertSubject[] = [
           "rusting",
           "oxides",
           "galvanisation"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-sci-ch05",
+        chapterNum: 5,
+        title: "Changes Around Us: Physical and Chemical",
+        duration: "9:56",
+        status: "ready",
+        driveFileId: "12R_8tUjd9TtwLHAY82mMdDe5eJIx9JrJ",
+        summary: {
+          driveFileId: "12R_8tUjd9TtwLHAY82mMdDe5eJIx9JrJ",
+          durationSec: 596.58,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "5.1",
+            title: "Physical Changes: Shape, Size & State Without New Substances",
+            driveFileId: "1w3TeCyp0qyl7v6nKnwzoQb9tV4M5eLbu",
+            durationSec: 380.49,
+            status: "ready"
+          },
+          {
+            id: "5.2",
+            title: "Chemical Changes: New Substances, Clues & Burning Candle Analysis",
+            driveFileId: "1f1kERef2IWOmZ8cqv2GuRXO0v1xGo_Fz",
+            durationSec: 415.54,
+            status: "ready"
+          },
+          {
+            id: "5.3",
+            title: "Rusting of Iron, Galvanisation & Crystallisation",
+            driveFileId: "1gSI0SPsgtuNixo6SwZQ0l9guWn52DvVD",
+            durationSec: 384.69,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Diya's Monsoon Kitchen",
+        questions: {
+          driveFileId: "1AWWF_hSYmlrkULOJ5yw3mdyeFpVza4he",
+          durationSec: 311.95,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Classify Physical vs Chemical)",
+              startSec: 28.1
+            },
+            {
+              num: 2,
+              label: "Q2 (Baking Soda + Vinegar + Limewater)",
+              startSec: 87.22
+            },
+            {
+              num: 3,
+              label: "Q3 (Candle: Both Physical & Chemical)",
+              startSec: 139.32
+            },
+            {
+              num: 4,
+              label: "Q4 (Why Coastal Iron Rusts Faster)",
+              startSec: 197.59
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-sci-ch05/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-sci-ch05-quiz-q01",
+              prompt: "Which of the following is a PHYSICAL change?",
+              options: [
+                "Setting of curd",
+                "Melting of ice",
+                "Rusting of iron",
+                "Burning of paper"
+              ],
+              answerIndex: 1,
+              explanation: "Ice and liquid water are both H₂O.",
+              hint: "No new substance forms when ice melts.",
+              topicId: "5.1"
+            },
+            {
+              id: "c7-sci-ch05-quiz-q02",
+              prompt: "Which gas turns limewater milky?",
+              options: [
+                "Oxygen",
+                "Hydrogen",
+                "Carbon dioxide",
+                "Nitrogen"
+              ],
+              answerIndex: 2,
+              explanation: "CO₂ reacts with limewater to form milky CaCO₃.",
+              hint: "Produced by vinegar + baking soda.",
+              topicId: "5.2"
+            },
+            {
+              id: "c7-sci-ch05-quiz-q03",
+              prompt: "Dropping an iron nail into blue copper sulphate turns the solution:",
+              options: [
+                "Red",
+                "Pale green",
+                "Yellow",
+                "Colourless"
+              ],
+              answerIndex: 1,
+              explanation: "Iron displaces copper, forming pale green iron sulphate.",
+              hint: "Iron sulphate is formed.",
+              topicId: "5.2"
+            },
+            {
+              id: "c7-sci-ch05-quiz-q04",
+              prompt: "Coating iron with zinc to prevent rusting is called:",
+              options: [
+                "Crystallisation",
+                "Galvanisation",
+                "Sublimation",
+                "Distillation"
+              ],
+              answerIndex: 1,
+              explanation: "Galvanisation applies a protective zinc layer.",
+              hint: "Think of GI pipes!",
+              topicId: "5.3"
+            },
+            {
+              id: "c7-sci-ch05-quiz-q05",
+              prompt: "Crystallisation of copper sulphate is a:",
+              options: [
+                "Chemical change",
+                "Physical change",
+                "Combustion reaction",
+                "Rusting reaction"
+              ],
+              answerIndex: 1,
+              explanation: "No new substance forms — it is a physical change.",
+              hint: "Does any new substance form?",
+              topicId: "5.3"
+            },
+            {
+              id: "c7-sci-ch05-quiz-q06",
+              prompt: "Why is tearing paper a physical change even though it is irreversible?",
+              options: [
+                "Paper turns into ash",
+                "No new substance is formed — it is still paper",
+                "Heat is released",
+                "Gas bubbles appear"
+              ],
+              answerIndex: 1,
+              explanation: "Physical vs chemical depends on whether a new substance forms, not reversibility.",
+              hint: "Use the golden test!",
+              topicId: "5.1"
+            }
+          ]
+        },
+        keywords: [
+          "physical change",
+          "chemical change",
+          "rusting",
+          "galvanisation",
+          "crystallisation",
+          "reversible",
+          "irreversible",
+          "combustion",
+          "baking soda and vinegar"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-sci-ch06",
+        chapterNum: 6,
+        title: "Adolescence: A Stage of Growth and Change",
+        duration: "9:48",
+        status: "ready",
+        driveFileId: "1mOE9FICdmXvhCXveT4sF6CMLSJpxFcwt",
+        summary: {
+          driveFileId: "1mOE9FICdmXvhCXveT4sF6CMLSJpxFcwt",
+          durationSec: 588.55,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "6.1",
+            title: "Physical & Emotional Changes During Adolescence",
+            driveFileId: "1Fq2QBT7RiQSFuC3eEAu6KRBWFlnhIpEh",
+            durationSec: 402.64,
+            status: "ready"
+          },
+          {
+            id: "6.2",
+            title: "Hormones, Balanced Nutrition & Personal Hygiene",
+            driveFileId: "1mwtTEujWK_rX0Xva0-bUDg7oYaQbgbaW",
+            durationSec: 403.96,
+            status: "ready"
+          },
+          {
+            id: "6.3",
+            title: "Healthy Habits, Cyber Safety & Saying NO to Harmful Substances",
+            driveFileId: "1bM9PSvSnQP7t-GtVvAcElQtm3wQtdbXz",
+            durationSec: 429.05,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Ananya & Dev's School Health & Sports Workshop",
+        questions: {
+          driveFileId: "17jXAI4XZTbbyi1lQnhWhhkHrLkAQd9ws",
+          durationSec: 326.34,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Adolescence & Hormones)",
+              startSec: 26.35
+            },
+            {
+              num: 2,
+              label: "Q2 (Balanced Diet vs Junk Food)",
+              startSec: 85.8
+            },
+            {
+              num: 3,
+              label: "Q3 (Busting Myths with Science)",
+              startSec: 146.64
+            },
+            {
+              num: 4,
+              label: "Q4 (Handling Peer Pressure)",
+              startSec: 204.31
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-sci-ch06/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-sci-ch06-quiz-q01",
+              prompt: "Adolescence typically spans roughly which age range?",
+              options: [
+                "2–5 years",
+                "10–19 years",
+                "30–40 years",
+                "50–60 years"
+              ],
+              answerIndex: 1,
+              explanation: "WHO & NCERT define adolescence roughly as ages 10–19.",
+              hint: "The teen transition from childhood to adulthood.",
+              topicId: "6.1"
+            },
+            {
+              id: "c7-sci-ch06-quiz-q02",
+              prompt: "Chemical messengers secreted by endocrine glands into the blood are:",
+              options: [
+                "Hormones",
+                "Carbohydrates",
+                "Fats",
+                "Minerals"
+              ],
+              answerIndex: 0,
+              explanation: "Hormones coordinate adolescent changes.",
+              hint: "They signal growth and puberty.",
+              topicId: "6.2"
+            },
+            {
+              id: "c7-sci-ch06-quiz-q03",
+              prompt: "Which mineral is essential to prevent anaemia during adolescence?",
+              options: [
+                "Iron",
+                "Sodium",
+                "Lead",
+                "Mercury"
+              ],
+              answerIndex: 0,
+              explanation: "Iron builds haemoglobin in red blood cells.",
+              hint: "Found in palak, jaggery, and dals.",
+              topicId: "6.2"
+            },
+            {
+              id: "c7-sci-ch06-quiz-q04",
+              prompt: "The visible enlarged voice box (larynx) in adolescent boys is called:",
+              options: [
+                "Adam's apple",
+                "Eardrum",
+                "Kneecap",
+                "Collarbone"
+              ],
+              answerIndex: 0,
+              explanation: "The enlarged larynx is called Adam's apple.",
+              hint: "Deepens the voice!",
+              topicId: "6.1"
+            },
+            {
+              id: "c7-sci-ch06-quiz-q05",
+              prompt: "Which combination best supports adolescent physical and mental health?",
+              options: [
+                "Late-night phone + chips",
+                "Balanced diet + outdoor play + 8–9 hrs sleep",
+                "Skipping breakfast + soda",
+                "Zero exercise + 4 hrs sleep"
+              ],
+              answerIndex: 1,
+              explanation: "Balanced nutrition, daily exercise, and 8–9 hours of sleep power growth and focus.",
+              hint: "Fuel + movement + rest!",
+              topicId: "6.3"
+            },
+            {
+              id: "c7-sci-ch06-quiz-q06",
+              prompt: "E-cigarettes / vapes are unsafe for adolescents because they:",
+              options: [
+                "Contain addictive nicotine and harmful chemicals",
+                "Contain extra vitamins",
+                "Improve stamina",
+                "Are just plain water"
+              ],
+              answerIndex: 0,
+              explanation: "Vapes deliver addictive nicotine that harms developing brains and lungs.",
+              hint: "Don't fall for the 'harmless steam' myth!",
+              topicId: "6.3"
+            }
+          ]
+        },
+        keywords: [
+          "adolescence",
+          "puberty",
+          "hormones",
+          "balanced diet",
+          "iron-rich foods",
+          "personal hygiene",
+          "menstrual hygiene",
+          "emotional health",
+          "saying no to harmful substances"
         ],
         language: "en"
       }

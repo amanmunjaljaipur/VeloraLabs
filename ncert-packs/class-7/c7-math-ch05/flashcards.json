@@ -1,0 +1,34 @@
+[
+  {
+    "front": "Parallel Lines (l ∥ m)",
+    "back": "Two lines in the same plane that never intersect and stay a constant distance apart."
+  },
+  {
+    "front": "Perpendicular Lines (l ⊥ m)",
+    "back": "Two intersecting lines that meet at a 90° right angle."
+  },
+  {
+    "front": "Linear Pair",
+    "back": "Two adjacent angles on a straight line whose sum is always 180°."
+  },
+  {
+    "front": "Vertically Opposite Angles",
+    "back": "Opposite angles formed when two lines intersect; they are always equal."
+  },
+  {
+    "front": "Transversal",
+    "back": "A line that intersects two or more lines at distinct points, creating 8 angles."
+  },
+  {
+    "front": "Corresponding Angles (F-shape)",
+    "back": "Matching-corner angles on parallel lines cut by a transversal; always equal."
+  },
+  {
+    "front": "Alternate Interior Angles (Z-shape)",
+    "back": "Interior angles on opposite sides of a transversal between parallel lines; always equal."
+  },
+  {
+    "front": "Co-Interior Angles (C-shape)",
+    "back": "Interior angles on the same side of a transversal between parallel lines; sum to 180°."
+  }
+]

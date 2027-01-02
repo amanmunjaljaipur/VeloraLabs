@@ -1,0 +1,34 @@
+[
+  {
+    "front": "Parity",
+    "back": "Whether an integer is Even (2n) or Odd (2n + 1)."
+  },
+  {
+    "front": "Sum of Odd Numbers Rule",
+    "back": "Even count of odds → Even sum; Odd count of odds → Odd sum."
+  },
+  {
+    "front": "Product Parity Rule",
+    "back": "Odd × Odd = Odd; if even ONE factor is even, the entire product is Even."
+  },
+  {
+    "front": "2-Digit Reverse Sum (ab + ba)",
+    "back": "11(a + b) — ALWAYS divisible by 11!"
+  },
+  {
+    "front": "2-Digit Reverse Difference (ab − ba)",
+    "back": "9(a − b) — ALWAYS divisible by 9!"
+  },
+  {
+    "front": "3×3 Magic Square Formula",
+    "back": "Magic Sum = 3 × Centre; standard 1–9 square has Centre = 5, Sum = 15."
+  },
+  {
+    "front": "Cryptarithm Golden Rule",
+    "back": "Each letter = unique digit 0–9, leading digits ≠ 0, check max carry first!"
+  },
+  {
+    "front": "Virahanka–Fibonacci Numbers",
+    "back": "1, 2, 3, 5, 8, 13, 21, 34, 55… — each term is the sum of the two previous terms."
+  }
+]
