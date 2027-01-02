@@ -81,7 +81,7 @@ export function compileRichNewsletterDraft(
   const weekLabel = formatWeekLabel(getWeekOfSunday());
   const intro =
     options?.intro ??
-    "A clarity-first digest of the week's AI shifts - framed with mental models so students, engineers, and professionals can act, not just read.";
+    "A clarity-first digest of the week's AI shifts - framed with mental models so school students, parents, and teachers can understand and use AI safely.";
 
   const title = `Verlin Labs AI Weekly - ${weekLabel}`;
   const cards = stories.map((story, i) => storyCardHtml(story, i + 1)).join("");

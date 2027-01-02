@@ -21,9 +21,7 @@ export function InstructorsSection({ compact = false, className }: InstructorsSe
           eyebrow={SCHOOLS_ONLY ? "Meet your trainer" : "About the instructors"}
           title="Learn from Aman Munjal, founder of Verlin Labs"
           subtitle={
-            SCHOOLS_ONLY
-              ? "Live instruction and curriculum design for school students - taught by the founder himself."
-              : "Live instruction, curriculum design, and corporate workshops - one educator across every track."
+            "Live instruction and curriculum design for school students - taught by the founder himself."
           }
           className="mb-10 md:mb-12"
         />

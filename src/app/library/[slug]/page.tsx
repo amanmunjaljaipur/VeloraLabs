@@ -72,11 +72,7 @@ export default async function LibraryDetailPage({
 
       <CourseTrackLinks
           title={
-            item.audience === "professionals"
-              ? "Ready for structured AI training for PMs?"
-              : item.audience === "engineers"
-                ? "Continue with the college engineers track"
-                : item.audience === "students"
+            item.audience === "students"
                   ? "Continue with the school students track"
                   : "Apply what you learned in a live program"
           }

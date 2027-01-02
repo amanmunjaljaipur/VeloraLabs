@@ -54,8 +54,7 @@ export function MarketingHome() {
       <StatsBar />
 
       <SectionShell id="audiences" divider={false}>
-        {SCHOOLS_ONLY ? (
-          <>
+        {(<>
             <div className="stack-header">
               <SectionHeader
                 eyebrow="Who it is for"
@@ -90,39 +89,7 @@ export function MarketingHome() {
                 />
               </MotionStaggerItem>
             </MotionStagger>
-          </>
-        ) : (
-          <>
-        <div className="stack-header">
-          <SectionHeader
-            eyebrow="Learning paths"
-            title="Who is this for?"
-            subtitle="Three tracks, each built for a different starting point - students, engineers, and product managers."
-          />
-        </div>
-        <MotionStagger className="grid-editorial md:grid-cols-3">
-          {audiences.map((a) => (
-            <MotionStaggerItem key={a.slug} className="h-full min-w-0">
-              <AudienceCard
-                title={a.title}
-                description={a.heroSubtitle}
-                icon={a.icon}
-                image={a.image}
-                href={
-                  a.slug === "students"
-                    ? "/ai-for-students"
-                    : a.slug === "engineers"
-                      ? "/ai-for-engineers"
-                      : a.slug === "professionals"
-                        ? "/ai-for-pms"
-                        : `/courses/${a.slug}`
-                }
-              />
-            </MotionStaggerItem>
-          ))}
-        </MotionStagger>
-          </>
-        )}
+          </>)}
       </SectionShell>
 
       <SectionShell id="approach" tinted>

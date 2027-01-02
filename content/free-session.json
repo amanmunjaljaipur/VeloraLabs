@@ -1,6 +1,6 @@
 {
   "headline": "Book Your Free 2-Hour Introductory Session",
-  "description": "Experience how Verlin Labs teaches - through clarity, mental models, and deep understanding. No sales pitch. Just a focused session that shows you what is possible.",
+  "description": "Experience how Verlin Labs teaches - through clarity, mental models and hands-on practice. For students in Classes 6-12, and parents are welcome. No sales pitch, just a focused session that shows you what is possible.",
   "benefits": [
     {
       "title": "Core mental model framework",
@@ -11,8 +11,8 @@
       "description": "See how we explain AI fundamentals without jargon or hand-waving."
     },
     {
-      "title": "Personalized learning path",
-      "description": "Get recommendations tailored to your audience and goals."
+      "title": "Personalized next steps",
+      "description": "Get a suggested path based on the student's class and goals."
     },
     {
       "title": "Interactive Q&A",
@@ -45,8 +45,8 @@
     {
       "time": "0:45",
       "duration": "30 min",
-      "title": "AI deep-dive (audience-tailored)",
-      "description": "Walk through a core AI concept adapted to your background and level.",
+      "title": "AI deep-dive for school students",
+      "description": "Walk through a core AI concept with everyday analogies, pitched at the students' class level.",
       "image": "/images/student-ai-ideas.jpg"
     },
     {
@@ -71,21 +71,19 @@
       "items": [
         {
           "question": "Is the introductory session really free?",
-          "answer": "Yes - the full 2-hour introductory session is completely free. There is no enrollment fee, no credit card required to book, and no hidden charges during or after the session.\n\nWe offer this session so you can experience how Verlin Labs teaches - through clarity, mental models, and live interaction - before making any decision about a paid program. Many learning platforms use a short sales call; we use a structured teaching session instead.",
+          "answer": "Yes - the full 2-hour introductory session is completely free. There is no enrollment fee, no credit card required to book, and no hidden charges during or after the session.\n\nWe offer this session so you can experience how Verlin Labs teaches - through clarity, mental models, and live interaction - before making any decision about a paid course. Many learning platforms use a short sales call; we use a structured teaching session instead.",
           "bullets": [
             "No payment information is collected when you book",
-            "You are never auto-enrolled in a paid program",
-            "Enrollment in the full track is optional and only discussed if it fits your goals"
+            "You are never auto-enrolled in a paid course",
+            "Enrollment in the full course is optional and only discussed if it fits your goals"
           ]
         },
         {
           "question": "Who is this session designed for?",
-          "answer": "The session is designed for learners at different stages who want to understand AI and technology with clarity - not hype. When you book, you select the audience track that best matches your background so examples, pace, and exercises feel relevant to you.\n\nEach track covers the same clarity-first framework, but the scenarios and depth are adapted for your context.",
+          "answer": "The session is designed for school students in Classes 6-12 who want to understand AI with clarity, not hype. When you book, choose the student audience and note the class so examples, pace and exercises fit.",
           "bullets": [
             "School students (Classes 6–12) - intuitive explanations, relatable examples, confidence-building pace",
-            "College engineers - structured frameworks, technical depth, bridge from theory to application",
-            "Working professionals & product managers - decision-ready mental models, product and strategy context",
-            "Parents or educators booking for a student are welcome - note the learner's level when booking"
+            "Parents or educators booking for a student are welcome - note the student's class when booking"
           ]
         },
         {
@@ -94,7 +92,7 @@
           "bullets": [
             "0:00–0:15 - Welcome and goal alignment",
             "0:15–0:45 - Mental models primer (live demonstration)",
-            "0:45–1:15 - Audience-tailored AI deep-dive",
+            "0:45–1:15 - AI deep-dive for students",
             "1:15–1:45 - Guided hands-on exercise",
             "1:45–2:00 - Personalized learning path and open Q&A"
           ]
@@ -112,18 +110,17 @@
             "Laptop or tablet with camera/microphone (either is optional but helpful for interaction)",
             "Stable internet connection - wired or strong Wi‑Fi is ideal for screen sharing moments",
             "Notebook or digital notes if you like capturing frameworks (not required)",
-            "One question you would like clarity on - AI, learning, or your career path",
+            "One question you would like clarity on - AI, learning, or school projects",
             "No pre-reading, coding environment, or paid tools required"
           ]
         },
         {
-          "question": "Do I need a technical or AI background?",
-          "answer": "No prior AI or programming background is required. The session is intentionally clarity-first: we start with mental models and build understanding step by step rather than assuming specialist knowledge.\n\nIf you do have a technical background, you will still benefit - we go deeper on application and trade-offs in the engineer and professional tracks. If you are completely new, you will not be left behind; jargon is introduced only after the underlying idea is clear.",
+          "question": "Do we need a technical or AI background?",
+          "answer": "No prior AI or programming background is required. The session is intentionally clarity-first: we start with mental models and build understanding step by step. Jargon is introduced only after the underlying idea is clear.",
           "bullets": [
             "Beginners receive plain-language explanations and visual frameworks",
-            "Engineers explore how concepts connect to systems, data, and implementation choices",
-            "Professionals focus on product decisions, communication, and stakeholder context",
-            "All tracks include live Q&A - ask at whatever level makes sense for you"
+            "Parents are welcome to listen in and ask questions",
+            "All questions are welcome - ask at whatever level makes sense"
           ]
         }
       ]
@@ -144,24 +141,24 @@
         },
         {
           "question": "What happens after the session ends?",
-          "answer": "After the session, you receive a concise follow-up by email within 1–2 business days. This summarizes what we covered, highlights the frameworks we used, and outlines sensible next steps based on your audience track and goals.\n\nIf the full program is a good fit, we share enrollment information and syllabus details - but there is no hard sell and no time-limited pressure. Many attendees use only the free session and resources to continue learning independently.",
+          "answer": "After the session, you receive a concise follow-up by email within 1–2 business days. This summarizes what we covered, highlights the frameworks we used, and outlines sensible next steps based on the student's class and goals.\n\nIf the student course is a good fit, we share enrollment information and syllabus details - but there is no hard sell and no time-limited pressure. Many attendees use only the free session and resources to continue learning independently.",
           "bullets": [
             "Session summary and key mental models recap",
-            "Personalized learning path recommendation for your track",
-            "Optional overview of the full Verlin Labs program structure",
-            "Invitation to book office hours or contact support if you have follow-up questions",
+            "Suggested next steps for the student's class",
+            "Optional overview of the student course structure",
+            "Invitation to contact support if you have follow-up questions",
             "No obligation to enroll - you decide if and when to continue"
           ]
         },
         {
           "question": "Will I receive resources afterward?",
-          "answer": "Yes. Every attendee receives a curated starter pack of resources selected for their audience track. These are meant to help you keep momentum after the live session, not replace it.\n\nResources typically include reading links, framework cheat-sheets, and suggested practice prompts. Full program learners later get access to session recordings, structured modules, and progress tracking through the My Course dashboard.",
+          "answer": "Yes. Every attendee receives a curated starter pack of resources selected for school students. These are meant to help you keep momentum after the live session, not replace it.\n\nResources typically include reading links, framework cheat-sheets, and suggested practice prompts. Enrolled learners later get access to session recordings, structured modules, and progress tracking through the My Course dashboard.",
           "bullets": [
             "Starter reading list and framework reference sheet (PDF or Notion-style summary)",
             "Practice prompts based on the hands-on segment from your session",
             "Links to relevant guides from the Verlin Labs library and mental models hub",
             "Live session recordings are not shared by default to protect open discussion",
-            "Enrolled program learners access recordings and syllabus via My Course"
+            "Enrolled learners access recordings and syllabus via My Course"
           ]
         }
       ]

@@ -64,3 +64,48 @@ export function isNonSchoolEntry(entry: {
   // Otherwise keep it; enforceSchoolsOnlyAnswer() strips non-school lines from the answer.
   return false;
 }
+
+/** Current school-first answers, applied to both static and previously saved chatbot knowledge. */
+export const RETIRED_CHAT_ENTRY_IDS: readonly string[] = [
+  "what-s-the-difference-between-the-three-tracks",
+  "can-i-switch-tracks-later",
+  "do-you-offer-corporate-or-team-training",
+  "can-we-customize-a-program-for-our-team",
+  "who-is-the-college-engineers-track-for",
+  "who-is-the-product-managers-track-for",
+  "tell-me-about-the-ai-engineering-foundations-program",
+  "tell-me-about-the-ai-foundations-for-product-managers-progra"
+];
+
+export const SCHOOL_CHAT_ANSWERS: Record<string, string> = {
+  "what-is-verlin-labs": "Verlin Labs is a live online AI education company in India. We teach school students in Classes 6-12 how AI works through mental models, live sessions and hands-on practice. Schools can also enquire about AI workshops for their students.",
+  "what-are-the-course-prices": "The AI Explorers live online course for school students in Classes 6-12 costs ₹2,999 and runs for 8 days. The 2-hour introductory session is always free. Schools can enquire about workshops on the Schools page.",
+  "what-is-the-introductory-pricing-offer": "The AI Explorers live online course for school students in Classes 6-12 costs ₹2,999 and runs for 8 days. The 2-hour introductory session is always free. Schools can enquire about workshops on the Schools page.",
+  "is-this-suitable-for-complete-beginners": "Yes. The free session and the student course start from zero. We use plain language and visual frameworks, and bring in new terms only after the idea is clear.",
+  "how-long-are-the-programs": "The AI Explorers course for school students runs for 8 days. It includes live sessions, guided exercises and a mini project. Exact schedules are shared during enrollment.",
+  "do-i-need-any-technical-background": "No. The free session and the student course start from zero. We use plain language and visual frameworks, and bring in new terms only after the idea is clear.",
+  "what-tools-will-i-use": "School students use age-appropriate AI tools in safe, supervised activities. We introduce tools only after the underlying concept is clear, and we never require expensive paid software for the free session.",
+  "do-i-need-any-prior-ai-knowledge": "No. The free session and the student course start from zero. We use plain language and visual frameworks, and bring in new terms only after the idea is clear.",
+  "who-is-this-for": "School students in Classes 6-12, their parents, and schools. Parents are welcome to join the free session.",
+  "who-is-this-session-designed-for": "The free session is designed for school students in Classes 6-12. Parents and teachers are welcome to join. We adjust examples and pace to suit the students' class.",
+  "do-i-need-a-technical-or-ai-background": "No. The free session and the student course start from zero. We use plain language and visual frameworks, and bring in new terms only after the idea is clear.",
+  "how-do-i-contact-verlin-labs": "Use the contact form for questions about the student course, school workshops, consultancy or partnerships. For booking a free session, use the Free Session page directly."
+};
+
+const RETIRED_CHAT_TEXT = /college|engineer|product[- ]manager|\bPMs?\b|corporate|ai-for-pms|ai-for-engineers|\/courses\/professionals|team training/i;
+
+export function toSchoolChatEntries<T extends { id: string; answer: string; keywords?: string[]; alternateQuestions?: string[]; links?: unknown }>(entries: T[]): T[] {
+  return entries
+    .filter((entry) => !RETIRED_CHAT_ENTRY_IDS.includes(entry.id))
+    .map((entry) => {
+      const replacement = SCHOOL_CHAT_ANSWERS[entry.id];
+      const next = { ...entry };
+      if (replacement) next.answer = replacement;
+      if (Array.isArray(entry.keywords)) next.keywords = entry.keywords.filter((k) => !RETIRED_CHAT_TEXT.test(k));
+      if (Array.isArray(entry.alternateQuestions)) next.alternateQuestions = entry.alternateQuestions.filter((k) => !RETIRED_CHAT_TEXT.test(k));
+      if (Array.isArray(entry.links)) {
+        next.links = entry.links.filter((link) => !RETIRED_CHAT_TEXT.test(JSON.stringify(link))) as T["links"];
+      }
+      return next;
+    });
+}

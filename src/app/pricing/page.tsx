@@ -7,10 +7,10 @@ import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
 import { ConversionJourney } from "@/components/sections/ConversionJourney";
 import { staticPageMetadata } from "@/lib/page-metadata";
 import { getIntroPricing } from "@/lib/pricing";
-import { getAllCourseTracks } from "@/lib/content";
-import { Check, Sparkles } from "lucide-react";
+import { getActiveCourseTracks } from "@/lib/content";
+import { Check } from "lucide-react";
 import Link from "next/link";
-import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 
 export const metadata = staticPageMetadata("pricing", "/pricing");
 
@@ -30,16 +30,10 @@ function Feature({ text }: TierFeature) {
 }
 
 export default function PricingPage() {
-  const showProfessional = isTrackActive("engineers") || isTrackActive("professionals");
-  const showEnterprise = isTrackActive("corporate");
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
   const studentTrack = tracks.find((t) => t.slug === "students")!;
-  const engineerTrack = tracks.find((t) => t.slug === "engineers")!;
-  const professionalTrack = tracks.find((t) => t.slug === "professionals")!;
 
   const studentPricing = getIntroPricing(studentTrack.course.price);
-  const engineerPricing = getIntroPricing(engineerTrack.course.price);
-  const professionalPricing = getIntroPricing(professionalTrack.course.price);
 
   return (
     <>
@@ -49,9 +43,7 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title="Simple, transparent pricing"
         subtitle={
-          SCHOOLS_ONLY
-            ? "Start free. Then the AI Explorers course for school students. No hidden fees, no recurring subscription."
-            : "Start free. Pick the track that fits where you are - school, college, or work. No hidden fees, no recurring subscription traps."
+          "Start free. Then the AI Explorers course for school students. No hidden fees, no recurring subscription."
         }
         compact
         align="center"
@@ -101,50 +93,6 @@ export default function PricingPage() {
               </ButtonLink>
             </Card>
 
-            {/* Professional tier - covers Engineers + PMs (hidden while schools-only) */}
-            {showProfessional && (
-            <Card variant="glass" className="flex flex-col border-2 border-accent-teal/40 p-6 shadow-glow-teal md:p-7">
-              <div className="flex items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-teal">Professional</p>
-                <span className="inline-flex items-center gap-1 rounded-full bg-cta-amber px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                  <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-                  Popular
-                </span>
-              </div>
-              <h3 className="mt-2 text-xl font-semibold text-foreground">Engineers &amp; PMs</h3>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="text-4xl font-bold tabular-nums tracking-tight text-teal">
-                  {engineerPricing.current}
-                </span>
-                <span className="text-sm text-text-secondary">onward</span>
-              </p>
-              <p className="mt-1 text-xs text-text-secondary">
-                Two tracks - pick the one that fits your role
-              </p>
-              <ul className="mt-6 flex-1 space-y-3">
-                <li className="flex items-start justify-between gap-3 text-sm">
-                  <span className="text-foreground">College Engineers</span>
-                  <span className="shrink-0 font-semibold text-teal">{engineerPricing.current}</span>
-                </li>
-                <li className="flex items-start justify-between gap-3 text-sm">
-                  <span className="text-foreground">Product Managers</span>
-                  <span className="shrink-0 font-semibold text-teal">{professionalPricing.current}</span>
-                </li>
-                <Feature text="RAG, embeddings, evals, and portfolio projects (Engineers)" />
-                <Feature text="AI-powered discovery, PRDs, and MVP shipping (PMs)" />
-                <Feature text="Live sessions + demo day capstone" />
-              </ul>
-              <div className="mt-6 flex flex-col gap-2">
-                <ButtonLink href="/courses/engineers" size="md" variant="cta" className="w-full">
-                  View Engineer track
-                </ButtonLink>
-                <ButtonLink href="/courses/professionals" size="md" variant="secondary" className="w-full">
-                  View PM track
-                </ButtonLink>
-              </div>
-            </Card>
-            )}
-
             {/* Schools tier - shown while schools-only; no price is published for school workshops yet */}
             {SCHOOLS_ONLY && (
               <Card className="flex flex-col p-6 md:p-7">
@@ -165,26 +113,6 @@ export default function PricingPage() {
               </Card>
             )}
 
-            {/* Enterprise tier (hidden while schools-only) */}
-            {showEnterprise && (
-            <Card className="flex flex-col p-6 md:p-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                Enterprise
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-foreground">Corporate Workshops</h3>
-              <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">Custom</p>
-              <p className="mt-1 text-xs text-text-secondary">Volume pricing for teams</p>
-              <ul className="mt-6 flex-1 space-y-3">
-                <Feature text="Tailored curriculum for your team's tools and workflows" />
-                <Feature text="On-site or remote delivery" />
-                <Feature text="Dedicated success manager" />
-                <Feature text="Manager follow-up resources and reporting" />
-              </ul>
-              <ButtonLink href="/corporate" size="md" className="mt-6 w-full" variant="secondary">
-                Contact sales
-              </ButtonLink>
-            </Card>
-            )}
           </div>
 
           <p className="mt-8 text-center text-xs text-text-secondary">

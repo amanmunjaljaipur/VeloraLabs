@@ -86,20 +86,6 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "weekly",
   },
   {
-    href: "/docs",
-    label: "Docs",
-    title: "Developer Docs",
-    description: "Public API, sample dataset, and integration guide for developers and enterprises.",
-    section: "programs",
-    // Developer docs are not part of the learner/parent/school buying journey, so they are
-    // kept out of the main navigation and footer. The page stays live and in sitemap.xml.
-    inHeader: false,
-    inFooter: false,
-    inExploreLinks: false,
-    priority: 0.6,
-    changeFrequency: "monthly",
-  },
-  {
     href: "/demo",
     label: "Try It",
     title: "Try It - Interactive Demo",
@@ -116,7 +102,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Pricing",
     title: "Pricing",
     description:
-      "Transparent pricing - a free trial session, per-track pricing for students, engineers, and PMs, and custom enterprise plans.",
+      "Pricing - a free 2-hour session, the AI Explorers course for school students, and enquiries for school workshops.",
     section: "programs",
     inHeader: true,
     inFooter: true,
@@ -129,7 +115,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Products",
     title: "Product Catalog",
     description:
-      "Packaged offerings - AI literacy courses, PM and engineer toolkits, student bundles, and corporate workshops.",
+      "What Verlin Labs offers - the free session, the student course and school workshops.",
     section: "programs",
     inHeader: true,
     inFooter: true,
@@ -142,7 +128,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Programs",
     title: "Programs & Offerings",
     description:
-      "Explore Verlin Labs programs - free session, paid learning tracks for students, engineers, and product managers, plus corporate workshops.",
+      "Verlin Labs programs for school students, their parents and schools.",
     section: "programs",
     inFooter: true,
     priority: 0.85,
@@ -153,7 +139,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Courses",
     title: "Courses",
     description:
-      "Clarity-first learning courses for school students, college engineers, and product managers.",
+      "AI Explorers - a live online AI course for school students in Classes 6-12.",
     section: "programs",
     inHeader: true,
     inFooter: true,
@@ -189,59 +175,6 @@ const STATIC_PAGES: SitemapPage[] = [
       "Level-2 follow-on course after AI Explorers for Classes 6–12 — 8 project sessions in AI Kid Coding Studio and Teachable Machine.",
     section: "programs",
     priority: 0.8,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/ai-for-engineers",
-    label: "AI for Engineers",
-    title: "AI for College Engineers",
-    description:
-      "Dedicated landing page for college engineers - LLM fundamentals, portfolio projects, and interview prep.",
-    section: "programs",
-    inFooter: true,
-    priority: 0.82,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/courses/engineers",
-    label: "College Engineers",
-    title: "AI Program for College Engineers",
-    description: "Build intuition for modern AI systems - from theory to responsible practice.",
-    section: "programs",
-    priority: 0.8,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/ai-for-pms",
-    label: "AI for PMs",
-    title: "AI for Product Managers",
-    description:
-      "Dedicated landing page for product managers - evaluate AI tools, ship MVPs, and lead teams with clarity.",
-    section: "programs",
-    inFooter: true,
-    priority: 0.82,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/courses/professionals",
-    label: "Product Managers",
-    title: "AI Training for Product Managers",
-    description:
-      "AI training for product managers - evaluate tools, ship AI-powered MVPs, and lead teams with clarity at Verlin Labs.",
-    section: "programs",
-    priority: 0.8,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/corporate",
-    label: "Corporate Workshops",
-    title: "Corporate & Team Workshops",
-    description: "Clarity-first AI literacy workshops tailored for teams and organizations.",
-    section: "programs",
-    inHeader: true,
-    inFooter: true,
-    navGroup: "products",
-    priority: 0.75,
     changeFrequency: "monthly",
   },
   {
@@ -440,26 +373,6 @@ const STATIC_PAGES: SitemapPage[] = [
     changeFrequency: "weekly",
   },
   {
-    href: "/learn/llms-for-product-discovery",
-    label: "LLMs for PM Discovery",
-    title: "How to Use LLMs for Product Discovery",
-    description:
-      "Long-tail hub for PMs - LLM workflows for discovery, synthesis, and PRDs linked to Verlin Labs courses.",
-    section: "learn",
-    priority: 0.7,
-    changeFrequency: "monthly",
-  },
-  {
-    href: "/learn/ai-roadmap-for-non-technical-pms",
-    label: "AI Roadmap for PMs",
-    title: "AI Roadmap for Non-Technical PMs",
-    description:
-      "Question-based hub - AI literacy and MVP roadmap for product managers without a CS background.",
-    section: "learn",
-    priority: 0.7,
-    changeFrequency: "monthly",
-  },
-  {
     href: "/learn/ai-for-school-students",
     label: "AI for School Students",
     title: "AI Learning Roadmap for Students",
@@ -549,7 +462,7 @@ const STATIC_PAGES: SitemapPage[] = [
     href: "/contact",
     label: "Contact",
     title: "Contact",
-    description: "Reach Verlin Labs for sessions, corporate programs, partnerships, and questions.",
+    description: "Reach Verlin Labs for sessions, school workshops, AI consultancy, partnerships, and questions.",
     section: "company",
     inHeader: true,
     inFooter: true,
@@ -561,7 +474,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Testimonials",
     title: "Testimonials",
     description:
-      "What students, engineers, product managers, and parents say about learning with Verlin Labs.",
+      "What students and parents say about learning with Verlin Labs.",
     section: "company",
     inFooter: true,
     priority: 0.6,
@@ -572,7 +485,7 @@ const STATIC_PAGES: SitemapPage[] = [
     label: "Case Studies",
     title: "Case Studies",
     description:
-      "Real learner stories - how mental-model training changed the way students, engineers, and PMs think about AI.",
+      "How mental-model training helped students learn about AI with Verlin Labs.",
     section: "company",
     inHeader: true,
     inFooter: true,
@@ -908,13 +821,8 @@ export function buildFooterLinkGroups(): FooterLinkGroup[] {
     "/ai-classes-ahmedabad",
     "/ai-classes-jaipur",
     "/ai-for-students",
-    "/ai-for-engineers",
-    "/ai-for-pms",
     "/courses/students",
     "/courses/ai-builders",
-    "/courses/engineers",
-    "/courses/professionals",
-    "/corporate",
   ];
   const learnOrder = [
     "/free-course",
@@ -958,7 +866,7 @@ export function buildSitemapSections(): SitemapSection[] {
 
     const order =
       id === "programs"
-        ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/ai-for-engineers", "/ai-for-pms", "/courses/students", "/courses/ai-builders", "/courses/engineers", "/courses/professionals", "/corporate"]
+        ? ["/free-session", "/programs", "/courses", "/schools", "/ai-for-students", "/courses/students", "/courses/ai-builders"]
         : id === "learn"
           ? ["/free-course", "/library", "/blog", "/mental-models", "/resources", "/newsletter", "/newsletter/archive"]
           : id === "company"

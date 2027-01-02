@@ -80,9 +80,7 @@ export function HeroSection({ hero = HOME_HERO }: HeroSectionProps) {
               */}
               <div className="mt-8 w-full max-w-full sm:w-fit">
                 <p className="text-center text-sm text-white/55">
-                  {SCHOOLS_ONLY
-                    ? "Free 2-hour session · Classes 6-12 · Live online"
-                    : "Free 2-hour session · Three tracks · Clarity-first teaching"}
+                  {"Free 2-hour session · Classes 6-12 · Live online"}
                 </p>
 
                 <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center">

@@ -571,7 +571,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
         props: {
           quote: "The mental models finally made AI feel practical instead of overwhelming.",
           attribution: "Aarav",
-          role: "College engineer",
+          role: "",
         } satisfies QuoteBlockProps,
       };
     case "callout":
@@ -593,8 +593,8 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           headers: ["Track", "Audience", "Duration"],
           rows: [
             ["Students", "Classes 6–12", "Live sessions"],
-            ["Engineers", "College & early career", "Project-based"],
-            ["Product Managers", "PMs & product teams", "Applied AI"],
+            ["Parents", "Families of school students", "Free live session"],
+            ["Schools", "Teachers and principals", "School workshops"],
           ],
         } satisfies TableBlockProps,
       };
@@ -608,7 +608,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           subtitle: "From first session to confident application.",
           items: [
             { title: "Book a free session", description: "Experience the teaching style live - no payment required." },
-            { title: "Pick your track", description: "Students, engineers, or product managers - each path is tailored." },
+            { title: "Join the student course", description: "Live lessons with examples and pace suited to Classes 6–12." },
             { title: "Build & apply", description: "Mental models plus projects you can use immediately." },
           ],
         } satisfies StepsBlockProps,
@@ -621,8 +621,8 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
           title: "Choose your path",
           items: [
             { label: "Students", html: "<p>Mental models and safe AI use for Classes 6–12.</p>" },
-            { label: "Engineers", html: "<p>LLM fundamentals, projects, and interview-ready skills.</p>" },
-            { label: "PMs", html: "<p>Applied AI for product decisions and roadmaps.</p>" },
+            { label: "Parents", html: "<p>Join the free session to see how your child will learn.</p>" },
+            { label: "Schools", html: "<p>Live, safety-first AI workshops for your students.</p>" },
           ],
         } satisfies TabsBlockProps,
       };
@@ -673,20 +673,20 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
               linkHref: "/courses/students",
             },
             {
-              title: "Engineers",
-              description: "LLMs, projects, and portfolio work.",
-              image: "/images/engineers.jpg",
-              imageAlt: "College engineers in a coding session",
-              linkLabel: "View program",
-              linkHref: "/courses/engineers",
+              title: "Free Session",
+              description: "A free live 2-hour AI session for students and parents.",
+              image: "/images/online-class-welcome.jpg",
+              imageAlt: "School student welcome during an online class",
+              linkLabel: "Book free session",
+              linkHref: "/free-session",
             },
             {
-              title: "Product Managers",
-              description: "Applied AI for product decisions.",
-              image: "/images/professionals.jpg",
-              imageAlt: "Product managers collaborating",
-              linkLabel: "View program",
-              linkHref: "/courses/professionals",
+              title: "Schools",
+              description: "Live, safety-first AI workshops for school students.",
+              image: "/images/student-question-online-class.jpg",
+              imageAlt: "School student asking a question during an online class",
+              linkLabel: "Explore school workshops",
+              linkHref: "/schools",
             },
           ],
         } satisfies CardsBlockProps,
@@ -794,7 +794,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
             },
             {
               question: "Who is this for?",
-              answer: "Students, engineers, and product managers - each with a tailored track.",
+              answer: "School students in Classes 6–12, their parents, and schools.",
             },
           ],
         } satisfies FaqBlockProps,
@@ -943,14 +943,14 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
             {
               quote: "The mental models finally made AI feel practical instead of overwhelming.",
               name: "Aarav",
-              role: "College engineer",
+              role: "",
               avatar: "",
               avatarAlt: "",
             },
             {
-              quote: "Clear, structured, and immediately useful for product work.",
+              quote: "Add a verified quote here.",
               name: "Priya",
-              role: "Product manager",
+              role: "",
               avatar: "",
               avatarAlt: "",
             },
@@ -963,7 +963,7 @@ export function createDefaultBlock(type: PageBlockType): PageBlock {
         type,
         props: {
           title: "Trusted by learners from",
-          subtitle: "Schools, colleges, and product teams across India.",
+          subtitle: "Schools and families across India.",
           items: [
             { name: "Partner 1", image: "", imageAlt: "Partner logo 1", href: "" },
             { name: "Partner 2", image: "", imageAlt: "Partner logo 2", href: "" },
@@ -1041,7 +1041,7 @@ export const BUILDER_TEMPLATES = {
     sections: ["page-header", "rich-text", "quote", "newsletter"] as PageBlockType[],
   },
   corporate: {
-    label: "Corporate offer",
+    label: "School workshops",
     description: "Hero, proof, team, and contact",
     sections: ["hero", "features", "testimonials", "team", "contact-cards", "cta"] as PageBlockType[],
   },

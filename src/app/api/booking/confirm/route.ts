@@ -1,3 +1,4 @@
+import { isTrackActive } from "@/lib/tracks";
 import { auth } from "@/auth";
 import { sendBookingConfirmationEmail } from "@/lib/booking/email";
 import { createConfirmedBooking, type BookingAudience } from "@/lib/booking/store";
@@ -35,6 +36,13 @@ export async function POST(req: NextRequest) {
   const name = session.user.name?.trim() || session.user.email.split("@")[0];
   const email = session.user.email;
   const { date, slotId, audience } = parsed.data;
+
+  if (!isTrackActive(audience)) {
+    return NextResponse.json(
+      { error: "Verlin Labs sessions are for school students in Classes 6-12, their parents and teachers." },
+      { status: 400 }
+    );
+  }
 
   const outcome = await createConfirmedBooking({
     date,

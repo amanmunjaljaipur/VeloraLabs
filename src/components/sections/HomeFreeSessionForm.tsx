@@ -68,9 +68,7 @@ export function HomeFreeSessionForm() {
             </p>
             <ul className="mt-6 space-y-3 text-sm text-text-secondary">
               {[
-                SCHOOLS_ONLY
-                  ? "Made for students in Classes 6-12, and parents are welcome"
-                  : "Tailored to students, engineers, or product managers",
+                "Made for students in Classes 6-12, and parents are welcome",
                 "Live Q&A with the founder, who teaches every session",
                 "Leave with frameworks you can reuse immediately",
               ].map((item) => (
@@ -125,20 +123,12 @@ export function HomeFreeSessionForm() {
                     onChange={(e) => setRole(e.target.value)}
                     required
                     options={
-                      SCHOOLS_ONLY
-                        ? [
+                      ([
                             { value: "", label: "Select one" },
                             { value: "Student", label: "I am a student (Classes 6-12)" },
                             { value: "Parent", label: "I am a parent booking for my child" },
                             { value: "Teacher", label: "I am a teacher or school representative" },
-                          ]
-                        : [
-                            { value: "", label: "Select your role" },
-                            { value: "Student", label: "Student" },
-                            { value: "Engineer", label: "Engineer" },
-                            { value: "Product Manager", label: "Product Manager" },
-                            { value: "Other", label: "Other" },
-                          ]
+                          ])
                     }
                   />
                   <Select

@@ -14,8 +14,8 @@ export function getFreeSessionHowToSteps(): HowToStepInput[] {
 
 export const FREE_SESSION_BOOKING_STEPS: HowToStepInput[] = [
   {
-    name: "Choose your audience track",
-    text: "Select student, engineer, or product manager so examples match your background.",
+    name: "Tell us about the student",
+    text: "Choose whether you are a school student in Classes 6-12, a parent, or a teacher.",
   },
   {
     name: "Pick a live time slot",

@@ -81,9 +81,7 @@ export default function FreeSessionPage() {
             eyebrow="Audience paths"
             title={SCHOOLS_ONLY ? "Made for school students" : "Sessions tailored to your background"}
             subtitle={
-              SCHOOLS_ONLY
-                ? "Examples and pace are pitched at the student's class. Parents are welcome to join."
-                : "Select your audience type when booking - content adapts for students, engineers, and professionals."
+              "Examples and pace are pitched at the student's class. Parents are welcome to join."
             }
             align="left"
             className="mb-12"

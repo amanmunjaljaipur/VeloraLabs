@@ -2,14 +2,15 @@ import { prepareSessionMedia } from "@/lib/session-media";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { AudienceCoursePage } from "@/components/sections/AudienceCoursePage";
 import { CourseJsonLd } from "@/components/seo/CourseJsonLd";
-import { getAudience, getAudiences, getCourseTrack, type AudienceSlug } from "@/lib/content";
+import { getActiveAudiences, getAudience, getCourseTrack, type AudienceSlug } from "@/lib/content";
+import { isTrackActive } from "@/lib/tracks";
 import { InstructorsSection } from "@/components/sections/InstructorsSection";
 import { PersonJsonLd } from "@/components/seo/PersonJsonLd";
 import { courseTrackMetadata } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
-  return getAudiences().map((a) => ({ slug: a.slug }));
+  return getActiveAudiences().map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const audience = getAudience(slug);
-  if (!audience) return { title: "Not Found" };
+  if (!audience || !isTrackActive(slug)) return { title: "Not Found" };
   return courseTrackMetadata(slug as AudienceSlug, audience.image);
 }
 
@@ -30,7 +31,7 @@ export default async function CourseTrackPage({
 }) {
   const { slug } = await params;
   const audience = getAudience(slug);
-  if (!audience) notFound();
+  if (!audience || !isTrackActive(slug)) notFound();
 
   await prepareSessionMedia();
   const course = getCourseTrack(slug as AudienceSlug);

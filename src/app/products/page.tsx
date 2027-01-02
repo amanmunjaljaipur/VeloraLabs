@@ -1,4 +1,4 @@
-import { SCHOOLS_ONLY, isTrackActive } from "@/lib/tracks";
+import { SCHOOLS_ONLY } from "@/lib/tracks";
 import { BreadcrumbJsonLd } from "@/components/layout/BreadcrumbJsonLd";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SiteExploreLinks } from "@/components/layout/SiteExploreLinks";
@@ -6,11 +6,10 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Card } from "@/components/ui/Card";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { staticPageMetadata } from "@/lib/page-metadata";
-import { getAllCourseTracks, getResourceDownloadsIndex } from "@/lib/content";
+import { getActiveCourseTracks, getResourceDownloadsIndex } from "@/lib/content";
 import { getIntroPricing } from "@/lib/pricing";
-import { BRAND_MEDIA } from "@/lib/brand-media";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
-import { ArrowRight, Briefcase, Check, Code, GraduationCap, Layers } from "lucide-react";
+import { ArrowRight, Check, GraduationCap } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = staticPageMetadata("products", "/products");
@@ -33,15 +32,11 @@ interface Bundle {
 }
 
 export default function ProductsPage() {
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
   const studentTrack = tracks.find((t) => t.slug === "students")!;
-  const engineerTrack = tracks.find((t) => t.slug === "engineers")!;
-  const professionalTrack = tracks.find((t) => t.slug === "professionals")!;
   const resources = getResourceDownloadsIndex();
 
   const studentPricing = getIntroPricing(studentTrack.course.price);
-  const engineerPricing = getIntroPricing(engineerTrack.course.price);
-  const professionalPricing = getIntroPricing(professionalTrack.course.price);
 
   const bundles: Bundle[] = [
     {
@@ -64,75 +59,8 @@ export default function ProductsPage() {
       href: "/courses/students",
       ctaLabel: "View student bundle",
     },
-    {
-      slug: "engineer-toolkit",
-      icon: Code,
-      eyebrow: "Engineer toolkit",
-      title: "AI Engineering Toolkit",
-      description:
-        "Practical AI-engineering literacy for college engineers - RAG, embeddings, evals, and tool use, built around real portfolio projects.",
-      image: "/images/audience-engineers-illustration-v2.jpg",
-      imageAlt: "College engineer AI toolkit illustration",
-      includes: [
-        `${engineerTrack.course.duration} live program`,
-        "RAG architecture + embeddings",
-        "Evals and prompt design for code",
-        "Portfolio-ready capstone project",
-      ],
-      price: engineerPricing.current,
-      originalPrice: engineerPricing.original,
-      href: "/courses/engineers",
-      ctaLabel: "View engineer toolkit",
-    },
-    {
-      slug: "pm-toolkit",
-      icon: Briefcase,
-      eyebrow: "PM toolkit",
-      title: "AI Product Manager Toolkit",
-      description:
-        "From AI literacy to shipping your own MVP - discovery, PRDs, vendor evaluation, and a demo-day capstone for product managers.",
-      image: "/images/audience-professionals-illustration-v2.jpg",
-      imageAlt: "Product manager AI toolkit illustration",
-      includes: [
-        `${professionalTrack.course.duration} live program`,
-        "AI-powered discovery + PRDs",
-        "Vendor evaluation frameworks",
-        "Ship your own AI-powered MVP",
-      ],
-      price: professionalPricing.current,
-      originalPrice: professionalPricing.original,
-      href: "/courses/professionals",
-      ctaLabel: "View PM toolkit",
-    },
-    {
-      slug: "corporate-literacy",
-      icon: Layers,
-      eyebrow: "Team bundle",
-      title: "Corporate AI Literacy Program",
-      description:
-        "Tailored AI literacy workshops for teams - responsible AI frameworks, hands-on exercises, and manager follow-up resources.",
-      image: BRAND_MEDIA.courses.image,
-      imageAlt: "Corporate team AI literacy workshop illustration",
-      includes: [
-        "Curriculum tailored to your tools",
-        "On-site or remote delivery",
-        "Dedicated success manager",
-        "Volume pricing for teams",
-      ],
-      price: "Custom",
-      href: "/corporate",
-      ctaLabel: "Talk to sales",
-    },
   ];
-
-  // Bundles for switched-off tracks are hidden, not deleted (see src/lib/tracks.ts).
-  const BUNDLE_TRACK: Record<string, string> = {
-    "student-bundle": "students",
-    "engineer-toolkit": "engineers",
-    "pm-toolkit": "professionals",
-    "corporate-literacy": "corporate",
-  };
-  const visibleBundles = bundles.filter((b) => isTrackActive(BUNDLE_TRACK[b.slug] ?? "students"));
+  const visibleBundles = bundles;
 
   return (
     <>
@@ -142,9 +70,7 @@ export default function ProductsPage() {
         eyebrow="Products"
         title="Packaged offerings, built on mental models"
         subtitle={
-          SCHOOLS_ONLY
-            ? "The same clarity-first curriculum, packaged for school students in Classes 6-12."
-            : "Every bundle below is the same clarity-first curriculum, packaged for where you are - school, college, work, or your whole team."
+          "The same clarity-first curriculum, packaged for school students in Classes 6-12."
         }
         compact
       />

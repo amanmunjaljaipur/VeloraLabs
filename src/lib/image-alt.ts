@@ -4,9 +4,9 @@ const AUDIENCE_TRACK_ALT: Record<AudienceSlug, string> = {
   students:
     "AI training for school students - Verlin Labs mental models and live learning illustration",
   engineers:
-    "AI training for college engineers - Verlin Labs LLM fundamentals and portfolio program",
+    "Verlin Labs AI learning illustration",
   professionals:
-    "AI training for product managers - Verlin Labs live program and MVP building track",
+    "Verlin Labs AI learning session illustration",
 };
 
 export function audienceTrackImageAlt(slug: AudienceSlug, title?: string): string {
@@ -42,11 +42,11 @@ export const SITE_IMAGE_ALT = {
   hero:
     "Verlin Labs AI training hero - neural network visualization for clarity-first learning",
   contact:
-    "Contact Verlin Labs - book AI sessions, corporate workshops, and program inquiries",
+    "Contact Verlin Labs - book a free AI session, ask about the student course or enquire about school workshops",
   freeSessionWorkshop:
     "Free 2-hour AI intro session at Verlin Labs - live online workshop with instructor",
   coursesHeader:
-    "Verlin Labs AI courses - structured learning tracks for students, engineers, and PMs",
+    "Verlin Labs AI course - live online AI learning for school students in Classes 6-12",
   homeFreeSession:
     "Book a free Verlin Labs AI session - calm live online learning with mental models",
 } as const;

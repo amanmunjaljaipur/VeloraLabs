@@ -16,7 +16,7 @@ const faqs = [
       "Yes. For the fastest path to a free 2-hour session, use our booking page (verlinlabs.com/free-session). The contact form is best for custom questions, school workshops, or partnerships.",
   },
   {
-    question: SCHOOLS_ONLY ? "Do you run AI workshops for schools?" : "Do you offer corporate or team training?",
+    question: "Do you run AI workshops for schools?",
     answer: SCHOOLS_ONLY
       ? "Yes. We run live, safety-first AI workshops for students in Classes 6-12. Choose the school enquiry topic, then mention your school, the classes and the number of students, and we will share options."
       : "Yes. We run clarity-first workshops for teams - tailored examples, live Q&A, and follow-up resources. Mention your team size and goals in the form and we will share options.",

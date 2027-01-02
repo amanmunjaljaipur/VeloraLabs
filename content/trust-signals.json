@@ -1,6 +1,6 @@
 {
-  "headline": "Trusted clarity-first AI education",
-  "summary": "Learners across India choose Verlin Labs for live sessions, mental models, and hands-on programs - with open learning on YouTube and LinkedIn.",
+  "headline": "Clarity-first AI education for school students",
+  "summary": "Live sessions, mental models and hands-on practice for students in Classes 6-12, with free learning on YouTube and LinkedIn.",
   "channels": [
     {
       "name": "YouTube",
@@ -11,7 +11,7 @@
     {
       "name": "LinkedIn",
       "href": "https://www.linkedin.com/company/verlin-labs/",
-      "description": "Founder updates on AI education, product thinking, and live program announcements",
+      "description": "Founder updates on AI education and live program announcements",
       "category": "Professional network"
     },
     {
@@ -23,7 +23,7 @@
     {
       "name": "Newsletter",
       "href": "/newsletter",
-      "description": "Weekly mental models and AI frameworks - curated for students, engineers, and PMs",
+      "description": "Weekly mental models and AI frameworks, in plain language",
       "category": "Published insights",
       "internal": true
     }
@@ -32,7 +32,7 @@
     {
       "name": "YouTube",
       "href": "https://www.youtube.com/@VerlinLabs",
-      "note": "Free AI explainers and session highlights - cite and share"
+      "note": "Free AI explainers and session highlights"
     },
     {
       "name": "LinkedIn",
@@ -48,28 +48,23 @@
       "name": "Facebook",
       "href": "https://www.facebook.com/profile.php?id=61588756291259",
       "note": "Community updates and free session announcements"
-    },
-    {
-      "name": "Google Search",
-      "href": "https://www.google.com/search?q=Verlin+Labs+AI+training",
-      "note": "Brand and program discovery"
     }
   ],
   "highlights": [
     {
-      "label": "Verified learner reviews",
-      "value": "6 testimonials",
-      "href": "/testimonials"
-    },
-    {
-      "label": "Audience-specific tracks",
-      "value": "3 programs",
+      "label": "For students in Classes 6-12",
+      "value": "AI Explorers course",
       "href": "/courses"
     },
     {
       "label": "Try before you enroll",
       "value": "Free 2-hour session",
       "href": "/free-session"
+    },
+    {
+      "label": "For principals and teachers",
+      "value": "School workshop enquiries",
+      "href": "/schools"
     }
   ]
 }

@@ -12,6 +12,6 @@ export function mapHomepageRoleToAudience(role: string): string {
       return "professionals";
     default:
       // Schools-only: anything unrecognised books on the student track.
-      return SCHOOLS_ONLY ? "students" : "professionals";
+      return "students";
   }
 }

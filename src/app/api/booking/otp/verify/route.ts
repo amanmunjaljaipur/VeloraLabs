@@ -1,3 +1,4 @@
+import { isTrackActive } from "@/lib/tracks";
 import { sendBookingConfirmationEmail } from "@/lib/booking/email";
 import { verifyBookingOtp } from "@/lib/booking/otp-store";
 import { createConfirmedBooking } from "@/lib/booking/store";
@@ -37,6 +38,13 @@ export async function POST(req: NextRequest) {
   }
 
   const { date, slotId, name, email, audience } = result.payload;
+
+  if (!isTrackActive(audience)) {
+    return NextResponse.json(
+      { error: "Verlin Labs sessions are for school students in Classes 6-12, their parents and teachers." },
+      { status: 400 }
+    );
+  }
 
   const outcome = await createConfirmedBooking({
     date,

@@ -19,7 +19,7 @@ export const metadata = createMetadata({
 const checks = [
   {
     title: "Is it made for your child's age?",
-    text: "Look for classes designed for your child's class group, such as Classes 6–12. Examples, pace and projects should suit school students, not adults or college learners.",
+    text: "Look for classes designed for your child's class group, such as Classes 6–12. Examples, pace and projects should suit school students.",
   },
   {
     title: "Live or recorded?",
