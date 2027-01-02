@@ -1109,7 +1109,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
     priority: "Humanities",
     chapters: [
       { id: "eng-u01", chapterNum: 1, title: "Fables and Folk Tales", label: "Unit 1", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1Fcx-OF_0uOxHwcflcQD4uD3WNtpfHSit", duration: "8:46", summary: { driveFileId: "1Fcx-OF_0uOxHwcflcQD4uD3WNtpfHSit", durationSec: 526.29, status: "ready" }, pieces: [
-          { id: "eng-u01-p01", chapterNum: 1, title: "A Bottle of Dew", label: "1.1", status: "ready", driveFileId: "1fnW0QfhAbv1WX7IG7a5m6Q8yjVAO4fDm", duration: "10:31", summary: { driveFileId: "1fnW0QfhAbv1WX7IG7a5m6Q8yjVAO4fDm", durationSec: 630.58, status: "ready" },
+          { id: "eng-u01-p01", chapterNum: 1, title: "A Bottle of Dew", label: "1.1", status: "ready", driveFileId: "1lCUzdU0XWPEyLKiMacPH9QXnkaQblozl", duration: "11:58", summary: { driveFileId: "1lCUzdU0XWPEyLKiMacPH9QXnkaQblozl", durationSec: 718.99, status: "ready" },
             questions: {
               driveFileId: "1VZeUTafzCU5tMidKTy7vsQfix_noXwbH",
               durationSec: 289.39,
@@ -1126,7 +1126,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u01-p02", chapterNum: 2, title: "The Raven and the Fox", label: "1.2", status: "ready", driveFileId: "1RCVeZWJobp7cHfCdbqPqqpJP3wfsFdXP", duration: "9:44", summary: { driveFileId: "1RCVeZWJobp7cHfCdbqPqqpJP3wfsFdXP", durationSec: 583.73, status: "ready" },
+          { id: "eng-u01-p02", chapterNum: 2, title: "The Raven and the Fox", label: "1.2", status: "ready", driveFileId: "1Z7G0Q9np481SPavywbDCIUujXHhjLXbL", duration: "11:50", summary: { driveFileId: "1Z7G0Q9np481SPavywbDCIUujXHhjLXbL", durationSec: 710.92, status: "ready" },
             questions: {
               driveFileId: "1qtIrtVJTu1xZOINOQflC7ykRAa-R3QB6",
               durationSec: 270.96,
@@ -1143,7 +1143,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u01-p03", chapterNum: 3, title: "Rama to the Rescue", label: "1.3", status: "ready", driveFileId: "13oHhUeeO779R_rR9ZmfUI8GKSQCC05hv", duration: "7:52", summary: { driveFileId: "13oHhUeeO779R_rR9ZmfUI8GKSQCC05hv", durationSec: 472.04, status: "ready" },
+          { id: "eng-u01-p03", chapterNum: 3, title: "Rama to the Rescue", label: "1.3", status: "ready", driveFileId: "1goag1jQUNEj5fWyXlS3ByG6CZ7N3SSlZ", duration: "11:34", summary: { driveFileId: "1goag1jQUNEj5fWyXlS3ByG6CZ7N3SSlZ", durationSec: 694.41, status: "ready" },
             questions: {
               driveFileId: "1X39oh_7PBp8Y0FGmGaPqwayQE3SCnSkS",
               durationSec: 234.43,
@@ -1161,7 +1161,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
            },
         ] },
       { id: "eng-u02", chapterNum: 2, title: "Friendship", label: "Unit 2", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1B8HMgUTYNT0ntp2fBN9gYB5aKMuzwNx3", duration: "7:43", summary: { driveFileId: "1B8HMgUTYNT0ntp2fBN9gYB5aKMuzwNx3", durationSec: 462.6, status: "ready" }, pieces: [
-          { id: "eng-u02-p01", chapterNum: 1, title: "The Unlikely Best Friends", label: "2.1", status: "ready", driveFileId: "1z85tBitXdVzzdILdE4R9c4wG3IvXDHwL", duration: "7:56", summary: { driveFileId: "1z85tBitXdVzzdILdE4R9c4wG3IvXDHwL", durationSec: 475.68, status: "ready" },
+          { id: "eng-u02-p01", chapterNum: 1, title: "The Unlikely Best Friends", label: "2.1", status: "ready", driveFileId: "1Ek5yeZLNz9l-tzASRKUvWL7Y_Qf7xs2_", duration: "11:21", summary: { driveFileId: "1Ek5yeZLNz9l-tzASRKUvWL7Y_Qf7xs2_", durationSec: 681.03, status: "ready" },
             questions: {
               driveFileId: "1Omc_agc3ZKAq1LfGkl3NrpxFslVUHxvF",
               durationSec: 219.34,
@@ -1177,7 +1177,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u02-p02", chapterNum: 2, title: "A Friend's Prayer", label: "2.2", status: "ready", driveFileId: "1diyQPLcUHZPOMjm0fNqvQ-SS3w6b6S4S", duration: "7:51", summary: { driveFileId: "1diyQPLcUHZPOMjm0fNqvQ-SS3w6b6S4S", durationSec: 471.26, status: "ready" },
+          { id: "eng-u02-p02", chapterNum: 2, title: "A Friend's Prayer", label: "2.2", status: "ready", driveFileId: "1lONy6-CiDfg8cL9u-uVTZC98rlh-hwi8", duration: "11:33", summary: { driveFileId: "1lONy6-CiDfg8cL9u-uVTZC98rlh-hwi8", durationSec: 693.81, status: "ready" },
             questions: {
               driveFileId: "1Ov5mozXAkakun1L6B_TNVglbGwuCDZr4",
               durationSec: 223.44,
@@ -1193,7 +1193,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u02-p03", chapterNum: 3, title: "The Chair", label: "2.3", status: "ready", driveFileId: "1riruPx6pp7_MBpf5dujkLP12h8rsl9Su", duration: "8:14", summary: { driveFileId: "1riruPx6pp7_MBpf5dujkLP12h8rsl9Su", durationSec: 494.19, status: "ready" },
+          { id: "eng-u02-p03", chapterNum: 3, title: "The Chair", label: "2.3", status: "ready", driveFileId: "1bRPvX6pk7oXFuhJO6aeVSM-avQNZFJLg", duration: "11:22", summary: { driveFileId: "1bRPvX6pk7oXFuhJO6aeVSM-avQNZFJLg", durationSec: 682.46, status: "ready" },
             questions: {
               driveFileId: "1xUNz9raHUexLyrvY-4yVnQJaSqX8RfIM",
               durationSec: 225.86,
@@ -1211,7 +1211,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
            },
         ] },
       { id: "eng-u03", chapterNum: 3, title: "Nurturing Nature", label: "Unit 3", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1k9Zth8LsEOdjC4MctsZiyvgN-2wT8wlO", duration: "7:44", summary: { driveFileId: "1k9Zth8LsEOdjC4MctsZiyvgN-2wT8wlO", durationSec: 464.24, status: "ready" }, pieces: [
-          { id: "eng-u03-p01", chapterNum: 1, title: "Neem Baba", label: "3.1", status: "ready", driveFileId: "10WQoo6N_QoNlnWZqdBFRJhrthos5Orzb", duration: "8:17", summary: { driveFileId: "10WQoo6N_QoNlnWZqdBFRJhrthos5Orzb", durationSec: 497.37, status: "ready" },
+          { id: "eng-u03-p01", chapterNum: 1, title: "Neem Baba", label: "3.1", status: "ready", driveFileId: "1M38WpQx3pSOTyBVdJHLUQEr8yUy30mox", duration: "11:01", summary: { driveFileId: "1M38WpQx3pSOTyBVdJHLUQEr8yUy30mox", durationSec: 661.61, status: "ready" },
             questions: {
               driveFileId: "1UkYotX9wQoTOZSePy62Djw2VXAhCRUub",
               durationSec: 240.55,
@@ -1227,7 +1227,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u03-p02", chapterNum: 2, title: "What a Bird Thought", label: "3.2", status: "ready", driveFileId: "1fgreFUSbUcDCMZq_aSo3gH4HVL5Xh1YC", duration: "8:13", summary: { driveFileId: "1fgreFUSbUcDCMZq_aSo3gH4HVL5Xh1YC", durationSec: 493.45, status: "ready" },
+          { id: "eng-u03-p02", chapterNum: 2, title: "What a Bird Thought", label: "3.2", status: "ready", driveFileId: "1annF-jrq37WJktoVh63tTpz549Hpdn6e", duration: "11:11", summary: { driveFileId: "1annF-jrq37WJktoVh63tTpz549Hpdn6e", durationSec: 671.56, status: "ready" },
             questions: {
               driveFileId: "1r27pjdP1cd_qL0fF9gUd6bh9Bjpl4fXi",
               durationSec: 233.42,
@@ -1244,7 +1244,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u03-p03", chapterNum: 3, title: "Spices that Heal Us", label: "3.3", status: "ready", driveFileId: "1iEq9jOQ0q48K3wbyUXF6bb_8j-Gxo7lr", duration: "8:19", summary: { driveFileId: "1iEq9jOQ0q48K3wbyUXF6bb_8j-Gxo7lr", durationSec: 498.59, status: "ready" },
+          { id: "eng-u03-p03", chapterNum: 3, title: "Spices that Heal Us", label: "3.3", status: "ready", driveFileId: "1SO6RxOxVytXBX5xbq0aczaJ-9Ku7HK7F", duration: "11:29", summary: { driveFileId: "1SO6RxOxVytXBX5xbq0aczaJ-9Ku7HK7F", durationSec: 689.84, status: "ready" },
             questions: {
               driveFileId: "1QdItUlI5jcMCZZHV96kvLK8xRHo2TZU_",
               durationSec: 222.17,
@@ -1261,7 +1261,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
            },
         ] },
       { id: "eng-u04", chapterNum: 4, title: "Sports and Wellness", label: "Unit 4", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1klCDriz_Xj7gpRh9-4Mq_O3aY-y_otWw", duration: "7:51", summary: { driveFileId: "1klCDriz_Xj7gpRh9-4Mq_O3aY-y_otWw", durationSec: 471.17, status: "ready" }, pieces: [
-          { id: "eng-u04-p01", chapterNum: 1, title: "Change of Heart", label: "4.1", status: "ready", driveFileId: "13ZrwlNygs4N19414qZPQSd6cMk_vHLuX", duration: "8:01", summary: { driveFileId: "13ZrwlNygs4N19414qZPQSd6cMk_vHLuX", durationSec: 481.32, status: "ready" },
+          { id: "eng-u04-p01", chapterNum: 1, title: "Change of Heart", label: "4.1", status: "ready", driveFileId: "1VMx8ejsIhbu_A-cRCUU_5343tCDpUONo", duration: "11:14", summary: { driveFileId: "1VMx8ejsIhbu_A-cRCUU_5343tCDpUONo", durationSec: 674.15, status: "ready" },
             questions: {
               driveFileId: "1sf2p5XSVJGeD-33RNABj3NSUTB1bf7jb",
               durationSec: 230.04,
@@ -1276,7 +1276,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u04-p02", chapterNum: 2, title: "The Winner", label: "4.2", status: "ready", driveFileId: "1vl1IQh_y9qTE1lVRrOqKNrO4bqtIk9NV", duration: "10:26", summary: { driveFileId: "1vl1IQh_y9qTE1lVRrOqKNrO4bqtIk9NV", durationSec: 625.91, status: "ready" },
+          { id: "eng-u04-p02", chapterNum: 2, title: "The Winner", label: "4.2", status: "ready", driveFileId: "13Dw5C_fyMHIKvQYSHYqRboetO2kqs5RL", duration: "10:55", summary: { driveFileId: "13Dw5C_fyMHIKvQYSHYqRboetO2kqs5RL", durationSec: 655.99, status: "ready" },
             questions: {
               driveFileId: "1DTUszXN59SeLnw-gpemQ5eER77sEfnQT",
               durationSec: 213.53,
@@ -1291,7 +1291,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u04-p03", chapterNum: 3, title: "Yoga—A Way of Life", label: "4.3", status: "ready", driveFileId: "1M-6GkiHkCzlcmLuJ6Z_kD7kWsng_4tkN", duration: "11:14", summary: { driveFileId: "1M-6GkiHkCzlcmLuJ6Z_kD7kWsng_4tkN", durationSec: 674.38, status: "ready" },
+          { id: "eng-u04-p03", chapterNum: 3, title: "Yoga—A Way of Life", label: "4.3", status: "ready", driveFileId: "1AFfsZHDOVQiguhWq0Liz1_6UAD15wLl-", duration: "11:21", summary: { driveFileId: "1AFfsZHDOVQiguhWq0Liz1_6UAD15wLl-", durationSec: 681.19, status: "ready" },
             questions: {
               driveFileId: "1W1si0_UkWD6qky116Y013_xP74NvJZVO",
               durationSec: 194.28,
@@ -1307,7 +1307,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
            },
         ] },
       { id: "eng-u05", chapterNum: 5, title: "Culture and Tradition", label: "Unit 5", summaryLabel: "Unit Overview", overviewOnly: true, status: "ready", driveFileId: "1M0v_FU51IkZEuHIH1rE14Hf-QRC8gqqt", duration: "7:47", summary: { driveFileId: "1M0v_FU51IkZEuHIH1rE14Hf-QRC8gqqt", durationSec: 466.68, status: "ready" }, pieces: [
-          { id: "eng-u05-p01", chapterNum: 1, title: "Hamara Bharat—Incredible India!", label: "5.1", status: "ready", driveFileId: "1L1ulcEI1pJRaqDxam7ocQ12plx7m00GA", duration: "10:30", summary: { driveFileId: "1L1ulcEI1pJRaqDxam7ocQ12plx7m00GA", durationSec: 629.65, status: "ready" },
+          { id: "eng-u05-p01", chapterNum: 1, title: "Hamara Bharat—Incredible India!", label: "5.1", status: "ready", driveFileId: "1Rccqqkudra7W28VZrwOqNib0d1B1dQCF", duration: "11:13", summary: { driveFileId: "1Rccqqkudra7W28VZrwOqNib0d1B1dQCF", durationSec: 673.17, status: "ready" },
             questions: {
               driveFileId: "1LvTs4hISSKEogi4jxcVS1gQWpZyYGhc6",
               durationSec: 240.53,
@@ -1323,7 +1323,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u05-p02", chapterNum: 2, title: "The Kites", label: "5.2", status: "ready", driveFileId: "1xinajt4k8lHg6l2kzKsZIrnEkiq7fApi", duration: "9:44", summary: { driveFileId: "1xinajt4k8lHg6l2kzKsZIrnEkiq7fApi", durationSec: 583.93, status: "ready" },
+          { id: "eng-u05-p02", chapterNum: 2, title: "The Kites", label: "5.2", status: "ready", driveFileId: "1RFbVOBES8zORrP303xKx8LkpUvkXsy_e", duration: "11:12", summary: { driveFileId: "1RFbVOBES8zORrP303xKx8LkpUvkXsy_e", durationSec: 672.01, status: "ready" },
             questions: {
               driveFileId: "1SWiDHYgiRFelZhZ3E86ZEsYjhFN1P3_K",
               durationSec: 217.54,
@@ -1339,7 +1339,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u05-p03", chapterNum: 3, title: "Ila Sachani: Embroidering Dreams with her Feet", label: "5.3", status: "ready", driveFileId: "1ThJrwnYomK704FXN0aOvKpqvOPDXO08b", duration: "9:41", summary: { driveFileId: "1ThJrwnYomK704FXN0aOvKpqvOPDXO08b", durationSec: 581.2, status: "ready" },
+          { id: "eng-u05-p03", chapterNum: 3, title: "Ila Sachani: Embroidering Dreams with her Feet", label: "5.3", status: "ready", driveFileId: "1XDblit4IMyFRcZ1OZeS9LHUQxjAmj73Z", duration: "11:04", summary: { driveFileId: "1XDblit4IMyFRcZ1OZeS9LHUQxjAmj73Z", durationSec: 664.75, status: "ready" },
             questions: {
               driveFileId: "1NdTR5wkpRQLCxqpkaDiYawlHUOzM6u7k",
               durationSec: 235.54,
@@ -1355,7 +1355,7 @@ export const CLASS6_NCERT_SUBJECTS: NcertSubject[] = [
               ],
             },
            },
-          { id: "eng-u05-p04", chapterNum: 4, title: "National War Memorial", label: "5.4", status: "ready", driveFileId: "1jxFnRI23IG9mXKEkfEUbTON3sM9chLQ6", duration: "9:37", summary: { driveFileId: "1jxFnRI23IG9mXKEkfEUbTON3sM9chLQ6", durationSec: 577.21, status: "ready" },
+          { id: "eng-u05-p04", chapterNum: 4, title: "National War Memorial", label: "5.4", status: "ready", driveFileId: "1s7DpbQSpXHScgaPRFEhIVAiKtCvuJFlJ", duration: "11:22", summary: { driveFileId: "1s7DpbQSpXHScgaPRFEhIVAiKtCvuJFlJ", durationSec: 682.65, status: "ready" },
             questions: {
               driveFileId: "13HpeYc4erjVkRvtjOST7_cUYpLTsE4Nt",
               durationSec: 183.02,
