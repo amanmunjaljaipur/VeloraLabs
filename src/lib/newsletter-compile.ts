@@ -57,7 +57,7 @@ export function compileNewsletterEdition(
   const weekLabel = formatWeekLabel(weekOf);
   const intro =
     options?.intro ??
-    "Your weekly clarity-first roundup of AI and technology - curated for builders, students, and professionals.";
+    "Your weekly clarity-first roundup of AI and technology - curated for school students, parents, and teachers.";
   const publishedAt = options?.publishedAt ?? new Date().toISOString();
   const editionId = `edition-${weekOf}`;
   const slug = editionSlug(weekOf);

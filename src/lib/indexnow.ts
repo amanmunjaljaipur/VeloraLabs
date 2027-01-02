@@ -16,14 +16,11 @@ const ALL_PRIORITY_INDEX_URLS = [
   `${SITE_ORIGIN}/programs`,
   `${SITE_ORIGIN}/courses`,
   `${SITE_ORIGIN}/ai-for-students`,
-  `${SITE_ORIGIN}/ai-for-engineers`,
-  `${SITE_ORIGIN}/ai-for-pms`,
   `${SITE_ORIGIN}/mental-models`,
   `${SITE_ORIGIN}/library`,
   `${SITE_ORIGIN}/about`,
   `${SITE_ORIGIN}/faq`,
   `${SITE_ORIGIN}/contact`,
-  `${SITE_ORIGIN}/corporate`,
   `${SITE_ORIGIN}/schools`,
 ] as const;
 

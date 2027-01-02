@@ -13,9 +13,7 @@ export function BlogCollectionJsonLd() {
     "@type": "Blog",
     name: "Verlin Labs AI Blog & Content Hub",
     description:
-      SCHOOLS_ONLY
-        ? "Plain-language AI articles and guides for school students, parents and teachers."
-        : "Clarity-first AI articles, guides, and explainers for students, engineers, and product managers.",
+      "Plain-language AI articles and guides for school students, parents and teachers.",
     url: `${SITE_ORIGIN}/blog`,
     publisher: {
       "@type": "Organization",

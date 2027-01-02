@@ -7,7 +7,7 @@ export function ContactPageJsonLd() {
     "@type": "ContactPage",
     name: "Contact Verlin Labs",
     description:
-      "Contact Verlin Labs for free AI session bookings, program enrollment, and corporate workshop inquiries. Based in India with responses within 24–48 hours on weekdays.",
+      "Contact Verlin Labs for free AI session bookings, program enrollment, and school workshop inquiries. Based in India with responses within 24–48 hours on weekdays.",
     url: `${SITE_ORIGIN}/contact`,
     mainEntity: {
       "@type": "Organization",

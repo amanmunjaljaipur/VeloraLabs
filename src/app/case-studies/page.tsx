@@ -37,9 +37,7 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title={SCHOOLS_ONLY ? "Students and parents, in their words" : "Real learners, in their own words"}
         subtitle={
-          SCHOOLS_ONLY
-            ? "What students and parents say about learning AI the Verlin Labs way."
-            : "These are unedited accounts from students, engineers, and product managers who went through our programs - what changed for them, and why."
+          "What students and parents say about learning AI the Verlin Labs way."
         }
         compact
       />

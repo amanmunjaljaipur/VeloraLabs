@@ -7,7 +7,11 @@
       "items": [
         {
           "question": "What is Verlin Labs?",
-          "answer": "Verlin Labs is a clarity-first learning platform for AI and technology. We teach through mental models, live sessions, and hands-on practice - helping students, engineers, and product managers understand how modern systems actually work, not just memorize buzzwords."
+          "answer": "Verlin Labs is a live online AI education company in India. We teach school students in Classes 6-12 how AI works through mental models, live sessions and hands-on practice, so they can use AI tools well and safely. Schools can also enquire about AI workshops for their students."
+        },
+        {
+          "question": "Who is Verlin Labs for?",
+          "answer": "School students in Classes 6-12, their parents, and schools. Parents are welcome to join the free session."
         }
       ]
     },
@@ -19,55 +23,59 @@
         {
           "question": "Is the 2-hour session really free?",
           "answer": "Yes - the full introductory session is free. No enrollment fee, no credit card to book, and no hidden charges during or after the session."
+        },
+        {
+          "question": "Can parents join the free session?",
+          "answer": "Yes. Parents and educators are welcome. When you book, choose the student audience and note the student's class so examples and pace fit."
         }
       ]
     },
     {
       "id": "programs",
-      "title": "Courses & Tracks",
-      "description": "Tracks, duration, and enrollment",
+      "title": "Student Course",
+      "description": "The AI Explorers course, duration, and enrollment",
       "items": [
         {
-          "question": "What is the difference between the three tracks?",
-          "answer": "All tracks share the same clarity-first framework, but examples, pace, and project depth adapt to your background."
+          "question": "What is the AI Explorers course?",
+          "answer": "A live online 8-day program for school students in Classes 6-12. It uses everyday analogies, safe supervised AI tool use and hands-on mini projects to explain how AI, apps and the digital world work. The price is ₹2,999."
+        },
+        {
+          "question": "Do students need a technical background?",
+          "answer": "No. The free session and the course start from zero. We use plain language and visual frameworks, and bring in jargon only after the idea is clear."
         }
       ]
     },
     {
       "id": "learning",
       "title": "Learning Experience",
-      "description": "How we teach and what you will use",
+      "description": "How we teach and what students will use",
       "items": [
         {
           "question": "How is this different from YouTube or other online courses?",
-          "answer": "Most content optimizes for watch time. Verlin Labs optimizes for understanding - live mental models, mentor Q&A, audience-tailored pacing, and hands-on exercises with feedback. You leave knowing what to do next, not just what to watch next."
+          "answer": "Most content optimizes for watch time. Verlin Labs optimizes for understanding - live mental models, Q&A, age-appropriate pacing and hands-on exercises with feedback. Students leave knowing what to do next, not just what to watch next."
         },
         {
-          "question": "Do I need any technical background?",
-          "answer": "Not for the free session or student track. Engineer and PM tracks go deeper, but we still build from frameworks first. Bring curiosity; we handle structure and scaffolding."
-        },
-        {
-          "question": "What tools will I use?",
-          "answer": "Tools vary by track - from accessible AI assistants and no-code builders for students and PMs, to coding environments and APIs for engineers. We introduce tools only after the underlying concept is clear, and we never require expensive paid software for the free session."
+          "question": "Is AI use safe for children?",
+          "answer": "Safe use is part of what we teach: clear do's and don'ts for AI assistants, privacy basics, and when to trust - and not trust - AI answers. Tool use is supervised."
         },
         {
           "question": "Are the sessions live or recorded?",
-          "answer": "The free session and core program sessions are live and interactive. Enrolled learners in the full program get access to session recordings and structured modules through the My Course dashboard for review."
+          "answer": "The free session and the course sessions are live and interactive. Enrolled learners get access to session recordings and structured modules through the My Course dashboard for review."
         }
       ]
     },
     {
-      "id": "teams",
-      "title": "For Teams & Organizations",
-      "description": "Corporate workshops and custom programs",
+      "id": "schools",
+      "title": "For Schools",
+      "description": "AI workshops for your students",
       "items": [
         {
-          "question": "Do you offer corporate or team training?",
-          "answer": "Yes. We run clarity-first AI literacy workshops for teams - tailored examples, live Q&A, and follow-up resources. Contact us with your team size, goals, and timeline for options."
+          "question": "Do you run AI workshops for schools?",
+          "answer": "Yes. We are taking enquiries from schools in Pune and across India for live, safety-first AI workshops for students in Classes 6-12. Share your school, classes and number of students on the school enquiry page and we will reply with format options and indicative pricing."
         },
         {
-          "question": "Can we customize a program for our team?",
-          "answer": "Yes. We can adapt modules, case studies, and pacing for your industry and skill mix. Share your context through the contact form and we will propose a structure that fits."
+          "question": "Can a workshop be customised for our school?",
+          "answer": "Workshop length and depth are agreed with you. Tell us the classes involved and what you would like students to learn, and we will propose a structure."
         }
       ]
     },
@@ -78,7 +86,7 @@
       "items": [
         {
           "question": "What time zones do you support?",
-          "answer": "Sessions are scheduled in India Standard Time (IST) by default, with slots designed for learners in India and compatible regions. If you are in another time zone, mention it when booking or contacting us - we will suggest the best available options."
+          "answer": "Sessions are scheduled in India Standard Time (IST) by default. If you are in another time zone, mention it when booking or contacting us and we will suggest the best available options."
         },
         {
           "question": "How are the sessions conducted?",
@@ -86,7 +94,7 @@
         },
         {
           "question": "What if I miss a session?",
-          "answer": "For the free session, reschedule via your confirmation email (24 hours' notice when possible). Enrolled program learners can review recordings in My Course and contact support for catch-up guidance on missed live days."
+          "answer": "For the free session, reschedule via your confirmation email (24 hours' notice when possible). Enrolled learners can review recordings in My Course and contact support for catch-up guidance on missed live days."
         }
       ]
     }

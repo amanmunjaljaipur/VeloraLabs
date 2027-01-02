@@ -6,7 +6,7 @@ export function FreeSessionEventJsonLd() {
     "@type": "Event",
     name: "Free 2-Hour AI Intro Session",
     description:
-      "Live clarity-first AI intro session with mental models, hands-on exercises, and a personalized learning path for students, engineers, and product managers.",
+      "Live clarity-first AI intro session with mental models, hands-on exercises, and a personalized learning path for school students in Classes 6-12. Parents are welcome.",
     url: `${SITE_ORIGIN}/free-session`,
     image: `${SITE_ORIGIN}/images/brand-free-session.jpg`,
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
@@ -24,8 +24,8 @@ export function FreeSessionEventJsonLd() {
     },
     audience: [
       { "@type": "EducationalAudience", audienceType: "School students (Classes 6–12)" },
-      { "@type": "EducationalAudience", audienceType: "College engineers" },
-      { "@type": "EducationalAudience", audienceType: "Product managers" },
+      { "@type": "EducationalAudience", audienceType: "Parents" },
+      { "@type": "EducationalAudience", audienceType: "School teachers" },
     ],
     offers: {
       "@type": "Offer",

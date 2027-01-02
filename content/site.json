@@ -1,11 +1,15 @@
 {
   "name": "Verlin Labs",
-  "tagline": "Clarity-first learning for the AI age",
-  "description": "Understand complex AI concepts through clear mental models. Free 2-hour session, hands-on programs for students, engineers, and product managers.",
+  "tagline": "Clarity-first AI learning for school students",
+  "description": "Live online AI classes for school students in Classes 6-12. Free 2-hour session, mental models, safe supervised practice, and AI workshops for schools.",
   "nav": [
     {
       "label": "Free Session",
       "href": "/free-session"
+    },
+    {
+      "label": "For Schools",
+      "href": "/schools"
     },
     {
       "label": "Courses",
@@ -29,7 +33,7 @@
     }
   ],
   "footer": {
-    "tagline": "I am Aman, a PM who has spent years building AI systems that move the needle. Verlin Labs is my attempt to make that kind of clear thinking available to students, engineers, and fellow PMs.",
+    "tagline": "Verlin Labs was founded by Aman Munjal, a product leader with 11+ years of experience and hands-on GenAI work, to help school students, their parents and their schools understand AI clearly and use it safely.",
     "contact": {
       "email": "contact@verlinlabs.com",
       "location": "India",
@@ -60,7 +64,7 @@
   },
   "newsletter": {
     "title": "Stay sharp on AI and technology",
-    "description": "Weekly mental models, frameworks, and clarity-first insights - no noise.",
+    "description": "Weekly mental models and clarity-first AI notes, in plain language - no noise.",
     "cta": "Subscribe"
   }
 }

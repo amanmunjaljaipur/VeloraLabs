@@ -4,7 +4,7 @@ import { BRAND_MEDIA } from "@/lib/brand-media";
 export const HOME_HERO = {
   headline: "Verlin Labs - understand AI, then build with it",
   subheadline:
-    "Start with a free 2-hour live session, then a hands-on program built for your stage - school, college, or work. Mental models first, hype never.",
+    "Start with a free 2-hour live session, then a hands-on program built for school students in Classes 6-12. Mental models first, hype never.",
   illustration: BRAND_MEDIA.homeHero.image,
   illustrationAlt: BRAND_MEDIA.homeHero.alt,
   video: BRAND_MEDIA.homeHero.video,
@@ -79,7 +79,7 @@ export const HOME_FAQS: AccordionItem[] = [
   {
     question: "Do I need any prior AI knowledge?",
     answer:
-      "No. We start from zero and adapt the depth to your track - student, engineer, or product manager. Bring curiosity; we handle the structure.",
+      "No. We start from zero and adapt the depth to the student's class. Bring curiosity; we handle the structure.",
   },
   {
     question: "How is this different from YouTube or courses?",
@@ -99,7 +99,7 @@ export const HOME_FAQS: AccordionItem[] = [
   {
     question: "Who is this for?",
     answer:
-      "School students (Classes 6–12), college engineers, and product managers. When you book, you select your track so examples and pace match your background.",
+      "School students (Classes 6–12), their parents, and schools. Parents are welcome to join the free session.",
   },
   {
     question: "Can I reschedule my session?",

@@ -1,19 +1,9 @@
 import { buildArticleAuthorJsonLd } from "@/lib/article-author";
 import type { LibraryItem } from "@/lib/content";
 import { SITE_ORIGIN } from "@/lib/seo";
-import { isTrackActive } from "@/lib/tracks";
 
 export function ArticleJsonLd({ item }: { item: LibraryItem }) {
-  const coursePath =
-    item.audience !== "all" && !isTrackActive(item.audience)
-      ? "/courses/students"
-      : item.audience === "students"
-      ? "/courses/students"
-      : item.audience === "engineers"
-        ? "/courses/engineers"
-        : item.audience === "professionals"
-          ? "/courses/professionals"
-          : "/courses";
+  const coursePath = item.audience === "students" ? "/courses/students" : "/courses";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -46,7 +36,7 @@ export function ArticleJsonLd({ item }: { item: LibraryItem }) {
     },
     ...(item.audience !== "all"
       ? {
-          educationalUse: "Professional development",
+          educationalUse: "Student learning",
           learningResourceType: item.type,
           teaches: item.tags,
           hasPart: {

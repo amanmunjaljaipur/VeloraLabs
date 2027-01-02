@@ -1,3 +1,4 @@
+import { isTrackActive } from "@/lib/tracks";
 import { createBookingOtpChallenge } from "@/lib/booking/otp-store";
 import { sendBookingOtpEmail } from "@/lib/booking/email";
 import { getSlotsForDate, isValidDateKey } from "@/lib/booking/store";
@@ -35,6 +36,13 @@ export async function POST(req: NextRequest) {
   }
 
   const { date, slotId, name, email, audience } = parsed.data;
+
+  if (!isTrackActive(audience)) {
+    return NextResponse.json(
+      { error: "Verlin Labs sessions are for school students in Classes 6-12, their parents and teachers." },
+      { status: 400 }
+    );
+  }
 
   if (!isValidDateKey(date)) {
     return NextResponse.json({ error: "invalid_date" }, { status: 400 });

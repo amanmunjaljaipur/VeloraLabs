@@ -15,9 +15,7 @@ export function OrganizationJsonLd() {
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/icon.png`,
     image: `${SITE_ORIGIN}/images/brand-hero-clarity.jpg`,
-    description: SCHOOLS_ONLY
-      ? "Verlin Labs is a live online AI education company in India. It teaches school students in Classes 6-12 how AI works through mental models and supervised, hands-on practice, with a free 2-hour intro session and AI workshops for schools."
-      : "Verlin Labs is a clarity-first AI education platform in India offering live training, mental models, free intro sessions, and hands-on programs for school students, college engineers, and product managers.",
+    description: "Verlin Labs is a live online AI education company in India. It teaches school students in Classes 6-12 how AI works through mental models and supervised, hands-on practice, with a free 2-hour intro session and AI workshops for schools.",
     slogan: SCHOOLS_ONLY
       ? "Clarity-first AI learning for school students"
       : "Clarity-first learning for the AI age",
@@ -53,7 +51,7 @@ export function OrganizationJsonLd() {
         contactType: "sales",
         areaServed: "IN",
         availableLanguage: "English",
-        description: SCHOOLS_ONLY ? "School workshop enquiries" : "Corporate AI workshop inquiries",
+        description: "School workshop enquiries",
       },
     ],
     sameAs: [
@@ -63,8 +61,7 @@ export function OrganizationJsonLd() {
       `${SITE_ORIGIN}/library`,
       `${SITE_ORIGIN}/mental-models`,
     ],
-    knowsAbout: SCHOOLS_ONLY
-      ? [
+    knowsAbout: ([
           "Artificial intelligence education for school students",
           "Mental models for technology",
           "Large language models",
@@ -72,19 +69,7 @@ export function OrganizationJsonLd() {
           "Prompt basics",
           "AI literacy workshops for schools",
           "Live online workshops India",
-        ]
-      : [
-          "Artificial intelligence training",
-          "Mental models for technology",
-          "Large language models",
-          "Transformers and attention",
-          "Retrieval-augmented generation",
-          "AI product management",
-          "Prompt engineering",
-          "Corporate AI literacy",
-          "AI education for students",
-          "Live online workshops India",
-        ],
+        ]),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Verlin Labs AI Programs",

@@ -1,4 +1,4 @@
-import { getAllCourseTracks } from "@/lib/content";
+import { getActiveCourseTracks } from "@/lib/content";
 import { getIntroPricing } from "@/lib/pricing";
 
 const TRACK_LABELS: Record<string, string> = {
@@ -8,7 +8,7 @@ const TRACK_LABELS: Record<string, string> = {
 };
 
 export function buildPricingTableMarkdown(): string {
-  const tracks = getAllCourseTracks();
+  const tracks = getActiveCourseTracks();
   const header = "| Track | Intro price | List price | Duration |";
   const divider = "| --- | --- | --- | --- |";
   const rows = tracks.map(({ slug, course }) => {

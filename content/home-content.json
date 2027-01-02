@@ -1,42 +1,42 @@
 {
   "hero": {
-    "headline": "Verlin Labs - AI knowledge that does not expire",
-    "subheadline": "A new AI tool shows up almost every month, and suddenly you are back to square one. We fix that by teaching the thinking behind the tools, not just which buttons to press - so the next one feels familiar in minutes, not weeks. Free 2-hour live session, no pitch, no card. Built for school students, engineers, and product managers.",
-    "illustration": "/images/hero-home-visual.jpg",
-    "illustrationAlt": "Neural pathways visualization",
+    "headline": "Verlin Labs - AI that school students actually understand",
+    "subheadline": "Live online AI classes for students in Classes 6-12. A new AI app shows up every month, so we teach the thinking behind the tools - through everyday mental models and safe, supervised practice - and the next one feels familiar in minutes. Start with a free 2-hour live session: no pitch, no card, parents welcome.",
+    "illustration": "/images/audience-students-hero-v3.jpg",
+    "illustrationAlt": "Three Indian school students in uniform learning AI together on a laptop, surrounded by friendly AI icons",
     "video": "/videos/hero-neural.mp4"
   },
   "whatWeCover": [
     "Mental Models",
-    "AI Fundamentals",
-    "Live Workshops",
+    "How AI Works",
+    "Safe AI Use",
+    "Live Classes",
     "Hands-on Projects",
-    "LLMs & Transformers",
-    "Product Discovery"
+    "Prompting Basics"
   ],
   "howItWorks": [
     {
       "step": 1,
       "title": "Discover",
-      "description": "Start with a free 2-hour session and see if the teaching style actually clicks for you.",
+      "description": "Start with a free 2-hour live session. Students and parents can see how we teach before deciding anything.",
       "icon": "calendar"
     },
     {
       "step": 2,
       "title": "Understand",
-      "description": "Dig into the mental models that make AI systems less of a black box.",
+      "description": "Learn how AI works through everyday analogies and mental models, with no jargon until the idea is clear.",
       "icon": "brain"
     },
     {
       "step": 3,
       "title": "Build",
-      "description": "Work on real projects from early on - not after weeks of theory.",
+      "description": "Try safe, supervised AI tools and work on a mini project from early on.",
       "icon": "wrench"
     },
     {
       "step": 4,
       "title": "Showcase",
-      "description": "Present what you built on Demo Day.",
+      "description": "Present your mini project to teachers and parents.",
       "icon": "rocket"
     }
   ],
@@ -59,31 +59,43 @@
   "homeFaqs": [
     {
       "question": "Is the free session really free?",
-      "answer": "Yes - completely free with no hidden fees. We want you to experience our teaching style before considering the full course. No credit card is required to book."
+      "answer": "Yes - completely free with no hidden fees and no credit card. It is a live 2-hour session where students (and parents, if they like) see how we teach before deciding anything."
+    },
+    {
+      "question": "Who is Verlin Labs for?",
+      "answer": "School students in Classes 6-12, their parents, and schools. Parents are welcome to join the free session, and schools can enquire about live AI workshops for their students."
     },
     {
       "question": "What is a mental model?",
-      "answer": "It is a simple framework for how something actually works, not a list of facts to memorize. Once you have the structure behind AI systems in your head, new tools and buzzwords stop feeling like a fresh crisis every time."
+      "answer": "A simple picture of how something works. For example, thinking of ChatGPT as a very well-read friend who is quick, helpful and sometimes confidently wrong. Once students have the picture in their head, new apps and buzzwords stop feeling like a fresh mystery every time."
     },
     {
-      "question": "Do I need any prior AI knowledge?",
-      "answer": "No. We start from clarity-first foundations and adapt depth to your track - students, engineers, or product managers. Bring curiosity; we handle the structure."
+      "question": "Does my child need any coding or AI background?",
+      "answer": "No. We start from zero, use everyday analogies and plain language, and introduce jargon only after the idea itself is clear."
     },
     {
-      "question": "How is this different from YouTube or courses?",
-      "answer": "Honestly, there is a ton of good free stuff on YouTube. The difference here is we slow down for the mental models, answer your messy questions live, and match examples to where you actually are - whether that is Class 8 or leading product at a startup."
+      "question": "Is it safe for children?",
+      "answer": "Safe use is part of what we teach. Students learn clear do's and don'ts for AI assistants, privacy basics, and when to trust - and not trust - an AI answer. Tool use is supervised."
     },
     {
-      "question": "Can I join if I am a complete beginner?",
-      "answer": "Absolutely. The student track and free session are designed for first exposure to AI. We use plain language, visual frameworks, and no jargon until the idea itself is clear."
+      "question": "How is this different from YouTube or other online courses?",
+      "answer": "Honestly, there is a lot of good free material on YouTube. The difference here is that we teach live, slow down for the mental models, answer students' messy questions on the spot, and finish with a small project they can show their parents and teachers."
     },
     {
       "question": "What happens after the free session?",
-      "answer": "You will receive a summary, resource starter pack, and optional next steps. If the full program fits your goals, we will share enrollment details - no pressure and no hard sell."
+      "answer": "You receive a summary and optional next steps. If the student course fits, we share enrollment details - no pressure and no hard sell."
     },
     {
-      "question": "Who is this for?",
-      "answer": "School students (Classes 6–12), college engineers, and product managers. When you book, you select your track so examples and pace match your background."
+      "question": "How much does the student course cost?",
+      "answer": "The AI Explorers course for school students (Classes 6-12, 8 days, live online) is ₹2,999. The free 2-hour session costs nothing and needs no credit card."
+    },
+    {
+      "question": "What do students learn?",
+      "answer": "What AI really is and is not, how apps and the internet work with privacy basics, using AI assistants responsibly for homework help and curiosity, mental models for learning any new technology, beginner prompting, and a mini project with a showcase."
+    },
+    {
+      "question": "Do you run workshops for schools?",
+      "answer": "Yes. We are taking enquiries from schools in Pune and across India for live, safety-first AI workshops for Classes 6-12. Tell us about your school on the school enquiry page and we will reply with format options and indicative pricing."
     },
     {
       "question": "Can I reschedule my session?",
@@ -91,19 +103,7 @@
     },
     {
       "question": "Where is Verlin Labs based?",
-      "answer": "Verlin Labs is based in India and runs live online AI training for learners nationwide. Sessions are scheduled in India Standard Time (IST) by default, with options for compatible regions when you mention your time zone at booking."
-    },
-    {
-      "question": "What topics do your AI programs cover?",
-      "answer": "Programs cover mental models for LLMs and transformers, prompt engineering, responsible AI use, RAG basics, product discovery workflows, portfolio projects, and hands-on tools such as ChatGPT, Claude, Lovable, and Replit - tailored to students, engineers, or product managers."
-    },
-    {
-      "question": "Do you offer corporate AI training?",
-      "answer": "Yes. Verlin Labs runs corporate AI literacy workshops for teams in India - half-day sessions, multi-week enablement, and executive briefings. Visit the Corporate page or contact us for a tailored proposal."
-    },
-    {
-      "question": "How much do paid programs cost?",
-      "answer": "Paid track pricing is shown on each course page in Indian Rupees (INR) and varies by program length and audience. The free 2-hour intro session has no cost and no credit card requirement."
+      "answer": "Verlin Labs is based in India and runs live online sessions for learners nationwide. Sessions are scheduled in India Standard Time (IST)."
     }
   ],
   "testimonialAvatars": {

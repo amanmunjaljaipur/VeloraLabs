@@ -1,8 +1,8 @@
 import { getSiteFaqCategories } from "@/lib/cms/faq-content-data";
 import { getHomeContentData } from "@/lib/cms/home-content-data";
 import {
-  getAllCourseTracks,
-  getAudiences,
+  getActiveCourseTracks,
+  getActiveAudiences,
   getFreeSession,
   getSiteConfig,
 } from "@/lib/content";
@@ -19,14 +19,14 @@ const CONTACT_FAQS = [
   {
     question: "Can I book a session directly?",
     answer:
-      "Yes. For the fastest path to a free 2-hour session, use our booking page. The contact form is best for custom questions, teams, or partnerships.",
+      "Yes. For the fastest path to a free 2-hour session, use our booking page. The contact form is best for custom questions, school workshops, or partnerships.",
     category: "Contact",
     links: [{ label: "Book free session", href: "/free-session" }],
   },
   {
-    question: "Do you offer corporate or team training?",
+    question: "Do you run AI workshops for schools?",
     answer:
-      "Yes. We run clarity-first workshops for teams - tailored examples, live Q&A, and follow-up resources. Mention your team size and goals in the contact form.",
+      "Yes. Schools can enquire about live, safety-first AI workshops for students in Classes 6-12.",
     category: "Contact",
     links: [{ label: "Contact us", href: "/contact" }],
   },
@@ -182,7 +182,7 @@ export function collectLegacyKnowledgeEntries(): KnowledgeEntry[] {
     });
   }
 
-  for (const audience of getAudiences()) {
+  for (const audience of getActiveAudiences()) {
     add({
       question: `Who is the ${audience.shortTitle} track for?`,
       answer: `${audience.heroTitle}. ${audience.heroSubtitle}`,
@@ -192,7 +192,7 @@ export function collectLegacyKnowledgeEntries(): KnowledgeEntry[] {
     });
   }
 
-  for (const { slug, course } of getAllCourseTracks()) {
+  for (const { slug, course } of getActiveCourseTracks()) {
     const pricing = getIntroPricing(course.price);
     add({
       question: `Tell me about the ${course.title} program`,

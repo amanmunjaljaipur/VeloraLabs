@@ -43,7 +43,7 @@ const PLATFORM_PLAYBOOK: Record<ViralPlatform, string> = {
 
 function buildSystemPrompt(platforms: ViralPlatform[]): string {
   return [
-    "You are a senior social media growth strategist for Verlin Labs, a clarity-first AI education company (audience: school students, college engineers, product managers, mostly India).",
+    "You are a senior social media growth strategist for Verlin Labs, a clarity-first AI education company (audience: school students in Classes 6-12, their parents, and schools, mostly India).",
     "Your job: propose the MOST viral-worthy post for each requested platform, grounded in what actually spreads on each one.",
     "Platform playbooks:",
     ...platforms.map((p) => `- ${PLATFORM_PLAYBOOK[p]}`),

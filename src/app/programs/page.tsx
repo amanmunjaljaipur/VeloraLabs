@@ -109,9 +109,7 @@ export default function ProgramsPage() {
               {SCHOOLS_ONLY ? "The student course" : "Paid learning tracks"}
             </h2>
             <p className="mt-2 max-w-2xl text-text-secondary leading-relaxed">
-              {SCHOOLS_ONLY
-                ? "A cohort-based program for school students in Classes 6-12, built around mental models, live sessions, and hands-on practice."
-                : "Cohort-based programs built around mental models, live sessions, and hands-on practice - designed separately for students, engineers, and product leaders."}
+              {"A cohort-based program for school students in Classes 6-12, built around mental models, live sessions, and hands-on practice."}
             </p>
             <div className={`mt-8 grid gap-5 ${SCHOOLS_ONLY ? "max-w-md" : "lg:grid-cols-3"}`}>
               {tracks.map(({ slug, course }) => {
@@ -164,8 +162,7 @@ export default function ProgramsPage() {
             </p>
           </div>
 
-          {SCHOOLS_ONLY ? (
-          <Card className="p-8">
+          {(<Card className="p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
                 <div className="flex items-center gap-2 text-accent-teal">
@@ -188,33 +185,7 @@ export default function ProgramsPage() {
                 </Button>
               </Link>
             </div>
-          </Card>
-          ) : (
-          <Card className="p-8">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-xl">
-                <div className="flex items-center gap-2 text-accent-teal">
-                  <Building2 className="h-5 w-5" />
-                  <span className="text-sm font-semibold uppercase tracking-wider">
-                    For teams
-                  </span>
-                </div>
-                <h2 className="mt-2 text-xl font-semibold text-foreground">
-                  Corporate & team workshops
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                  Clarity-first AI literacy for organizations - custom pacing, practical
-                  frameworks, and follow-up resources for engineering and product teams.
-                </p>
-              </div>
-              <Link href="/corporate" className="shrink-0">
-                <Button size="lg" variant="secondary">
-                  View corporate workshops
-                </Button>
-              </Link>
-            </div>
-          </Card>
-          )}
+          </Card>)}
         </div>
       </section>
 

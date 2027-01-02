@@ -1,15 +1,9 @@
 /**
- * Single switch for which audience tracks the PUBLIC marketing site speaks to.
+ * The PUBLIC marketing site is schools-only. Retired audience landing pages have
+ * been removed and their old URLs permanently redirect (301) to current pages.
  *
- * Verlin Labs is schools-only for now (decision 8 Dec 2026). Nothing for the other
- * tracks was deleted: their pages, content files and routes still exist, they are
- * simply hidden (nav, footer, homepage, courses, sitemap), noindexed, and redirected
- * with temporary 307s.
- *
- * To turn a track back on, add its slug to ACTIVE_TRACKS below (or set the env var
- * NEXT_PUBLIC_VERLIN_ACTIVE_TRACKS="students,engineers,professionals,corporate" in Vercel and redeploy).
- * Existing enrolled learners are unaffected either way: APIs, dashboards and session
- * pages read the full track list.
+ * Existing enrolled learners are unaffected: APIs, dashboards and session pages
+ * still read the full track list and the retained course content.
  *
  * This file has no imports on purpose: next.config.ts imports it.
  */
@@ -18,20 +12,8 @@ export type TrackSlug = "students" | "engineers" | "professionals" | "corporate"
 
 export const ALL_TRACKS: readonly TrackSlug[] = ["students", "engineers", "professionals", "corporate"];
 
-/** Tracks shown on the public site. Schools-only: students (Classes 6-12), parents and schools. */
-const DEFAULT_ACTIVE_TRACKS: readonly TrackSlug[] = ["students"];
-
-function parseEnvTracks(): TrackSlug[] | null {
-  const raw = process.env.NEXT_PUBLIC_VERLIN_ACTIVE_TRACKS?.trim();
-  if (!raw) return null;
-  const parsed = raw
-    .split(",")
-    .map((s) => s.trim())
-    .filter((s): s is TrackSlug => (ALL_TRACKS as readonly string[]).includes(s));
-  return parsed.length > 0 ? parsed : null;
-}
-
-export const ACTIVE_TRACKS: readonly TrackSlug[] = parseEnvTracks() ?? DEFAULT_ACTIVE_TRACKS;
+/** Tracks shown on the public site. Permanently retired adult/professional tracks stay hidden. */
+export const ACTIVE_TRACKS: readonly TrackSlug[] = ["students"];
 
 export function isTrackActive(track: string): boolean {
   return (ACTIVE_TRACKS as readonly string[]).includes(track);
@@ -54,12 +36,12 @@ export const TRACK_PAGES: Record<TrackSlug, readonly string[]> = {
   corporate: ["/corporate", "/workshops"],
 };
 
-/** Where a hidden page redirects (temporary 307). */
+/** Retired public pages permanently redirect to current offerings. */
 export const TRACK_REDIRECT_TARGET: Record<TrackSlug, string> = {
   students: "/courses",
   engineers: "/courses",
-  professionals: "/courses",
-  corporate: "/schools",
+  professionals: "/ai-consultancy",
+  corporate: "/ai-consultancy",
 };
 
 /** Paths of every inactive track's pages. */
@@ -67,15 +49,19 @@ export function inactiveTrackPages(): string[] {
   return ALL_TRACKS.filter((t) => !isTrackActive(t)).flatMap((t) => [...TRACK_PAGES[t]]);
 }
 
-/** Redirect rules for next.config.ts (temporary, 307). Empty when all tracks are active. */
-export function inactiveTrackRedirects(): { source: string; destination: string; permanent: false }[] {
-  return ALL_TRACKS.filter((t) => !isTrackActive(t)).flatMap((t) =>
-    TRACK_PAGES[t].map((source) => ({
-      source,
-      destination: TRACK_REDIRECT_TARGET[t],
-      permanent: false as const,
-    }))
+/** Redirect rules for next.config.ts (permanent, 301). */
+export function inactiveTrackRedirects(): { source: string; destination: string; statusCode: 301 }[] {
+  const rules = ALL_TRACKS.filter((t) => !isTrackActive(t)).flatMap((t) =>
+    TRACK_PAGES[t].flatMap((source) => {
+      const destination =
+        source === "/workshops" ? "/schools" : TRACK_REDIRECT_TARGET[t];
+      return [
+        { source, destination, statusCode: 301 as const },
+        { source: source + "/:path+", destination, statusCode: 301 as const },
+      ];
+    })
   );
+  return rules;
 }
 
 export function isHiddenTrackPath(pathname: string): boolean {

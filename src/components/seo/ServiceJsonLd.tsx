@@ -5,9 +5,9 @@ export function ServiceJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Corporate AI Literacy Workshops",
+    name: "AI Workshops for Schools",
     description:
-      "Tailored corporate AI training for teams in India - live workshops on mental models, responsible AI, LLM fundamentals, and practical evaluation frameworks.",
+      "Live, safety-first AI workshops for school students in Classes 6-12.",
     provider: {
       "@type": "EducationalOrganization",
       name: "Verlin Labs",
@@ -19,10 +19,10 @@ export function ServiceJsonLd() {
       "@type": "Country",
       name: "India",
     },
-    serviceType: "Corporate AI training and workshops",
+    serviceType: "AI workshops for schools",
     audience: {
       "@type": "Audience",
-      audienceType: "Business teams, engineering cohorts, product leaders",
+      audienceType: "School students (Classes 6-12)",
     },
     offers: {
       "@type": "Offer",
@@ -30,7 +30,7 @@ export function ServiceJsonLd() {
       url: `${SITE_ORIGIN}/contact`,
       priceCurrency: "INR",
     },
-    url: `${SITE_ORIGIN}/corporate`,
+    url: `${SITE_ORIGIN}/schools`,
   };
 
   return (

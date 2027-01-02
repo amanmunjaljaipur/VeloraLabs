@@ -24,9 +24,7 @@ const STEPS = [
     icon: ClipboardCheck,
     step: "3",
     title: "Choose your plan",
-    body: SCHOOLS_ONLY
-      ? "See the student course, what it covers and what it costs."
-      : "Student, Engineer, PM, or Enterprise - pick the track that matches where you are.",
+    body: "See the student course, what it covers and what it costs.",
     href: "/pricing",
     cta: SCHOOLS_ONLY ? "View pricing" : "View plans",
   },

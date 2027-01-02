@@ -1,6 +1,6 @@
 import { assertAgentActive } from "@/lib/agents/controls";
 import { pickChatActions } from "@/lib/chat/actions";
-import { enforceSchoolsOnlyAnswer, isNonSchoolEntry } from "@/lib/chat/schools-only";
+import { enforceSchoolsOnlyAnswer, isNonSchoolEntry, toSchoolChatEntries } from "@/lib/chat/schools-only";
 import { getLlmPublicInfo, isLlmConfigured } from "@/lib/chat/llm-client";
 import { answerWithLlm } from "@/lib/chat/llm-answer";
 import { loadChatbotIndex } from "@/lib/chat/load-index";
@@ -33,7 +33,7 @@ function getKnowledgeEntries(): Array<KnowledgeEntry & { embedding?: number[] }>
   const index = loadChatbotIndex();
   const all = index?.entries?.length ? index.entries : getActiveKnowledgeEntries();
   // Schools-only: hide FAQ entries about retired college / PM / corporate tracks.
-  return all.filter((entry) => !isNonSchoolEntry(entry));
+  return toSchoolChatEntries(all.filter((entry) => !isNonSchoolEntry(entry)));
 }
 
 export async function GET() {

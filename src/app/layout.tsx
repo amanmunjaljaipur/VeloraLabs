@@ -59,14 +59,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_TITLE = SCHOOLS_ONLY
-  ? "Verlin Labs - Live AI Classes for School Students (Classes 6-12)"
-  : "Verlin Labs - AI Training & Mental Models for Students, Engineers & PMs";
-const SITE_DESCRIPTION = SCHOOLS_ONLY
-  ? "Verlin Labs - live online AI classes for school students in Classes 6-12 in India. Free 2-hour session, mental models, safe supervised practice, and AI workshops for schools."
-  : "Verlin Labs - clarity-first AI training in India. Free 2-hour session, mental models, and live programs for students, engineers, and product managers.";
-const SITE_KEYWORDS = SCHOOLS_ONLY
-  ? [
+const SITE_TITLE = "Verlin Labs - Live AI Classes for School Students (Classes 6-12)";
+const SITE_DESCRIPTION = "Verlin Labs - live online AI classes for school students in Classes 6-12 in India. Free 2-hour session, mental models, safe supervised practice, and AI workshops for schools.";
+const SITE_KEYWORDS = ([
       "AI classes for school students",
       "AI course for school students India",
       "AI for Classes 6-12",
@@ -76,20 +71,7 @@ const SITE_KEYWORDS = SCHOOLS_ONLY
       "mental models AI",
       "learn AI safely students",
       "Verlin Labs",
-    ]
-  : [
-      "AI training India",
-      "AI course India",
-      "AI classes for students",
-      "AI training for engineers",
-      "AI training for product managers",
-      "mental models AI",
-      "LLM course India",
-      "free AI workshop",
-      "corporate AI training",
-      "learn AI online India",
-      "Verlin Labs",
-    ];
+    ]);
 
 const siteVerification = buildSiteVerification();
 

@@ -56,9 +56,7 @@ export default async function TestimonialsPage() {
         eyebrow="Social proof"
         title="What learners are saying"
         subtitle={
-          SCHOOLS_ONLY
-            ? "Feedback from students and parents who experienced clarity-first learning with Verlin Labs."
-            : "Real feedback from students, engineers, product managers, and parents who experienced clarity-first learning with Verlin Labs."
+          "Feedback from students and parents who experienced clarity-first learning with Verlin Labs."
         }
         image="/images/hq-testimonials.jpg"
         imageAlt="Learners connecting with clarity-first AI training"

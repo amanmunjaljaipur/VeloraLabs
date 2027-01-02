@@ -120,8 +120,8 @@ const nextConfig: NextConfig = {
         destination: "/images/blog/manual/checkaianswers-3s-check.webp",
         permanent: true,
       },
-      // Temporary (307) redirects for tracks that are switched off. Must stay first so they
-      // win over the permanent rules below. Driven by ACTIVE_TRACKS in src/lib/tracks.ts.
+      // Retired audience pages: permanent 301 redirects. Must stay first so they
+      // win over the more general rules below.
       ...inactiveTrackRedirects(),
       {
         source: "/for/:slug",
@@ -143,22 +143,54 @@ const nextConfig: NextConfig = {
         destination: "/refund-policy",
         permanent: true,
       },
-      {
-        source: "/workshops",
-        destination: "/corporate",
-        permanent: true,
-      },
-      // Developer/enterprise docs are leftover from the earlier multi-track site; not part of the
-      // school-facing site. Temporary redirect so the page can come back if ever needed.
+      // Articles written for the retired engineer and product manager tracks.
+
+      { source: "/library/ai-agents-tool-use", destination: "/library", statusCode: 301 },
+      { source: "/blog/ai-agents-tool-use", destination: "/blog", statusCode: 301 },
+      { source: "/library/ai-for-decision-makers", destination: "/library", statusCode: 301 },
+      { source: "/blog/ai-for-decision-makers", destination: "/blog", statusCode: 301 },
+      { source: "/library/ai-product-discovery-playbook", destination: "/library", statusCode: 301 },
+      { source: "/blog/ai-product-discovery-playbook", destination: "/blog", statusCode: 301 },
+      { source: "/library/ai-risk-assessment", destination: "/library", statusCode: 301 },
+      { source: "/blog/ai-risk-assessment", destination: "/blog", statusCode: 301 },
+      { source: "/library/fine-tuning-vs-prompting", destination: "/library", statusCode: 301 },
+      { source: "/blog/fine-tuning-vs-prompting", destination: "/blog", statusCode: 301 },
+      { source: "/library/how-to-learn-ai-as-an-engineering-student", destination: "/library", statusCode: 301 },
+      { source: "/blog/how-to-learn-ai-as-an-engineering-student", destination: "/blog", statusCode: 301 },
+      { source: "/library/how-to-learn-ai-for-product-management", destination: "/library", statusCode: 301 },
+      { source: "/blog/how-to-learn-ai-for-product-management", destination: "/blog", statusCode: 301 },
+      { source: "/library/how-to-write-an-ai-prd", destination: "/library", statusCode: 301 },
+      { source: "/blog/how-to-write-an-ai-prd", destination: "/blog", statusCode: 301 },
+      { source: "/library/langchain-vs-llamaindex-vs-scratch", destination: "/library", statusCode: 301 },
+      { source: "/blog/langchain-vs-llamaindex-vs-scratch", destination: "/blog", statusCode: 301 },
+      { source: "/library/mental-models-for-ai-first-product-strategy", destination: "/library", statusCode: 301 },
+      { source: "/blog/mental-models-for-ai-first-product-strategy", destination: "/blog", statusCode: 301 },
+      { source: "/library/optimizing-ai-architecture-with-token-efficiency", destination: "/library", statusCode: 301 },
+      { source: "/blog/optimizing-ai-architecture-with-token-efficiency", destination: "/blog", statusCode: 301 },
+      { source: "/library/practical-ai-for-product-managers", destination: "/library", statusCode: 301 },
+      { source: "/blog/practical-ai-for-product-managers", destination: "/blog", statusCode: 301 },
+      { source: "/library/prompt-engineering-vs-structured-outputs", destination: "/library", statusCode: 301 },
+      { source: "/blog/prompt-engineering-vs-structured-outputs", destination: "/blog", statusCode: 301 },
+      { source: "/library/rag-vs-finetuning", destination: "/library", statusCode: 301 },
+      { source: "/blog/rag-vs-finetuning", destination: "/blog", statusCode: 301 },
+      { source: "/library/rethinking-product-development-beyond-traditional-feature-roadmaps", destination: "/library", statusCode: 301 },
+      { source: "/blog/rethinking-product-development-beyond-traditional-feature-roadmaps", destination: "/blog", statusCode: 301 },
+      { source: "/library/transformers-pipeline", destination: "/library", statusCode: 301 },
+      { source: "/blog/transformers-pipeline", destination: "/blog", statusCode: 301 },
+      { source: "/library/vector-databases-explained-rag", destination: "/library", statusCode: 301 },
+      { source: "/blog/vector-databases-explained-rag", destination: "/blog", statusCode: 301 },
+      { source: "/library/vector-search-rag-in-practice", destination: "/library", statusCode: 301 },
+      { source: "/blog/vector-search-rag-in-practice", destination: "/blog", statusCode: 301 },
+      // Developer/enterprise docs are leftover from the earlier multi-track site.
       {
         source: "/docs",
         destination: "/resources",
-        permanent: false,
+        statusCode: 301,
       },
       {
         source: "/docs/:path*",
         destination: "/resources",
-        permanent: false,
+        statusCode: 301,
       },
       // Testimonials are not real yet (Aman, 8 Dec 2026): the testimonial pages redirect temporarily to home.
       ...(TESTIMONIALS_ENABLED
