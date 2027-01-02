@@ -527,6 +527,403 @@ export const CLASS7_NCERT_SUBJECTS: NcertSubject[] = [
           "comparing expressions"
         ],
         language: "en"
+      },
+      {
+        id: "c7-math-ch03",
+        chapterNum: 3,
+        title: "A Peek Beyond the Point",
+        duration: "9:37",
+        status: "ready",
+        driveFileId: "1s_PtKXy7gAmNPhny8j4qi-TAbYEcuGuo",
+        summary: {
+          driveFileId: "1s_PtKXy7gAmNPhny8j4qi-TAbYEcuGuo",
+          durationSec: 577.27,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "3.1",
+            title: "Tenths, Hundredths & Decimal Place Value",
+            driveFileId: "1R-vm0swv9Rwmab2u7QQ13FZEVBkMvnmI",
+            durationSec: 396.75,
+            status: "ready"
+          },
+          {
+            id: "3.2",
+            title: "Comparing, Ordering & Unit Conversions",
+            driveFileId: "1pQ7BB4r05x9utgMKJa909ymuNeJCc4aW",
+            durationSec: 418.46,
+            status: "ready"
+          },
+          {
+            id: "3.3",
+            title: "Adding & Subtracting Decimals",
+            driveFileId: "1LRUQ2oHDlt8_VTdUbSL8P_S1e0Yu9LPu",
+            durationSec: 403.53,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Meera's Tailoring Tape & Cricket Run-Rate Scoreboard",
+        questions: {
+          driveFileId: "1DIjQhRHtYABOaw2z7lwkA_asngkEEjjK",
+          durationSec: 372.8,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Tenths & Hundredths Expanded Form)",
+              startSec: 27.29
+            },
+            {
+              num: 2,
+              label: "Q2 (Compare & Order Decimals)",
+              startSec: 84.48
+            },
+            {
+              num: 3,
+              label: "Q3 (Unit Conversions)",
+              startSec: 142.15
+            },
+            {
+              num: 4,
+              label: "Q4 (Decimal Addition & Subtraction)",
+              startSec: 203.45
+            },
+            {
+              num: 5,
+              label: "Q5 (Meera's Cloth Problem)",
+              startSec: 255.19
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-math-ch03/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-math-ch03-quiz-q01",
+              prompt: "Which decimal represents 7/100?",
+              options: [
+                "0.7",
+                "0.07",
+                "0.007",
+                "7.0"
+              ],
+              answerIndex: 1,
+              explanation: "7/100 = 0.07.",
+              hint: "Hundredths is the second place after the point!",
+              topicId: "3.1"
+            },
+            {
+              id: "c7-math-ch03-quiz-q02",
+              prompt: "Which is larger: 0.8 or 0.79?",
+              options: [
+                "0.8",
+                "0.79",
+                "Equal",
+                "Neither"
+              ],
+              answerIndex: 0,
+              explanation: "0.80 > 0.79.",
+              hint: "0.8 = 0.80!",
+              topicId: "3.2"
+            },
+            {
+              id: "c7-math-ch03-quiz-q03",
+              prompt: "Express 9 cm in metres:",
+              options: [
+                "0.9 m",
+                "0.09 m",
+                "0.009 m",
+                "9.0 m"
+              ],
+              answerIndex: 1,
+              explanation: "9 ÷ 100 = 0.09 m.",
+              hint: "100 cm = 1 m!",
+              topicId: "3.2"
+            },
+            {
+              id: "c7-math-ch03-quiz-q04",
+              prompt: "Compute 8.4 + 2.65:",
+              options: [
+                "11.05",
+                "10.69",
+                "11.15",
+                "10.05"
+              ],
+              answerIndex: 0,
+              explanation: "8.40 + 2.65 = 11.05.",
+              hint: "8.40 + 2.65!",
+              topicId: "3.3"
+            },
+            {
+              id: "c7-math-ch03-quiz-q05",
+              prompt: "Compute 20 − 4.25:",
+              options: [
+                "16.25",
+                "15.75",
+                "15.25",
+                "16.75"
+              ],
+              answerIndex: 1,
+              explanation: "15.75 + 4.25 = 20.00.",
+              hint: "20.00 − 4.25!",
+              topicId: "3.3"
+            },
+            {
+              id: "c7-math-ch03-quiz-q06",
+              prompt: "Convert 5 kg 40 g to kg:",
+              options: [
+                "5.4 kg",
+                "5.04 kg",
+                "5.004 kg",
+                "54 kg"
+              ],
+              answerIndex: 1,
+              explanation: "5 + 0.040 = 5.04 kg.",
+              hint: "40 g = 40/1000 kg = 0.040 kg!",
+              topicId: "3.2"
+            }
+          ]
+        },
+        keywords: [
+          "decimals",
+          "tenths",
+          "hundredths",
+          "place value",
+          "decimal number line",
+          "unit conversion",
+          "adding decimals",
+          "subtracting decimals"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-math-ch04",
+        chapterNum: 4,
+        title: "Expressions using Letter-Numbers",
+        duration: "8:25",
+        status: "ready",
+        driveFileId: "11vyLnZ-lAekDue6hdEKVj6xH-JpIvz-_",
+        summary: {
+          driveFileId: "11vyLnZ-lAekDue6hdEKVj6xH-JpIvz-_",
+          durationSec: 505.58,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "4.1",
+            title: "Letter-Numbers & Writing Expressions from Patterns",
+            driveFileId: "1KpnejmHMI-5hiVlmEhQq3HDtyaOD1Vyo",
+            durationSec: 378.4,
+            status: "ready"
+          },
+          {
+            id: "4.2",
+            title: "Simplifying Like Terms & Evaluating Expressions",
+            driveFileId: "1M2fVcdYW-u5ewVuMOMy0b2rKhLe7AlEu",
+            durationSec: 376.8,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Kabir's Matchstick Bridge & Diwali Garland Patterns",
+        questions: {
+          driveFileId: "1DLxmuNhA6pzeLDEsNp9sVtICZITGmWHS",
+          durationSec: 297.72,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Matchstick Square Pattern)",
+              startSec: 27.48
+            },
+            {
+              num: 2,
+              label: "Q2 (Translating Word Statements)",
+              startSec: 87.41
+            },
+            {
+              num: 3,
+              label: "Q3 (Simplifying Algebraic Expressions)",
+              startSec: 133.44
+            },
+            {
+              num: 4,
+              label: "Q4 (Evaluating Expressions)",
+              startSec: 178.51
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-math-ch04/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-math-ch04-quiz-q01",
+              prompt: "In 7x + 4, the letter x is called a:",
+              options: [
+                "Constant",
+                "Variable (letter-number)",
+                "Product",
+                "Bracket"
+              ],
+              answerIndex: 1,
+              explanation: "x is a letter-number (variable); 4 is a constant.",
+              hint: "Its value can vary!",
+              topicId: "4.1"
+            },
+            {
+              id: "c7-math-ch04-quiz-q02",
+              prompt: "Simplify 6k + 2k − 3k:",
+              options: [
+                "5k",
+                "11k",
+                "5",
+                "4k"
+              ],
+              answerIndex: 0,
+              explanation: "(6 + 2 − 3)k = 5k.",
+              hint: "6 + 2 − 3 = 5!",
+              topicId: "4.2"
+            },
+            {
+              id: "c7-math-ch04-quiz-q03",
+              prompt: "Which expression is equivalent to 5(x + 2)?",
+              options: [
+                "5x + 2",
+                "5x + 10",
+                "7x",
+                "x + 10"
+              ],
+              answerIndex: 1,
+              explanation: "5 × x + 5 × 2 = 5x + 10.",
+              hint: "Multiply BOTH terms by 5!",
+              topicId: "4.2"
+            },
+            {
+              id: "c7-math-ch04-quiz-q04",
+              prompt: "Value of 3m + 7 when m = 5:",
+              options: [
+                "42",
+                "22",
+                "15",
+                "35"
+              ],
+              answerIndex: 1,
+              explanation: "15 + 7 = 22.",
+              hint: "3 × 5 + 7!",
+              topicId: "4.2"
+            },
+            {
+              id: "c7-math-ch04-quiz-q05",
+              prompt: "A taxi charges ₹30 fixed + ₹12 per km. Fare for d km is:",
+              options: [
+                "30d + 12",
+                "12d + 30",
+                "42d",
+                "30 + 12 + d"
+              ],
+              answerIndex: 1,
+              explanation: "₹12 × d + ₹30 = 12d + 30.",
+              hint: "Only ₹12 multiplies every km d!",
+              topicId: "4.1"
+            }
+          ]
+        },
+        keywords: [
+          "letter-numbers",
+          "algebraic expressions",
+          "variables",
+          "like terms",
+          "simplifying expressions",
+          "substitution",
+          "matchstick patterns"
+        ],
+        language: "en"
       }
     ]
   },
@@ -1004,6 +1401,400 @@ export const CLASS7_NCERT_SUBJECTS: NcertSubject[] = [
           "turmeric",
           "China rose",
           "neutralisation"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-sci-ch03",
+        chapterNum: 3,
+        title: "Electricity: Circuits and their Components",
+        duration: "8:50",
+        status: "ready",
+        driveFileId: "1dP1P3wuNxjbXVoCORLxog3s3An0piHNA",
+        summary: {
+          driveFileId: "1dP1P3wuNxjbXVoCORLxog3s3An0piHNA",
+          durationSec: 530.38,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "3.1",
+            title: "Electric Cell, Battery & Standard Circuit Symbols",
+            driveFileId: "1Ug9IBpz3luZpH_Km6NrFfVSKxVoCDCzw",
+            durationSec: 377.04,
+            status: "ready"
+          },
+          {
+            id: "3.2",
+            title: "Open vs Closed Circuits, Switches & Troubleshooting",
+            driveFileId: "1oJTj3Np0oxSEg6s_keUnzp7ePFlqrZRX",
+            durationSec: 383.91,
+            status: "ready"
+          },
+          {
+            id: "3.3",
+            title: "Conductors, Insulators & Electrical Safety",
+            driveFileId: "1bLmpg1VQvGNHZ8jARc8sBXVs4T8XlKho",
+            durationSec: 381.71,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Rohan's DIY Study-Lamp & Cycle Torch Circuit",
+        questions: {
+          driveFileId: "1NbJRrRTD4WdnLzlUIpEOaQnKF9IGI6Nu",
+          durationSec: 294.94,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Cell vs Battery & Symbols)",
+              startSec: 27.65
+            },
+            {
+              num: 2,
+              label: "Q2 (Troubleshooting a Non-Glowing Circuit)",
+              startSec: 81.96
+            },
+            {
+              num: 3,
+              label: "Q3 (Conductors vs Insulators)",
+              startSec: 142.15
+            },
+            {
+              num: 4,
+              label: "Q4 (Wet Hands & Electrical Safety)",
+              startSec: 186.29
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-sci-ch03/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-sci-ch03-quiz-q01",
+              prompt: "In a cell symbol, the shorter thick line stands for:",
+              options: [
+                "Positive (+)",
+                "Negative (−)",
+                "Switch",
+                "Lamp"
+              ],
+              answerIndex: 1,
+              explanation: "Shorter thick line is the negative (−) terminal.",
+              hint: "Long = +, Short thick = −!",
+              topicId: "3.1"
+            },
+            {
+              id: "c7-sci-ch03-quiz-q02",
+              prompt: "The longer leg of an LED must be connected to the:",
+              options: [
+                "Positive (+) terminal",
+                "Negative (−) terminal",
+                "Plastic cover",
+                "Either terminal"
+              ],
+              answerIndex: 0,
+              explanation: "Longer LED lead = positive (+).",
+              hint: "LEDs conduct only one way!",
+              topicId: "3.1"
+            },
+            {
+              id: "c7-sci-ch03-quiz-q03",
+              prompt: "Electric current flows only when the circuit is:",
+              options: [
+                "Open",
+                "Closed (complete loop)",
+                "Broken",
+                "Insulated"
+              ],
+              answerIndex: 1,
+              explanation: "A closed loop allows current to circulate.",
+              hint: "Unbroken path from + to −!",
+              topicId: "3.2"
+            },
+            {
+              id: "c7-sci-ch03-quiz-q04",
+              prompt: "Which of the following is an INSULATOR?",
+              options: [
+                "Copper",
+                "Aluminium",
+                "Rubber",
+                "Iron"
+              ],
+              answerIndex: 2,
+              explanation: "Rubber blocks electric current.",
+              hint: "Non-metal used on electrician gloves!",
+              topicId: "3.3"
+            },
+            {
+              id: "c7-sci-ch03-quiz-q05",
+              prompt: "Which non-metal conducts electricity well?",
+              options: [
+                "Plastic",
+                "Graphite (pencil lead)",
+                "Dry wood",
+                "Glass"
+              ],
+              answerIndex: 1,
+              explanation: "Graphite is a conducting form of carbon.",
+              hint: "Found inside every wooden pencil!",
+              topicId: "3.3"
+            },
+            {
+              id: "c7-sci-ch03-quiz-q06",
+              prompt: "If two cells are connected (+ to +) inside a torch, the bulb will:",
+              options: [
+                "Glow twice as bright",
+                "Not glow (cells oppose each other)",
+                "Turn into an LED",
+                "Reverse colour"
+              ],
+              answerIndex: 1,
+              explanation: "Equal cells connected + to + push in opposite directions and cancel.",
+              hint: "Opposing cells cancel out!",
+              topicId: "3.2"
+            }
+          ]
+        },
+        keywords: [
+          "electric cell",
+          "battery",
+          "circuit diagram",
+          "switch",
+          "conductor",
+          "insulator",
+          "LED",
+          "electrical safety"
+        ],
+        language: "en"
+      },
+      {
+        id: "c7-sci-ch04",
+        chapterNum: 4,
+        title: "The World of Metals and Non-metals",
+        duration: "8:52",
+        status: "ready",
+        driveFileId: "1EtyXFxzVQxttinc-XGQeB0-wevby1byk",
+        summary: {
+          driveFileId: "1EtyXFxzVQxttinc-XGQeB0-wevby1byk",
+          durationSec: 532.65,
+          status: "ready"
+        },
+        topics: [
+          {
+            id: "4.1",
+            title: "Physical Properties of Metals & Non-metals (Plus Exceptions)",
+            driveFileId: "1oLUYdT9Hn9s2iFmPHaLDkhR35zUTW-N6",
+            durationSec: 397.8,
+            status: "ready"
+          },
+          {
+            id: "4.2",
+            title: "Oxides, Rusting & Everyday Uses of Metals and Non-metals",
+            driveFileId: "1v4fA-4-jgAdZU7ijcSNSdPw_yDXxPqlG",
+            durationSec: 363.74,
+            status: "ready"
+          }
+        ],
+        anchorStory: "Kabir's Kitchen Utensils & Rusty Monsoon Cycle Chain",
+        questions: {
+          driveFileId: "1lt0W3EBHUzFMDC9GECaJdBb5S5uW3xhG",
+          durationSec: 297.43,
+          status: "ready",
+          items: [
+            {
+              num: 1,
+              label: "Q1 (Compare Metals & Non-metals)",
+              startSec: 26.5
+            },
+            {
+              num: 2,
+              label: "Q2 (Give Reasons: Foil, Bells, Wires)",
+              startSec: 83.42
+            },
+            {
+              num: 3,
+              label: "Q3 (Nature of Oxides)",
+              startSec: 136.25
+            },
+            {
+              num: 4,
+              label: "Q4 (Rusting Conditions & Prevention)",
+              startSec: 178.54
+            }
+          ]
+        },
+        assets: {
+          notes: {
+            label: "Notes PDF",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/notes.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          mindmap: {
+            label: "Mind map",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/mindmap.png",
+            format: "PNG",
+            language: "English"
+          },
+          mindmapPdf: {
+            label: "Mind map (printable)",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/mindmap.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          worksheet: {
+            label: "Worksheet",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/worksheet.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          answers: {
+            label: "Worksheet answers",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/answers.pdf",
+            format: "PDF",
+            language: "English"
+          },
+          flashcards: {
+            label: "Flashcards",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/flashcards.html",
+            format: "HTML",
+            language: "English"
+          },
+          teacherPlan: {
+            label: "Teacher plan",
+            href: "/my-course/ncert-assets/7/c7-sci-ch04/teacher-plan.pdf",
+            format: "PDF",
+            language: "English"
+          }
+        },
+        quiz: {
+          questions: [
+            {
+              id: "c7-sci-ch04-quiz-q01",
+              prompt: "The property of metals being beaten into thin sheets is:",
+              options: [
+                "Malleability",
+                "Ductility",
+                "Sonority",
+                "Rusting"
+              ],
+              answerIndex: 0,
+              explanation: "Malleability allows hammering into thin sheets.",
+              hint: "Think of aluminium foil!",
+              topicId: "4.1"
+            },
+            {
+              id: "c7-sci-ch04-quiz-q02",
+              prompt: "Which non-metal has a shiny (lustrous) appearance?",
+              options: [
+                "Iodine",
+                "Sulphur",
+                "Coal",
+                "Wood"
+              ],
+              answerIndex: 0,
+              explanation: "Iodine crystals are lustrous despite being a non-metal.",
+              hint: "Famous shiny non-metal exception!",
+              topicId: "4.1"
+            },
+            {
+              id: "c7-sci-ch04-quiz-q03",
+              prompt: "Non-metallic oxides dissolved in water are generally:",
+              options: [
+                "Basic",
+                "Acidic",
+                "Metals",
+                "Soapy"
+              ],
+              answerIndex: 1,
+              explanation: "Non-metallic oxides form acidic solutions in water.",
+              hint: "They turn blue litmus red!",
+              topicId: "4.2"
+            },
+            {
+              id: "c7-sci-ch04-quiz-q04",
+              prompt: "Which two things are BOTH required for iron to rust?",
+              options: [
+                "Oxygen and water",
+                "Oil and paint",
+                "Only dry air",
+                "Zinc and copper"
+              ],
+              answerIndex: 0,
+              explanation: "Iron needs both oxygen and moisture to form rust.",
+              hint: "Monsoon air provides both!",
+              topicId: "4.2"
+            },
+            {
+              id: "c7-sci-ch04-quiz-q05",
+              prompt: "Why is sodium metal stored under kerosene?",
+              options: [
+                "It reacts vigorously with air and water",
+                "It is a liquid",
+                "It is a non-metal",
+                "To make it shiny"
+              ],
+              answerIndex: 0,
+              explanation: "Sodium is highly reactive with oxygen and water, so kerosene keeps it safe.",
+              hint: "Kerosene blocks oxygen and moisture!",
+              topicId: "4.1"
+            }
+          ]
+        },
+        keywords: [
+          "metals",
+          "non-metals",
+          "malleability",
+          "ductility",
+          "lustre",
+          "sonorous",
+          "rusting",
+          "oxides",
+          "galvanisation"
         ],
         language: "en"
       }
