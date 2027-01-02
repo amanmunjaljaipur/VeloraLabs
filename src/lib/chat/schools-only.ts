@@ -94,7 +94,7 @@ export const SCHOOL_CHAT_ANSWERS: Record<string, string> = {
 
 const RETIRED_CHAT_TEXT = /college|engineer|product[- ]manager|\bPMs?\b|corporate|ai-for-pms|ai-for-engineers|\/courses\/professionals|team training/i;
 
-export function toSchoolChatEntries<T extends { id: string; answer: string; keywords?: string[]; alternateQuestions?: string[]; links?: unknown }>(entries: T[]): T[] {
+export function toSchoolChatEntries<T extends { id: string; answer: string; keywords?: string[]; alternateQuestions?: string[]; bullets?: string[]; links?: unknown }>(entries: T[]): T[] {
   return entries
     .filter((entry) => !RETIRED_CHAT_ENTRY_IDS.includes(entry.id))
     .map((entry) => {
@@ -103,6 +103,7 @@ export function toSchoolChatEntries<T extends { id: string; answer: string; keyw
       if (replacement) next.answer = replacement;
       if (Array.isArray(entry.keywords)) next.keywords = entry.keywords.filter((k) => !RETIRED_CHAT_TEXT.test(k));
       if (Array.isArray(entry.alternateQuestions)) next.alternateQuestions = entry.alternateQuestions.filter((k) => !RETIRED_CHAT_TEXT.test(k));
+      if (Array.isArray(entry.bullets)) next.bullets = entry.bullets.filter((k) => !RETIRED_CHAT_TEXT.test(k) && !/professionals?/i.test(k));
       if (Array.isArray(entry.links)) {
         next.links = entry.links.filter((link) => !RETIRED_CHAT_TEXT.test(JSON.stringify(link))) as T["links"];
       }
