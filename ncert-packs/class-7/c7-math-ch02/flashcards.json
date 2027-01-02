@@ -1,0 +1,34 @@
+[
+  {
+    "front": "Arithmetic Expression",
+    "back": "Numbers joined by operations (+, −, ×, ÷) and optional brackets representing one value."
+  },
+  {
+    "front": "LHS = RHS",
+    "back": "Left-Hand Side and Right-Hand Side have the exact same numerical value."
+  },
+  {
+    "front": "Order of Operations",
+    "back": "Brackets first → Multiplication & Division → Addition & Subtraction."
+  },
+  {
+    "front": "Terms",
+    "back": "Parts of an expression separated by '+' (with subtraction written as adding a negative), so terms can be reordered safely."
+  },
+  {
+    "front": "Removing a Minus Bracket",
+    "back": "a − (b + c) = a − b − c, and a − (b − c) = a − b + c."
+  },
+  {
+    "front": "Distributive Property",
+    "back": "a × (b + c) = a × b + a × c (and with subtraction: a × (b − c) = a × b − a × c)."
+  },
+  {
+    "front": "Smart Grouping",
+    "back": "Reorder added terms to form round tens/hundreds first, e.g., (64 + 36) + 89 = 189."
+  },
+  {
+    "front": "Non-Commutative Operations",
+    "back": "Subtraction and division CANNOT be swapped: 20 − 8 ≠ 8 − 20."
+  }
+]

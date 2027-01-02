@@ -55,7 +55,11 @@ export function NcertPublicClassPage({ classNum }: { classNum: NcertClassNumber 
               {s.chapters.map((c) => (
                 <li key={c.id} className="rounded-xl border border-border bg-card p-4">
                   <p className="text-xs font-semibold text-primary">{c.label ?? "Chapter " + c.chapterNum}</p>
-                  <p className="mt-1 font-medium text-foreground">{c.title}</p>
+                  <p className="mt-1 font-medium text-foreground">
+                    <Link href={ncertLibraryPath(classNum) + "/" + s.id + "/" + c.chapterNum} className="hover:underline">
+                      {c.title}
+                    </Link>
+                  </p>
                   <p className="mt-2 text-xs text-muted-foreground">
                     {c.readyCount} of {c.totalCount} videos ready
                   </p>
@@ -65,6 +69,9 @@ export function NcertPublicClassPage({ classNum }: { classNum: NcertClassNumber 
           </section>
         ))}
       </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        More chapters are coming soon. Subjects not listed here are also coming soon.
+      </p>
       <div className="mt-10 flex flex-wrap gap-3">
         <Link href={ncertLibraryPath(classNum)} className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
           Open the signed-in library
